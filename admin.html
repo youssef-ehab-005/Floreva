@@ -551,6 +551,41 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
   border-color:#a94e63;
 }
 
+
+/* Place image upload and gallery preview side by side */
+@media(min-width:761px){
+  #productView .product-form{
+    grid-template-areas:
+      "name name"
+      "price compare"
+      "category category"
+      "discount description"
+      "tag tag"
+      "upload gallery"
+      "stock stock"
+      "actions actions"
+      "message message";
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  #productView .product-form> .form-grid:has(#githubImageFiles){
+    grid-area:upload;
+    min-height:100%;
+    align-self:stretch;
+    grid-template-columns:1fr;
+    align-content:start;
+  }
+  #productView .product-form>.product-gallery-preview-wrap{
+    grid-area:gallery;
+    min-height:100%;
+    align-self:stretch;
+    box-sizing:border-box;
+    padding:18px;
+    border:1px solid #eee2e4;
+    border-radius:7px;
+    background:#fff;
+  }
+}
+
 </style>
 </head>
 <body>
