@@ -310,3 +310,29 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
  .detail-description{margin:20px 0}
  .detail-benefits{font-size:10px}
 }
+
+
+/* Floreva checkout */
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:34px;align-items:start}
+.checkout-layout h2{font-size:34px;margin:8px 0}
+.checkout-form{display:grid;gap:15px}
+.checkout-form>input,.checkout-form>select{width:100%;min-height:58px;padding:14px 17px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);font:inherit}
+.promo-box{display:grid;grid-template-columns:1fr auto;gap:10px;padding:16px;border:1px solid var(--line);border-radius:10px}
+.promo-box input{min-width:0;padding:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit}
+.promo-box button{padding:0 22px;border:0;background:var(--rose);color:#fff;font-weight:800}
+.promo-box p{grid-column:1/-1;margin:0;color:var(--rose);font-size:13px}
+.checkout-totals,.checkout-order{padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.checkout-totals>div{display:flex;justify-content:space-between;gap:12px;margin:12px 0}
+.checkout-totals hr{border:0;border-top:1px solid var(--line)}
+.checkout-totals .grand-total{font-size:18px;font-weight:800}
+.payment-options{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px}
+.payment-options legend{font-weight:800;padding:0 8px}
+.payment-options label{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:8px;font-weight:700}
+.payment-options input{accent-color:var(--rose);width:18px;height:18px}
+#instapayInfo{padding:12px;background:var(--blush);border-radius:7px;color:var(--rose);font-weight:700}
+.place-order,.checkout-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border:0;background:var(--rose);color:#fff;text-decoration:none;font:800 15px Cairo,Arial;letter-spacing:1px;cursor:pointer}
+.place-order:disabled{opacity:.6}
+.checkout-item{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.checkout-item img{width:54px;height:58px;object-fit:contain;background:var(--blush)}
+.checkout-item b{white-space:nowrap}
+@media(max-width:800px){.checkout-layout{grid-template-columns:1fr;gap:22px}.checkout-order{order:-1}.checkout-layout h2{font-size:28px}.promo-box{grid-template-columns:1fr}.promo-box button{min-height:48px}}
