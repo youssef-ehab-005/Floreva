@@ -14,8 +14,18 @@ en:{cart:'🛍️ Cart',products:'Products','about-link':'About Floreva',contact
 };
 function apply(){const d=dict[lang];root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';document.getElementById('storeLanguage').textContent=lang==='ar'?'EN':'AR';
 document.querySelector('nav a:nth-child(1)').textContent=d.products;document.querySelector('nav a:nth-child(2)').textContent=d['about-link'];document.querySelector('nav a:nth-child(3)').textContent=d.contactLink;
-document.querySelector('.hero-copy .eyebrow').textContent=d.eyebrow;document.querySelector('.hero h1 i').textContent=d.tagline;document.querySelector('.hero-copy>p').textContent=d.intro;document.querySelector('.hero-buttons .dark').textContent=d.shop;document.querySelector('.hero-buttons .outline').textContent=d.discover;
-document.querySelectorAll('.benefits div').forEach((el,i)=>{const a=el.querySelector('b'),s=el.querySelector('small');a.textContent=d['benefit'+(i+1)];s.textContent=d['benefit'+(i+1)+'s']});
+/* Hero and benefits are optional on the compact Floreva storefront. */
+const heroEyebrow=document.querySelector('.hero-copy .eyebrow');
+const heroTagline=document.querySelector('.hero h1 i');
+const heroIntro=document.querySelector('.hero-copy>p');
+const heroShop=document.querySelector('.hero-buttons .dark');
+const heroDiscover=document.querySelector('.hero-buttons .outline');
+if(heroEyebrow)heroEyebrow.textContent=d.eyebrow;
+if(heroTagline)heroTagline.textContent=d.tagline;
+if(heroIntro)heroIntro.textContent=d.intro;
+if(heroShop)heroShop.textContent=d.shop;
+if(heroDiscover)heroDiscover.textContent=d.discover;
+document.querySelectorAll('.benefits div').forEach((el,i)=>{const a=el.querySelector('b'),s=el.querySelector('small');if(a)a.textContent=d['benefit'+(i+1)];if(s)s.textContent=d['benefit'+(i+1)+'s']});
 document.querySelector('#products .eyebrow').textContent=d.discoverProducts;document.querySelector('#products h2').textContent=d.ourProducts;document.getElementById('search').placeholder=d.search;document.querySelector('#about .eyebrow').textContent=d.why;document.querySelector('#about h2').textContent=d.aboutTitle;document.querySelector('#about p').textContent=d.aboutText;document.querySelector('#contact h2').textContent=d.contactTitle;document.querySelector('#contact p').textContent=d.contactText;document.querySelector('#contact .btn').textContent=d.whatsapp;document.querySelector('footer span').textContent=d.rights;document.querySelector('footer a').textContent=d.admin;document.getElementById('storeAdminLogin').querySelector('span:last-child').textContent=d.adminLogin;document.getElementById('storeOrders').querySelector('span:last-child').textContent=d.orders;document.getElementById('storeWishlist').querySelector('span:last-child').textContent=d.wishlist;document.getElementById('storeBag').querySelector('span:last-child').textContent=d.bag;document.getElementById('storeSignOut').textContent=d.signOut;document.getElementById('storeAccount').title=d.account;
 }
 apply();document.getElementById('storeLanguage').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('floreva_store_language',lang);apply();if(typeof renderProducts==='function')renderProducts()});
