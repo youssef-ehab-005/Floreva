@@ -254,3 +254,18 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
  #products .product-title-price h3{font-size:13px}
  #products .product-title-price strong{font-size:13px}
 }
+
+
+/* Keep the Wafa-style two-column product grid even when only one product matches */
+@media(max-width:700px){
+ #products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #products .product-card:only-child{
+  grid-column:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-self:stretch!important;
+ }
+ #products .product-card:only-child .product-image{
+  height:clamp(220px,68vw,370px)!important;
+ }
+}
