@@ -484,6 +484,51 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
  #productView .product-form .form-actions{flex-wrap:wrap}
  #productView .product-form .form-actions button{flex:1;min-width:130px}
 }
+
+/* Product form grouped layout: related fields together */
+#productView .product-form{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-template-areas:
+ "name name"
+ "price compare"
+ "category category"
+ "discount description"
+ "tag tag"
+ "upload upload"
+ "gallery gallery"
+ "stock stock"
+ "actions actions"
+ "message message";
+ gap:22px 24px;align-items:start;
+}
+#productView .product-form>label:first-of-type{grid-area:name}
+#productView .product-form> .form-grid:not(.product-editor-details){display:contents}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(1){grid-area:price}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(2){grid-area:compare}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(3){grid-area:category}
+#productView .product-editor-details{display:contents}
+#productView #productDiscountPreview{grid-area:discount;align-self:stretch}
+#productView .product-description-field{grid-area:description}
+#productView .product-form>label:has(#productTag){grid-area:tag}
+#productView .product-form> .form-grid:has(#githubImageFiles){grid-area:upload;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);align-items:end;gap:18px;padding:18px;background:#1a1618;border:1px solid #493b41;border-radius:7px}
+#productView .product-form>.product-gallery-preview-wrap{grid-area:gallery}
+#productView .product-form> .form-grid:has(#productStock){grid-area:stock;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+#productView .product-form>.form-actions{grid-area:actions}
+#productView .product-form>#formMessage{grid-area:message}
+#productView .product-form>label:has(#productTag){max-width:100%}
+#productView #productDiscountPreview{min-height:112px}
+#productView .product-description-field textarea{min-height:112px}
+#productView .product-form> .form-grid:has(#productStock) label{max-width:100%}
+@media(max-width:760px){
+ #productView .product-form{
+  grid-template-columns:1fr;
+  grid-template-areas:"name" "price" "compare" "category" "discount" "description" "tag" "upload" "gallery" "stock" "actions" "message";
+  gap:17px;
+ }
+ #productView .product-form> .form-grid:has(#githubImageFiles),
+ #productView .product-form> .form-grid:has(#productStock){grid-template-columns:1fr}
+ #productView #productDiscountPreview{min-height:52px}
+}
 </style>
 </head>
 <body>
