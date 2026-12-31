@@ -1,24 +1,36 @@
-import {db,auth} from './firebase.js';
-import {collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {db} from './firebase.js';
+import {collection,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-let products=[];
-const cartKey='floreva_cart',getCart=()=>JSON.parse(localStorage.getItem(cartKey)||'[]'),money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
-const seed=[
-{id:'cleanser',name:'غسول الوجه',title:'Face Cleanser',category:'العناية بالبشرة',image:'assets/p-cleanser.jpg',price:0,description:'منتج للعناية بالبشرة.'},
-{id:'hairset',name:'مجموعة العناية بالشعر',title:'Hair Care Set',category:'العناية بالشعر',image:'assets/p-hairset.jpg',price:0,description:'مجموعة للعناية بالشعر.'},
-{id:'lipbalm',name:'مرطب الشفاه',title:'Lip Balm',category:'العناية بالبشرة',image:'assets/p-lipbalm.jpg',price:0,description:'مرطب للشفاه.'},
-{id:'marshmallow',name:'مارشميلو',title:'Marshmallow',category:'منتجات متنوعة',image:'assets/p-marshmallow.jpg',price:0,description:'منتج Floreva.'},
-{id:'protein',name:'بروتين',title:'Protein',category:'العناية بالشعر',image:'assets/p-protein.jpg',price:0,description:'منتج للعناية بالشعر.'},
-{id:'shampoo',name:'شامبو',title:'Shampoo',category:'العناية بالشعر',image:'assets/p-shampoo.jpg',price:0,description:'شامبو للعناية بالشعر.'},
-{id:'whitening',name:'كريم تفتيح',title:'Whitening Cream',category:'العناية بالبشرة',image:'assets/p-whitening.jpg',price:0,description:'كريم للعناية بالبشرة.'},
-{id:'blush',name:'بلاشر',title:'Blush',category:'المكياج',image:'assets/product-blush.jpg',price:0,description:'منتج مكياج.'},
-{id:'cream',name:'كريم',title:'Cream',category:'العناية بالبشرة',image:'assets/product-cream.jpg',price:0,description:'كريم للعناية.'},
-{id:'lipstick',name:'أحمر شفاه',title:'Lipstick',category:'المكياج',image:'assets/product-lipstick.jpg',price:0,description:'منتج مكياج.'},
-{id:'mascara',name:'ماسكارا',title:'Mascara',category:'المكياج',image:'assets/product-mascara.jpg',price:0,description:'منتج مكياج.'},
-{id:'palette',name:'باليت',title:'Palette',category:'المكياج',image:'assets/product-palette.jpg',price:0,description:'منتج مكياج.'},
-{id:'perfume',name:'عطر',title:'Perfume',category:'العطور',image:'assets/product-perfume.jpg',price:0,description:'عطر Floreva.'},
-{id:'serum',name:'سيروم',title:'Serum',category:'العناية بالبشرة',image:'assets/product-serum.jpg',price:0,description:'سيروم للعناية بالبشرة.'}];
-window.getFlorevaProducts=()=>products;window.florevaSeedProducts=seed;
-window.florevaSaveProduct=(data,id)=>id?updateDoc(doc(db,'products',id),{...data,updatedAt:serverTimestamp()}):addDoc(collection(db,'products'),{...data,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-window.florevaDeleteProduct=id=>deleteDoc(doc(db,'products',id));
-window.florevaUploadProductImage=async file=>{const image=await createImageBitmap(file);const scale=Math.min(1,900/Math.max(image.width,image.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();let quality=.72,data=canvas.toDataURL('image/webp',quality);while(data.length>800000&&quality>.3){quality-=.08;data=canvas.toDataURL('image/webp',quality)}if(data.length>900000)throw new Error('الصورة كبيرة جداً؛ اختر صورة أصغر.');return data};
+let products=[],activeCategory='all',searchTerm='';
+const $=id=>document.getElementById(id);
+const money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getImage=p=>p.image||(Array.isArray(p.images)?p.images.find(Boolean):'')||'';
+const categories=()=>[...new Set(products.map(p=>p.category).filter(Boolean))];
+function renderFilters(){
+ const host=$('categoryFilters');if(!host)return;
+ const labels=[['all','ALL PIECES'],...categories().map(c=>[c,c.toUpperCase()])];
+ host.innerHTML=labels.map(([v,label])=>'<button type="button" class="category-chip '+(activeCategory===v?'active':'')+'" data-category="'+esc(v)+'">'+esc(label)+'</button>').join('');
+ host.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;renderProducts()}));
+}
+function getWishlist(){try{return JSON.parse(localStorage.getItem('floreva_wishlist')||'[]')}catch{return []}}
+function saveWishlist(items){localStorage.setItem('floreva_wishlist',JSON.stringify(items))}
+function renderProducts(){
+ const grid=$('productGrid');if(!grid)return;
+ renderFilters();
+ const list=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&[p.name,p.title,p.category,p.description].join(' ').toLowerCase().includes(searchTerm));
+ const count=$('productCount');if(count)count.textContent=String(list.length).padStart(2,'0')+' PRODUCTS';
+ const wish=getWishlist();
+ grid.innerHTML=list.length?list.map(p=>{
+  const image=getImage(p),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
+  const old=Number(p.oldPrice||p.comparePrice||0),price=Number(p.price||0);
+  return '<article class="product-card"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><a class="product-card-link" href="product.html?id='+encodeURIComponent(id)+'"><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+'</div><div class="product-info"><h3>'+esc(name)+'</h3><p>'+esc(p.category||'FLOREVA')+(Array.isArray(p.colors)&&p.colors.length?' · '+esc(p.colors.map(x=>String(x).split(':')[0]).join(' / ')):'')+'</p><strong>'+money(price)+(old>price?' <del>'+money(old)+'</del>':'')+'</strong></div></a></article>';
+ }).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
+ grid.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
+}
+window.renderProducts=renderProducts;
+$('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
+onSnapshot(query(collection(db,'products')),snap=>{
+ products=snap.docs.map(d=>({id:d.id,...d.data()}));
+ renderProducts();
+},err=>{console.error('Floreva products listener:',err);const grid=$('productGrid');if(grid)grid.innerHTML='<p class="catalog-empty">تعذر تحميل المنتجات حاليًا.</p>'});
