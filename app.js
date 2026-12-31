@@ -5,7 +5,28 @@ let products=[],activeCategory='all',searchTerm='';
 const $=id=>document.getElementById(id);
 const money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const getImage=p=>p.image||(Array.isArray(p.images)?p.images.find(Boolean):'')||'';
+const fallbackProductImages=[
+ 'assets/p-cleanser.jpg','assets/p-hairset.jpg','assets/p-lipbalm.jpg',
+ 'assets/p-shampoo.jpg','assets/p-protein.jpg','assets/p-whitening.jpg',
+ 'assets/product-serum.jpg','assets/product-cream.jpg','assets/product-blush.jpg'
+];
+const getImage=(p,index=0)=>{
+ const candidates=[p.image,p.imageUrl,p.imageURL,p.photoURL,p.imageData,p.thumbnail,p.coverImage,
+  ...(Array.isArray(p.images)?p.images.map(x=>typeof x==='string'?x:(x?.url||x?.src||x?.data||'')):[])];
+ const found=candidates.find(x=>typeof x==='string'&&x.trim());
+ if(found)return found;
+ const name=String(p.name||p.title||p.category||'').toLowerCase();
+ const matched=[
+  [/shampoo|شامبو|hair|شعر/,'assets/p-shampoo.jpg'],
+  [/serum|سيروم/,'assets/product-serum.jpg'],
+  [/cleanser|wash|غسول/,'assets/p-cleanser.jpg'],
+  [/lip|بلسم|شفاه/,'assets/p-lipbalm.jpg'],
+  [/cream|كريم/,'assets/product-cream.jpg'],
+  [/protein|بروتين/,'assets/p-protein.jpg'],
+  [/whiten|تفتيح/,'assets/p-whitening.jpg']
+ ].find(([pattern])=>pattern.test(name));
+ return matched?matched[1]:fallbackProductImages[index%fallbackProductImages.length];
+};
 const categories=()=>[...new Set(products.map(p=>p.category).filter(Boolean))];
 function renderFilters(){
  const host=$('categoryFilters');if(!host)return;
@@ -22,7 +43,7 @@ function renderProducts(){
  const count=$('productCount');if(count)count.textContent=String(list.length).padStart(2,'0')+' PRODUCTS';
  const wish=getWishlist();
  grid.innerHTML=list.length?list.map(p=>{
-  const image=getImage(p),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
+  const image=getImage(p,list.indexOf(p)),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
   const old=Number(p.oldPrice||p.comparePrice||0),price=Number(p.price||0);
   return '<article class="product-card"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><div class="product-card-link"><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+'</div><div class="product-info"><h3>'+esc(name)+'</h3><p>'+esc(p.category||'FLOREVA')+(Array.isArray(p.colors)&&p.colors.length?' · '+esc(p.colors.map(x=>String(x).split(':')[0]).join(' / ')):'')+'</p><strong>'+money(price)+(old>price?' <del>'+money(old)+'</del>':'')+'</strong></div></div></article>';
  }).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
