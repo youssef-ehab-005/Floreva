@@ -67,9 +67,9 @@ function mountProducts(){
  <div id="ordersListAdmin" class="orders-list"></div>`);
  $('orderSearch').addEventListener('input',renderOrders);
  $('orderStatus').addEventListener('change',renderOrders);
- $('ordersSelectAll').addEventListener('change',e=>{$$$('input[data-order-select]').forEach(x=>x.checked=e.target.checked);updateOrderSelection()});
+ $('ordersSelectAll').addEventListener('change',e=>{document.querySelectorAll('input[data-order-select]').forEach(x=>x.checked=e.target.checked);updateOrderSelection()});
  $('ordersDeleteSelected').addEventListener('click',async()=>{
-  const ids=$$$('input[data-order-select]:checked').map(x=>x.dataset.orderSelect);
+  const ids=[...document.querySelectorAll('input[data-order-select]:checked')].map(x=>x.dataset.orderSelect);
   if(!ids.length||!confirm('Delete '+ids.length+' selected order(s)?'))return;
   try{await Promise.all(ids.map(id=>deleteDoc(doc(db,'orders',id))))}catch(x){alert(x.message)}
  });
@@ -84,7 +84,7 @@ function mountProducts(){
 }
 function $$(selector){return [...document.querySelectorAll(selector)]}
 function updateOrderSelection(){
- const selected=$('input[data-order-select]:checked').length,total=$('input[data-order-select]').length;
+ const selected=document.querySelectorAll('input[data-order-select]:checked').length,total=document.querySelectorAll('input[data-order-select]').length;
  const all=$('ordersSelectAll'),btn=$('ordersDeleteSelected');
  if(all){all.checked=total>0&&selected===total;all.indeterminate=selected>0&&selected<total}
  if(btn){btn.textContent='DELETE SELECTED ('+selected+')';btn.disabled=!selected}
