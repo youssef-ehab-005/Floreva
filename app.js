@@ -50,7 +50,17 @@ function renderProducts(){
   return '<article class="product-card"><div class="product-image-wrap"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+(soldOut?'<span class="product-stock-badge">نفد من المخزون</span>':'')+'</div><button class="quick-add" type="button" data-quick-add="'+esc(id)+'" '+(soldOut?'disabled':'')+'>QUICK ADD +</button></div><div class="product-info"><div class="product-title-price"><h3>'+esc(name)+'</h3><strong>'+money(price)+'</strong></div>'+(discount?'<span class="product-discount">'+discount+'% OFF</span>':'')+'<p>'+esc(p.category||'FLOREVA')+'</p>'+(old>price?' <del class="product-old-price">'+money(old)+'</del>':'')+'</div></article>';
  }).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
  grid.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
- grid.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;const text='مرحبًا، أريد الاستفسار عن المنتج: '+(p.name||p.title||'Floreva')+' — '+money(p.price);window.open('https://wa.me/201096173410?text='+encodeURIComponent(text),'_blank','noopener')}));
+ grid.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',()=>{
+  const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;
+  let cart=[];try{cart=JSON.parse(localStorage.getItem('floreva_cart')||'[]')||[]}catch{cart=[]}
+  const id=String(p.id||''),existing=cart.find(item=>String(item.id||item.productId||'')===id);
+  if(existing)existing.qty=(Number(existing.qty)||1)+1;
+  else cart.push({id,name:p.name||p.title||'Floreva Product',price:Number(p.price)||0,image:getImage(p,products.indexOf(p)),category:p.category||'',qty:1});
+  localStorage.setItem('floreva_cart',JSON.stringify(cart));
+  window.dispatchEvent(new Event('floreva:cart-updated'));
+  b.textContent='ADDED TO CART ✓';b.classList.add('added-to-cart');
+  setTimeout(()=>{if(b.isConnected){b.textContent='QUICK ADD +';b.classList.remove('added-to-cart')}},1400);
+}));
 }
 window.renderProducts=renderProducts;
 $('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
