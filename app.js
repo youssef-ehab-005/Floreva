@@ -42,12 +42,15 @@ function renderProducts(){
  const list=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&[p.name,p.title,p.category,p.description].join(' ').toLowerCase().includes(searchTerm));
  const count=$('productCount');if(count)count.textContent=String(list.length).padStart(2,'0')+' PRODUCTS';
  const wish=getWishlist();
- grid.innerHTML=list.length?list.map(p=>{
-  const image=getImage(p,list.indexOf(p)),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
+ grid.innerHTML=list.length?list.map((p,index)=>{
+  const image=getImage(p,index),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
   const old=Number(p.oldPrice||p.comparePrice||0),price=Number(p.price||0);
-  return '<article class="product-card"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><div class="product-card-link"><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+'</div><div class="product-info"><h3>'+esc(name)+'</h3><p>'+esc(p.category||'FLOREVA')+(Array.isArray(p.colors)&&p.colors.length?' · '+esc(p.colors.map(x=>String(x).split(':')[0]).join(' / ')):'')+'</p><strong>'+money(price)+(old>price?' <del>'+money(old)+'</del>':'')+'</strong></div></div></article>';
+  const stock=Number(p.stock??p.quantity??1),soldOut=p.available===false||p.inStock===false||stock<=0;
+  const discount=old>price&&price>0?Math.round((old-price)/old*100):0;
+  return '<article class="product-card"><div class="product-image-wrap"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+(soldOut?'<span class="product-stock-badge">نفد من المخزون</span>':'')+'</div><button class="quick-add" type="button" data-quick-add="'+esc(id)+'" '+(soldOut?'disabled':'')+'>QUICK ADD +</button></div><div class="product-info"><div class="product-title-price"><h3>'+esc(name)+'</h3><strong>'+money(price)+'</strong></div>'+(discount?'<span class="product-discount">'+discount+'% OFF</span>':'')+'<p>'+esc(p.category||'FLOREVA')+'</p>'+(old>price?' <del class="product-old-price">'+money(old)+'</del>':'')+'</div></article>';
  }).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
  grid.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
+ grid.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',()=>{const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;const text='مرحبًا، أريد الاستفسار عن المنتج: '+(p.name||p.title||'Floreva')+' — '+money(p.price);window.open('https://wa.me/201096173410?text='+encodeURIComponent(text),'_blank','noopener')}));
 }
 window.renderProducts=renderProducts;
 $('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
