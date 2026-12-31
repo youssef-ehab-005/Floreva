@@ -311,6 +311,27 @@ body.light .product-editor-panel,body.light .inventory-panel{background:#fff;col
  #productView .search-input{width:100%}
  #productView .form-actions button{flex:1;min-width:0}
 }
+
+/* Final Products controls polish */
+#productView .inventory-table td:last-child{min-width:126px}
+#productView .inventory-table button.delete,
+#productView .inventory-table button[data-product-delete]{
+ background:#a94e63!important;color:#fff!important;border:1px solid #a94e63!important;
+ font:800 9px Arial,sans-serif!important;letter-spacing:.7px;padding:9px 12px!important;
+ min-width:58px;min-height:32px;opacity:1!important;visibility:visible!important;
+}
+#productView .inventory-table button.delete:hover,
+#productView .inventory-table button[data-product-delete]:hover{background:#633541!important;border-color:#633541!important}
+#productView .inventory-table button[data-product-edit]{background:transparent!important;color:#f8edef!important;border:1px solid #8b6872!important;font:800 9px Arial,sans-serif!important;letter-spacing:.7px;padding:9px 12px!important;min-height:32px}
+#productView .inventory-table button[data-product-edit]:hover{background:#3a292f!important;border-color:#d58a9a!important}
+#productView .form-actions .cta{background:#a94e63!important;color:#fff!important;border:1px solid #a94e63!important;font:800 11px Arial,sans-serif!important;letter-spacing:1px!important}
+#productView .form-actions .outline{background:transparent!important;color:#f8edef!important;border:1px solid #8b6872!important;font:800 11px Arial,sans-serif!important;letter-spacing:.7px!important}
+#productView .form-actions .cta:hover{background:#633541!important;border-color:#633541!important}
+#productView .form-actions .outline:hover{background:#3a292f!important}
+#productView #formMessage{display:block;min-height:18px;margin:0;color:#e6b6c2;font-size:12px}
+#productView .inventory-no-image{font:700 18px 'Playfair Display',serif;border:1px solid #e6cbd2}
+body.light #productView .inventory-table button[data-product-edit]{color:#633541!important;border-color:#cba3ad!important}
+body.light #productView .form-actions .outline{color:#633541!important;border-color:#cba3ad!important}
 </style>
 </head>
 <body>
