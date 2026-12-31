@@ -696,6 +696,81 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
   #productView .admin-scoped-heading{align-items:flex-start}
 }
 
+
+/* Layout correction: use explicit grid placement so description spans the full row */
+#productView .product-form{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-auto-flow:row;
+  gap:22px 24px!important;
+  align-items:start!important;
+}
+#productView .product-form>input[type="hidden"]{display:none!important}
+#productView .product-form>label:first-of-type{
+  grid-column:1/-1!important;grid-area:auto!important;
+}
+#productView .product-form> .form-grid:not(.product-editor-details){display:contents!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label{
+  grid-area:auto!important;min-width:0;
+}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(1){grid-column:1!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(2){grid-column:2!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(3){grid-column:1!important}
+#productView .product-editor-details{display:contents!important}
+#productView #productDiscountPreview{
+  grid-area:auto!important;grid-column:2!important;align-self:end!important;
+  min-height:50px!important;
+}
+#productView .product-description-field{
+  grid-area:auto!important;grid-column:1/-1!important;width:100%!important;
+  min-width:0!important;
+}
+#productView .product-description-field textarea{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:58px!important;height:58px!important;box-sizing:border-box!important;
+  resize:vertical!important;border-radius:8px!important;
+}
+#productView .product-form>label:has(#productTag){
+  grid-area:auto!important;grid-column:1/-1!important;
+}
+#productView .product-form> .form-grid:has(#githubImageFiles){
+  grid-area:auto!important;grid-column:1!important;grid-row:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;height:100%;box-sizing:border-box;
+}
+#productView .product-form>.product-gallery-preview-wrap{
+  grid-area:auto!important;grid-column:2!important;grid-row:auto!important;
+  min-width:0!important;width:100%!important;height:100%;box-sizing:border-box;
+}
+#productView .product-form> .form-grid:has(#productStock){display:contents!important}
+#productView .product-form> .form-grid:has(#productStock)>label{
+  grid-area:auto!important;grid-column:1/-1!important;
+}
+#productView .product-form .form-actions{
+  grid-area:auto!important;grid-column:1/-1!important;
+}
+#productView .product-form>#formMessage{
+  grid-area:auto!important;grid-column:1/-1!important;
+}
+@media(max-width:760px){
+  #productView .product-form{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:17px!important;
+  }
+  #productView .product-form>label:first-of-type,
+  #productView .product-form> .form-grid:not(.product-editor-details)>label,
+  #productView #productDiscountPreview,
+  #productView .product-description-field,
+  #productView .product-form>label:has(#productTag),
+  #productView .product-form> .form-grid:has(#githubImageFiles),
+  #productView .product-form>.product-gallery-preview-wrap,
+  #productView .product-form> .form-grid:has(#productStock)>label,
+  #productView .product-form .form-actions,
+  #productView .product-form>#formMessage{
+    grid-column:1!important;
+  }
+}
+
 </style>
 </head>
 <body>
