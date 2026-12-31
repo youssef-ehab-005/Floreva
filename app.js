@@ -34,6 +34,22 @@ function renderFilters(){
  host.innerHTML=labels.map(([v,label])=>'<button type="button" class="category-chip '+(activeCategory===v?'active':'')+'" data-category="'+esc(v)+'">'+esc(label)+'</button>').join('');
  host.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{activeCategory=b.dataset.category;renderProducts()}));
 }
+
+function readCart(){try{const value=JSON.parse(localStorage.getItem('floreva_cart')||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function writeCart(items){localStorage.setItem('floreva_cart',JSON.stringify(items));window.dispatchEvent(new Event('floreva:cart-updated'));renderCartUI()}
+function updateCartCount(){const count=readCart().reduce((sum,item)=>sum+(Number(item.qty)||1),0);document.querySelectorAll('#cartCount').forEach(el=>el.textContent=String(count))}
+function renderCartUI(){
+ updateCartCount();
+ const host=$('cartItems'),summary=$('cartSummary');if(!host||!summary)return;
+ const cart=readCart();
+ if(!cart.length){host.innerHTML='<div class="catalog-empty">عربة التسوق فارغة حاليًا. <a href="index.html#products">تسوقي المنتجات</a></div>';summary.innerHTML='';return}
+ host.innerHTML=cart.map((item,i)=>'<div class="cart-row"><img src="'+esc(item.image||'assets/floreva-logo.png')+'" alt="'+esc(item.name||'Floreva Product')+'"><div><b>'+esc(item.name||'Floreva Product')+'</b><p>'+money(item.price)+'</p><div class="qty"><button type="button" data-cart-change="'+i+'" data-delta="-1">−</button><strong>'+Number(item.qty||1)+'</strong><button type="button" data-cart-change="'+i+'" data-delta="1">+</button><button type="button" class="remove" data-cart-remove="'+i+'">حذف</button></div></div><strong>'+money(Number(item.price||0)*Number(item.qty||1))+'</strong></div>').join('');
+ const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.qty)||1),0);
+ summary.innerHTML='<div class="cart-total"><span>الإجمالي</span><strong>'+money(total)+'</strong></div><p class="muted">يتم تأكيد تفاصيل الطلب والتوصيل قبل إتمامه.</p>';
+ host.querySelectorAll('[data-cart-change]').forEach(b=>b.addEventListener('click',()=>{const items=readCart(),i=Number(b.dataset.cartChange);if(!items[i])return;items[i].qty=Math.max(1,(Number(items[i].qty)||1)+Number(b.dataset.delta));writeCart(items)}));
+ host.querySelectorAll('[data-cart-remove]').forEach(b=>b.addEventListener('click',()=>{const items=readCart();items.splice(Number(b.dataset.cartRemove),1);writeCart(items)}));
+}
+
 function getWishlist(){try{return JSON.parse(localStorage.getItem('floreva_wishlist')||'[]')}catch{return []}}
 function saveWishlist(items){localStorage.setItem('floreva_wishlist',JSON.stringify(items))}
 function renderProducts(){
@@ -52,12 +68,11 @@ function renderProducts(){
  grid.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
  grid.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',()=>{
   const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;
-  let cart=[];try{cart=JSON.parse(localStorage.getItem('floreva_cart')||'[]')||[]}catch{cart=[]}
+  let cart=readCart();
   const id=String(p.id||''),existing=cart.find(item=>String(item.id||item.productId||'')===id);
   if(existing)existing.qty=(Number(existing.qty)||1)+1;
   else cart.push({id,name:p.name||p.title||'Floreva Product',price:Number(p.price)||0,image:getImage(p,products.indexOf(p)),category:p.category||'',qty:1});
-  localStorage.setItem('floreva_cart',JSON.stringify(cart));
-  window.dispatchEvent(new Event('floreva:cart-updated'));
+  writeCart(cart);
   b.textContent='ADDED TO CART ✓';b.classList.add('added-to-cart');
   setTimeout(()=>{if(b.isConnected){b.textContent='QUICK ADD +';b.classList.remove('added-to-cart')}},1400);
 }));
@@ -79,13 +94,14 @@ function renderProductDetail(){
  let qty=1;
  host.querySelectorAll('[data-detail-image]').forEach(b=>b.addEventListener('click',()=>{host.querySelectorAll('[data-detail-image]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('detailMainImage').src=images[Number(b.dataset.detailImage)]}));
  host.querySelectorAll('[data-detail-qty]').forEach(b=>b.addEventListener('click',()=>{qty=Math.max(1,Math.min(stock>0?stock:99,qty+Number(b.dataset.detailQty)));$('detailQty').textContent=qty}));
- $('detailAdd').addEventListener('click',()=>{let cart=[];try{cart=JSON.parse(localStorage.getItem('floreva_cart')||'[]')||[]}catch{};const item=cart.find(x=>String(x.id||x.productId||'')===String(p.id));if(item)item.qty=(Number(item.qty)||1)+qty;else cart.push({id:String(p.id),name,price,image:images[0],category:p.category||'',qty});localStorage.setItem('floreva_cart',JSON.stringify(cart));window.dispatchEvent(new Event('floreva:cart-updated'));$('detailAdd').textContent='تمت الإضافة إلى العربة ✓'});
+ $('detailAdd').addEventListener('click',()=>{let cart=readCart();const item=cart.find(x=>String(x.id||x.productId||'')===String(p.id));if(item)item.qty=(Number(item.qty)||1)+qty;else cart.push({id:String(p.id),name,price,image:images[0],category:p.category||'',qty});writeCart(cart);$('detailAdd').textContent='تمت الإضافة إلى العربة ✓';setTimeout(()=>location.href='cart.html',650)});
  $('detailWish').addEventListener('click',()=>{const items=getWishlist(),saved=items.includes(String(p.id));saveWishlist(saved?items.filter(x=>x!==String(p.id)):[...items,String(p.id)]);$('detailWish').textContent=saved?'♡':'♥'});
  host.querySelector('.detail-zoom').addEventListener('click',()=>{const img=$('detailMainImage');window.open(img.src,'_blank','noopener')});
  document.title=name+' | Floreva';
 }
 
 $('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
+window.addEventListener('storage',updateCartCount);window.addEventListener('floreva:cart-updated',updateCartCount);renderCartUI();
 onSnapshot(query(collection(db,'products')),snap=>{
  products=snap.docs.map(d=>({id:d.id,...d.data()}));
  renderProducts();renderProductDetail();
