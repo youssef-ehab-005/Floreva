@@ -35,4 +35,24 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyC4Wp9qW086Cy_JvM-PAIwiL0mbtFwBQYE",authDomain:"floreva-dcb08.firebaseapp.com",projectId:"floreva-dcb08",storageBucket:"floreva-dcb08.firebasestorage.app",messagingSenderId:"67773307800",appId:"1:67773307800:web:41d9528dc4d6376391e9ed",measurementId:"G-1R3HK7W25P"};
 const auth=getAuth(initializeApp(firebaseConfig));onAuthStateChanged(auth,user=>{const email=document.getElementById('storeAccountEmail'),login=document.getElementById('storeAdminLogin'),out=document.getElementById('storeSignOut');if(user){email.textContent=user.email||'Signed in';login.hidden=true;out.hidden=false}else{email.textContent='Floreva';login.hidden=false;out.hidden=true}});document.getElementById('storeSignOut').addEventListener('click',async()=>{await signOut(auth);location.reload()});
+</script>
+<script>
+(()=> {
+ const trigger=document.getElementById('storeAccount');
+ const menu=document.getElementById('storeAccountMenu');
+ if(!trigger||!menu)return;
+ menu.style.display='none';
+ menu.style.position='fixed';
+ menu.style.zIndex='2147483000';
+ menu.style.maxHeight='min(70vh,520px)';
+ menu.style.overflowY='auto';
+ const close=()=>{menu.style.display='none';trigger.setAttribute('aria-expanded','false');menu.setAttribute('aria-hidden','true')};
+ const open=()=>{const r=trigger.getBoundingClientRect();menu.style.display='grid';menu.style.top=Math.min(r.bottom+12,window.innerHeight- Math.min(menu.scrollHeight,520)-12)+'px';menu.style.right=Math.max(12,window.innerWidth-r.right)+'px';menu.style.left='auto';trigger.setAttribute('aria-expanded','true');menu.setAttribute('aria-hidden','false')};
+ trigger.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(menu.style.display==='grid')close();else open()},true);
+ menu.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!trigger.contains(e.target))close()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('resize',()=>{if(menu.style.display==='grid')open()});
+ window.addEventListener('scroll',()=>{if(menu.style.display==='grid')close()},{passive:true});
+})();
 </script></body></html>
