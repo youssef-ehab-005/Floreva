@@ -78,3 +78,14 @@ body.store-dark .category-chip.active,body.store-dark .category-chip:hover{backg
 body.store-dark .product-card .product-image img{mix-blend-mode:normal}
 @media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.product-card .product-image{height:clamp(220px,31vw,340px)}}
 @media(max-width:700px){#products.section{padding:48px 5% 60px}.catalog-heading{align-items:stretch;flex-direction:column;gap:17px}.catalog-heading .search{width:100%}.catalog-toolbar{align-items:flex-start;flex-direction:column}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.product-card .product-image{height:clamp(190px,58vw,290px)}.product-card .product-info h3{font-size:13px}.category-chip{padding:8px 14px}.wishlist-toggle{width:34px;height:34px;top:8px;inset-inline-end:8px}}
+
+/* Floreva collection page: Wafa-like full image cards */
+#products.section{padding-top:58px}
+#products .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 18px}
+#products .product-card .product-image{height:clamp(250px,28vw,410px);background:#f8edef;border-radius:0;position:relative}
+#products .product-card .product-image img{object-fit:cover;mix-blend-mode:normal;padding:0}
+#products .product-label{position:absolute;top:13px;inset-inline-start:13px;background:#a94e63;color:#fff;padding:7px 11px;font:800 10px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}
+#products .product-info strong del{margin-inline-start:7px;color:var(--muted);font-size:11px;font-weight:400}
+#products .product-card .product-info h3{font-size:14px}
+@media(max-width:1050px){#products .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#products .product-card .product-image{height:clamp(200px,60vw,310px)}}
