@@ -113,8 +113,33 @@ function renderOrders(){
  }).join('')||'<p class="orders-empty">No matching orders.</p>';
  updateOrderSelection();
 }
-function renderCustomers(){const el=$('customersList');if(!el)return;const map=new Map();orders.forEach(o=>{const c=o.customer||{},key=c.phone||c.email||c.name||'unknown';const v=map.get(key)||{...c,count:0,total:0};v.count++;v.total+=Number(o.total||0);map.set(key,v)});el.innerHTML=[...map.values()].map(c=>`<div class="admin-item"><div><b>${esc(c.name||'Customer')}</b><small>${esc(c.phone||'')} · ${esc(c.email||'')}</small></div><div>${c.count} orders · ${money(c.total)}</div></div>`).join('')||'<p>No customer data yet.</p>'}
-function mountCustomers(){panel('customers','CUSTOMER MANAGEMENT','Customers<span>.</span>','<input id="customerSearch" type="search" placeholder="Search customers"><div id="customersList" class="admin-list"></div>');$('customerSearch').addEventListener('input',()=>{const q=$('customerSearch').value.toLowerCase();$('customersList').querySelectorAll('.admin-item').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})}
+function renderCustomers(){
+ const el=$('customersList');if(!el)return;
+ const map=new Map();
+ orders.forEach(o=>{
+  const c=o.customer||o.customerInfo||{};
+  const name=c.name||o.customerName||'Customer';
+  const phone=c.phone||o.phone||'';
+  const email=c.email||o.email||'';
+  const address=c.address||o.address||o.shippingAddress||'';
+  const key=phone||email||name;
+  const v=map.get(key)||{name,phone,email,address,count:0,total:0};
+  v.count++;v.total+=Number(o.total??o.grandTotal??o.totalAmount??0);
+  if(!v.address&&address)v.address=address;
+  map.set(key,v);
+ });
+ const rows=[...map.values()];
+ const q=($('customerSearch')?.value||'').trim().toLowerCase();
+ const filtered=rows.filter(c=>[c.name,c.phone,c.email,c.address].join(' ').toLowerCase().includes(q));
+ const count=$('customersCount');if(count)count.textContent=rows.length+' customers recorded from orders';
+ el.innerHTML=filtered.map(c=>'<div class="customer-row"><div class="customer-main"><b>'+esc(c.name)+'</b><small>'+esc(c.address||'Address not provided')+'</small></div><a class="customer-phone" '+(c.phone?'href="tel:'+esc(c.phone)+'"':'')+'>'+esc(c.phone||'—')+(c.phone?' ↗':'')+'</a><a class="customer-email" '+(c.email?'href="mailto:'+esc(c.email)+'"':'')+'>'+esc(c.email||'—')+(c.email?' ↗':'')+'</a><strong class="customer-orders-count">'+c.count+'</strong><strong class="customer-spent">'+money(c.total)+'</strong></div>').join('')||'<p class="customers-empty">No matching customers.</p>';
+}
+function mountCustomers(){
+ panel('customers','CUSTOMER DATABASE','Customer details<span>.</span>',`
+ <div class="customers-heading"><span id="customersCount">0 customers recorded from orders</span><input id="customerSearch" type="search" placeholder="Search name / phone / email..."></div>
+ <div class="customers-table-wrap"><div class="customers-table-head"><span>CUSTOMER</span><span>PHONE</span><span>EMAIL</span><span>ORDERS</span><span>TOTAL SPENT</span></div><div id="customersList" class="customers-table-body"></div></div>`);
+ $('customerSearch').addEventListener('input',renderCustomers);
+}
 function mountSettings(){
  panel('status','STORE VISIBILITY','Coming Soon Mode<span>.</span>',`<p>Turn on Coming Soon to hide shopping from visitors while keeping admin access.</p><label><input id="storeComingSoon" type="checkbox"> Enable Coming Soon mode</label><p id="statusFeedback"></p><button class="btn dark" id="saveStatus">SAVE STORE STATUS</button>`);
  panel('homepage','HOMEPAGE CONTENT','Edit homepage<span>.</span>',`<form id="homepageForm" class="admin-form"><h3>Announcement bar</h3><input name="announcementText" placeholder="Announcement text"><label><input name="announcementEnabled" type="checkbox"> Show announcement bar</label><h3>Hero section</h3><input name="eyebrow" placeholder="Small heading"><input name="headline" placeholder="Main headline"><textarea name="description" placeholder="Hero description"></textarea><input name="buttonText" placeholder="Button text"><input name="heroImage" placeholder="Hero image URL"><h3>Featured collection</h3><input name="collectionEyebrow" placeholder="Collection eyebrow"><input name="sectionTitle" placeholder="Collection title"><textarea name="sectionDescription" placeholder="Collection description"></textarea><h3>Promo banner</h3><input name="bannerEyebrow" placeholder="Banner eyebrow"><input name="bannerTitle" placeholder="Banner headline"><textarea name="bannerDescription" placeholder="Banner description"></textarea><input name="bannerButtonText" placeholder="Banner button text"><input name="bannerImage" placeholder="Banner image URL"><h3>Additional homepage section</h3><input name="extraSectionTitle" placeholder="Section title"><textarea name="extraSectionDescription" placeholder="Section description"></textarea><input name="extraSectionImage" placeholder="Section image URL"><input name="extraSectionButtonText" placeholder="Button text"><button class="btn dark">SAVE HOMEPAGE</button><p id="homepageFeedback"></p></form>`);
