@@ -1,9 +1,82 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة المنتجات | Floreva</title><link rel="stylesheet" href="style.css"><style>body{visibility:hidden}body.ready{visibility:visible}.auth-bar{display:flex;align-items:center;gap:12px}.auth-bar button{border:1px solid #eee2e4;background:#fff;border-radius:24px;padding:9px 16px;cursor:pointer;font:inherit;color:#633541}</style></head><body><div class="announcement">لوحة إدارة متجر Floreva</div><header class="header"><a class="brand" href="index.html"><img src="assets/floreva-logo.png"><span><b>Floreva</b><small>STORE ADMIN</small></span></a><div class="auth-bar"><a class="cart-link" href="index.html">عرض المتجر</a><button id="logoutBtn" type="button">تسجيل الخروج</button></div></header><main class="page"><span class="eyebrow">PRODUCT MANAGEMENT</span><h1>إدارة المنتجات</h1><p class="muted">يمكنك إضافة المنتجات وتعديلها وحذفها. يتم حفظ التغييرات محلياً في هذا المتصفح.</p><form id="productForm" class="admin-form"><input name="name" placeholder="اسم المنتج بالعربية" required><input name="title" placeholder="اسم المنتج بالإنجليزية" required><input name="category" placeholder="القسم" required><input name="image" placeholder="مسار الصورة مثال assets/p-cleanser.jpg" required><input name="price" type="number" min="0" placeholder="السعر بالجنيه"><textarea name="description" placeholder="وصف المنتج"></textarea><button class="btn dark" type="submit">إضافة المنتج</button></form><h2>المنتجات الحالية</h2><div id="adminList" class="admin-list"></div></main><footer><b>Floreva</b><span>© 2026 Floreva</span><a href="index.html">المتجر</a></footer><script src="app.js"></script><script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floreva — Admin Dashboard</title><link rel="stylesheet" href="style.css">
+<style>
+:root{--dash-bg:#171416;--dash-panel:#211d20;--dash-line:#40363a;--dash-accent:#d58a9a;--dash-gold:#cba36a}
+body{visibility:hidden;background:#111;color:#f8f3f4}body.ready{visibility:visible}
+.announcement{background:#a94e63;color:#fff;font-weight:800;letter-spacing:2px;padding:10px}
+.admin-topbar{height:82px;background:#100e0f;border-bottom:1px solid var(--dash-line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20}
+.admin-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.admin-brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}.admin-brand strong{font:700 27px 'Playfair Display',serif}.admin-brand small{display:block;color:#b9aeb2;font:10px Arial;letter-spacing:2px}
+.admin-top-actions{display:flex;align-items:center;gap:16px;color:#c7bfc2;font-size:12px}.admin-top-actions button{background:transparent;border:1px solid #75656b;color:#fff;padding:12px 18px;cursor:pointer;letter-spacing:1px}
+.admin-shell{min-height:calc(100vh - 120px);background:var(--dash-bg)}.admin-layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 120px)}
+.admin-sidebar{background:#191719;border-left:1px solid var(--dash-line);padding:28px 18px;display:flex;flex-direction:column;gap:24px}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:8px 10px 25px;border-bottom:1px solid var(--dash-line)}.sidebar-brand-mark{width:48px;height:48px;background:#fff;border-radius:5px;display:grid;place-items:center}.sidebar-brand-mark img{width:42px;height:42px;object-fit:contain}.sidebar-brand-copy strong{font:700 22px 'Playfair Display',serif}.sidebar-brand-copy small{display:block;font:700 9px Arial;letter-spacing:2px;color:#b9aeb2;margin-top:4px}
+.sidebar-nav{display:grid;gap:7px}.sidebar-link{display:flex;align-items:center;gap:12px;text-align:right;width:100%;border:0;background:transparent;color:#c9c0c3;padding:14px 13px;cursor:pointer;font:600 13px Cairo;border-radius:3px}.sidebar-link:hover,.sidebar-link.active{background:#3a292f;color:#f0c7d0}.sidebar-icon{width:17px;text-align:center;color:var(--dash-accent)}.sidebar-footer{margin-top:auto;border-top:1px solid var(--dash-line);padding:20px 8px 0;color:#9d9296;font:10px Arial;letter-spacing:1px}.sidebar-status-dot{display:inline-block;width:7px;height:7px;background:#6bb58a;border-radius:50%;margin-left:8px}
+.admin-content{padding:32px clamp(20px,3vw,48px);min-width:0}.workspace-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--dash-line);padding-bottom:24px;margin-bottom:30px;gap:20px}.workspace-head .eyebrow,.dash-eyebrow{color:var(--dash-accent);font:800 11px Arial;letter-spacing:3px}.workspace-head h1{font:700 36px 'Playfair Display',Cairo;margin:7px 0 0;color:#fff}.workspace-actions{display:flex;align-items:center;gap:20px;color:#a99da1;font-size:12px}.workspace-actions a{color:#fff;border:1px solid #76666c;padding:12px 17px;text-decoration:none}
+.admin-view{display:none}.admin-view.active{display:block}.dash-intro{margin-bottom:25px}.dash-intro h2{font:700 clamp(42px,5vw,68px) 'Playfair Display',Cairo;margin:8px 0;color:#fff}.dash-intro h2 span{color:var(--dash-accent)}.dash-intro p{color:#aaa0a4;margin:0}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:25px 0}.admin-stat{background:var(--dash-panel);border:1px solid var(--dash-line);padding:25px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:10px}.admin-stat small{font:700 10px Arial;letter-spacing:1.4px;color:#a99da1}.admin-stat strong{font:700 32px 'Playfair Display',Cairo;color:#fff}.admin-stat span{font-size:11px;color:var(--dash-accent)}.admin-stat.accent{border:2px solid #a96b7b;background:#302329}.admin-stat.storage strong{font:700 17px Arial;color:#e4c2ca}
+.admin-panel{background:var(--dash-panel);border:1px solid var(--dash-line);padding:25px;margin-top:20px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.panel-heading h2{font:700 29px 'Playfair Display',Cairo;margin:6px 0;color:#fff}.panel-heading h2 span{color:var(--dash-accent)}.text-action{border:0;background:none;color:var(--dash-gold);font:700 10px Arial;letter-spacing:1px;cursor:pointer}
+.dash-activity{display:grid;grid-template-columns:1fr 1fr;gap:15px}.activity-card{border:1px solid var(--dash-line);padding:20px}.activity-card h3{font-size:15px;margin:0 0 8px;color:#f5e9ec}.activity-card p{color:#a99da1;font-size:12px;line-height:1.8;margin:0}
+#productView .admin-panel{background:#fff;color:#292326;border-color:#eee2e4}#productView .panel-heading h2{color:#292326}#productView .admin-form input,#productView .admin-form textarea{background:#fff;color:#292326}#productView .admin-list{color:#292326}#productView .admin-item{border-color:#eee2e4}#productView .admin-item button{border-radius:5px}
+.auth-bar{display:flex;align-items:center;gap:12px}.auth-bar button{background:transparent;border:1px solid #75656b;color:#fff;padding:10px 15px;cursor:pointer}
+@media(max-width:1000px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:700px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{padding:12px;gap:10px}.sidebar-brand{display:none}.sidebar-nav{display:flex;overflow:auto}.sidebar-link{white-space:nowrap;width:auto;padding:10px}.sidebar-footer{display:none}.admin-content{padding:22px 14px}.workspace-head{align-items:flex-start;flex-direction:column}.workspace-actions{flex-wrap:wrap}.admin-stats{grid-template-columns:1fr 1fr;gap:8px}.admin-stat{padding:15px;min-height:105px}.admin-stat strong{font-size:25px}.dash-activity{grid-template-columns:1fr}.admin-topbar{padding:0 14px}.admin-top-actions .admin-mode{display:none}}
+</style>
+</head>
+<body>
+<div class="announcement">FLOREVA® / STORE MANAGEMENT</div>
+<header class="admin-topbar">
+<a class="admin-brand" href="index.html"><img src="assets/floreva-logo.png" alt="Floreva"><span><strong>Floreva</strong><small>STORE CONTROL CENTER</small></span></a>
+<div class="admin-top-actions"><span class="admin-mode">FIREBASE ADMIN</span><div class="auth-bar"><button id="logoutBtn" type="button">SIGN OUT</button></div></div>
+</header>
+<main class="admin-shell"><div class="admin-layout">
+<aside class="admin-sidebar"><div class="sidebar-brand"><span class="sidebar-brand-mark"><img src="assets/floreva-logo.png" alt="Floreva"></span><div class="sidebar-brand-copy"><strong>Floreva®</strong><small>CONTROL CENTER</small></div></div>
+<nav class="sidebar-nav">
+<button class="sidebar-link active" data-view="dashboard"><span class="sidebar-icon">▦</span>Dashboard</button>
+<button class="sidebar-link" data-view="products"><span class="sidebar-icon">◇</span>Products</button>
+<button class="sidebar-link" data-view="categories"><span class="sidebar-icon">◈</span>Categories</button>
+<button class="sidebar-link" data-view="orders"><span class="sidebar-icon">▣</span>Orders</button>
+<button class="sidebar-link" data-view="store"><span class="sidebar-icon">⌂</span>View Store</button>
+</nav><div class="sidebar-footer"><span class="sidebar-status-dot"></span>FIREBASE AUTHENTICATED</div></aside>
+<div class="admin-content">
+<div class="workspace-head"><div><div class="eyebrow">FLOREVA / ADMINISTRATION</div><h1 id="activeTitle">Dashboard</h1></div><div class="workspace-actions"><span id="todayLabel"></span><a href="index.html">VIEW STORE ↗</a></div></div>
+<section class="admin-view active" id="dashboardView">
+<div class="dash-intro"><div class="dash-eyebrow">STORE MANAGEMENT</div><h2>Dashboard<span>.</span></h2><p>Manage your Floreva products from one place.</p></div>
+<div class="admin-stats">
+<article class="admin-stat"><small>TOTAL PRODUCTS</small><strong id="dashProducts">0</strong></article>
+<article class="admin-stat"><small>PRODUCT CATEGORIES</small><strong id="dashCategories">0</strong></article>
+<article class="admin-stat accent"><small>ORDERS</small><strong>—</strong><span>Order tracking not connected yet</span></article>
+<article class="admin-stat storage"><small>STORAGE</small><strong>LOCAL BROWSER</strong><span>Cloud Firestore connection is next</span></article>
+</div>
+<section class="admin-panel"><div class="panel-heading"><div><div class="dash-eyebrow">LATEST ACTIVITY</div><h2>Store overview<span>.</span></h2></div><button class="text-action" data-jump="products">MANAGE PRODUCTS ↗</button></div>
+<div class="dash-activity"><div class="activity-card"><h3>Product catalogue</h3><p id="dashProductNote">Your current product list is available in the Products section.</p></div><div class="activity-card"><h3>Admin access</h3><p>Firebase Authentication is active. Only the account with the admin role can access this dashboard.</p></div></div></section>
+</section>
+<section class="admin-view" id="productView"><section class="admin-panel"><div class="panel-heading"><div><div class="dash-eyebrow">CATALOGUE</div><h2>Product management<span>.</span></h2></div><span class="dash-eyebrow">FLOREVA STORE</span></div><p class="muted">يمكنك إضافة المنتجات وتعديلها وحذفها. يتم حفظ التغييرات محلياً في هذا المتصفح حالياً.</p>
+<form id="productForm" class="admin-form"><input name="name" placeholder="اسم المنتج بالعربية" required><input name="title" placeholder="اسم المنتج بالإنجليزية" required><input name="category" placeholder="القسم" required><input name="image" placeholder="مسار الصورة مثال assets/p-cleanser.jpg" required><input name="price" type="number" min="0" placeholder="السعر بالجنيه"><textarea name="description" placeholder="وصف المنتج"></textarea><button class="btn dark" type="submit">إضافة المنتج</button></form><h2>المنتجات الحالية</h2><div id="adminList" class="admin-list"></div></section></section>
+<section class="admin-view" id="categoriesView"><section class="admin-panel"><div class="dash-eyebrow">STORE CATEGORIES</div><h2>Categories<span style="color:var(--dash-accent)">.</span></h2><p>الأقسام تُستخرج حالياً من المنتجات الموجودة. لإضافة قسم جديد، أضف منتجاً وحدد القسم في نموذج المنتجات.</p><div id="dashCategoryList"></div></section></section>
+<section class="admin-view" id="ordersView"><section class="admin-panel"><div class="dash-eyebrow">ORDER MANAGEMENT</div><h2>Orders<span style="color:var(--dash-accent)">.</span></h2><p>لا توجد لوحة طلبات مرتبطة حالياً. الطلبات في النسخة الحالية تُرسل عبر واتساب.</p></section></section>
+</div></div></main>
+<script src="app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const labels={dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders'};
+ const views={dashboard:document.getElementById('dashboardView'),products:document.getElementById('productView'),categories:document.getElementById('categoriesView'),orders:document.getElementById('ordersView')};
+ function getProducts(){try{return JSON.parse(localStorage.getItem('floreva_products'))||[]}catch{return []}}
+ function stats(){const p=getProducts();const cats=[...new Set(p.map(x=>x.category).filter(Boolean))];document.getElementById('dashProducts').textContent=p.length||14;document.getElementById('dashCategories').textContent=cats.length||4;document.getElementById('dashProductNote').textContent=(p.length||14)+' products are currently listed in the storefront catalogue.';document.getElementById('dashCategoryList').innerHTML=cats.length?cats.map(c=>'<p class="activity-card">'+c+'</p>').join(''):'<p>No saved product categories yet.</p>'}
+ function show(v){if(v==='store'){location.href='index.html';return}Object.entries(views).forEach(([k,el])=>el.classList.toggle('active',k===v));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.getElementById('activeTitle').textContent=labels[v]||'Dashboard';if(v==='dashboard'||v==='categories')stats()}
+ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));
+ document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('en',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(new Date());stats();
+});
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyC4Wp9qW086Cy_JvM-PAIwiL0mbtFwBQYE",authDomain:"floreva-dcb08.firebaseapp.com",projectId:"floreva-dcb08",storageBucket:"floreva-dcb08.firebasestorage.app",messagingSenderId:"67773307800",appId:"1:67773307800:web:41d9528dc4d6376391e9ed",measurementId:"G-1R3HK7W25P"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-onAuthStateChanged(auth,async user=>{if(!user){location.replace("login.html");return}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()||snap.data().role!=="admin"){await signOut(auth);location.replace("login.html?denied=1");return}document.body.classList.add("ready")}catch(e){console.error(e);alert("تعذر التحقق من صلاحية الحساب. راجع اتصالك وإعدادات Firestore.");await signOut(auth);location.replace("login.html")}});
+onAuthStateChanged(auth,async user=>{if(!user){location.replace("login.html");return}try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()||snap.data().role!=="admin"){await signOut(auth);location.replace("login.html?denied=1");return}document.body.classList.add("ready")}catch(e){console.error(e);alert("تعذر التحقق من صلاحية الحساب.");await signOut(auth);location.replace("login.html")}});
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html")});
-</script></body></html>
+</script>
+</body></html>
