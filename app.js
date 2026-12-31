@@ -1,6 +1,6 @@
 import {db,storage,auth} from './firebase.js';
 import {collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
-import {ref,uploadBytes,getDownloadURL} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js';
+
 let products=[];
 const cartKey='floreva_cart',getCart=()=>JSON.parse(localStorage.getItem(cartKey)||'[]'),money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
 const seed=[
