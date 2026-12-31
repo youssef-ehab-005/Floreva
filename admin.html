@@ -253,10 +253,45 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));
  document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('en',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(new Date());stats();
  document.getElementById('importSeedBtn')?.addEventListener('click',async()=>{const items=window.florevaSeedProducts||[];if(!items.length){alert('انتظر تحميل الصفحة ثم حاول مرة أخرى');return}if(!confirm('استيراد المنتجات الافتراضية؟'))return;try{for(const item of items){const {id,...data}=item;await window.florevaSaveProduct(data)}alert('تم استيراد المنتجات إلى Firestore')}catch(e){alert('تعذر الاستيراد: '+e.message)}});
- window.addEventListener('floreva:products-updated',stats);const theme=localStorage.getItem('floreva_admin_theme')||'dark';document.body.classList.toggle('light',theme==='light');document.getElementById('themeToggle').textContent=theme==='dark'?'☼':'☾';
- function applyLanguage(){const ar=language==='ar';document.documentElement.lang=language;document.documentElement.dir=ar?'rtl':'ltr';document.getElementById('languageToggle').textContent=ar?'EN':'AR';document.querySelectorAll('[data-view]').forEach(b=>{const key=b.dataset.view;const names=ar?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',store:'عرض المتجر'}:{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',store:'View Store'};b.lastChild.textContent=names[key]||key});document.getElementById('activeTitle').textContent=labels[document.querySelector('.sidebar-link.active')?.dataset.view||'dashboard'];document.querySelector('.dash-intro .dash-eyebrow').textContent=ar?'إدارة المتجر':'STORE MANAGEMENT';document.querySelector('.dash-intro p').textContent=ar?'أدر منتجات Floreva من مكان واحد.':'Manage your Floreva products from one place.';document.querySelectorAll('.admin-stat small').forEach((el,i)=>el.textContent=(ar?['إجمالي المنتجات','أقسام المنتجات','الطلبات','التخزين']:['TOTAL PRODUCTS','PRODUCT CATEGORIES','ORDERS','STORAGE'])[i]);document.querySelector('.admin-stat.storage strong').textContent=ar?'قاعدة Firestore':'CLOUD FIRESTORE';document.querySelector('.admin-panel .panel-heading h2').innerHTML=ar?'نظرة عامة على المتجر<span>.</span>':'Store overview<span>.</span>';document.querySelector('.text-action').textContent=ar?'إدارة المنتجات ↗':'MANAGE PRODUCTS ↗';document.querySelectorAll('.admin-stat span')[1].textContent=ar?'المنتجات محفوظة سحابياً':'Products sync from Firestore';document.getElementById('logoutBtn').textContent=ar?'تسجيل الخروج':'SIGN OUT';document.querySelector('.workspace-actions a').textContent=ar?'عرض المتجر ↗':'VIEW STORE ↗';document.querySelector('.sidebar-footer').lastChild.textContent=ar?'تم التحقق من الحساب':'FIREBASE AUTHENTICATED';}
+ window.addEventListener('floreva:products-updated',stats);const theme=localStorage.getItem('floreva_admin_theme')||'dark';document.body.classList.toggle('light',theme==='dark');document.getElementById('themeToggle').textContent=theme==='dark'?'☼':'☾';
+ function applyLanguage(){
+  const ar=language==='ar';
+  const navNames=ar
+   ?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',customize:'تخصيص المتجر',navigation:'قائمة التنقل',store:'عرض المتجر'}
+   :{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',customize:'Customize',navigation:'Navigation Menu',store:'View Store'};
+  document.documentElement.lang=language;
+  document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-view]').forEach(b=>{
+   const key=b.dataset.view;
+   const label=navNames[key]||key;
+   const textNode=Array.from(b.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
+   if(textNode) textNode.textContent=label; else b.append(document.createTextNode(label));
+   b.setAttribute('aria-label',label);
+  });
+  const active=document.querySelector('.sidebar-link.active')?.dataset.view||'dashboard';
+  document.getElementById('activeTitle').textContent=navNames[active]||navNames.dashboard;
+  document.querySelector('.dash-intro .dash-eyebrow').textContent=ar?'إدارة المتجر':'STORE MANAGEMENT';
+  document.querySelector('.dash-intro h2').innerHTML=ar?'لوحة التحكم<span>.</span>':'Dashboard<span>.</span>';
+  document.querySelector('.dash-intro p').textContent=ar?'أدر منتجات Floreva من مكان واحد.':'Manage your Floreva products from one place.';
+  document.querySelectorAll('.admin-stat small').forEach((el,i)=>el.textContent=(ar?['إجمالي المنتجات','أقسام المنتجات','الطلبات المعلقة','التخزين']:['TOTAL PRODUCTS','PRODUCT CATEGORIES','PENDING ORDERS','STORAGE'])[i]||'');
+  document.querySelector('.admin-stat.storage strong').textContent=ar?'قاعدة Firestore':'CLOUD FIRESTORE';
+  document.querySelector('.admin-panel .panel-heading h2').innerHTML=ar?'نظرة عامة على المتجر<span>.</span>':'Store overview<span>.</span>';
+  document.querySelector('.text-action').textContent=ar?'إدارة المنتجات ↗':'MANAGE PRODUCTS ↗';
+  const note=document.querySelector('.admin-stat.accent span');
+  if(note) note.textContent=ar?'متابعة الطلبات المعلقة':'Pending order tracking';
+  const stock=document.querySelector('.admin-stat.alert span');
+  if(stock) stock.textContent=ar?'متابعة المخزون':'Inventory tracking';
+  document.querySelectorAll('.activity-card h3')[0].textContent=ar?'كتالوج المنتجات':'Product catalogue';
+  document.querySelectorAll('.activity-card h3')[1].textContent=ar?'صلاحية الإدارة':'Admin access';
+  document.querySelector('.activity-card p')?.setAttribute('dir',ar?'rtl':'ltr');
+  document.getElementById('logoutBtn').textContent=ar?'تسجيل الخروج':'SIGN OUT';
+  document.querySelector('.workspace-actions a').textContent=ar?'عرض المتجر ↗':'VIEW STORE ↗';
+  document.querySelector('.sidebar-footer').lastChild.textContent=ar?'تم التحقق من الحساب':'FIREBASE AUTHENTICATED';
+  document.getElementById('languageToggle').textContent=ar?'EN':'AR';
+  document.getElementById('languageToggle').title=ar?'Switch to English':'التبديل إلى العربية';
+ }
  applyLanguage();document.getElementById('languageToggle').addEventListener('click',()=>{language=language==='en'?'ar':'en';localStorage.setItem('floreva_admin_language',language);applyLanguage()});
- document.getElementById('themeToggle').addEventListener('click',()=>{const light=document.body.classList.toggle('light');localStorage.setItem('floreva_admin_theme',light?'light':'dark');document.getElementById('themeToggle').textContent=light?'☾':'☼'});
+ document.getElementById('themeToggle').addEventListener('click',()=>{const dark=document.body.classList.toggle('light');localStorage.setItem('floreva_admin_theme',dark?'dark':'light');document.getElementById('themeToggle').textContent=dark?'☼':'☾'});
  document.getElementById('accountToggle').addEventListener('click',()=>document.getElementById('accountMenu').classList.toggle('open'));document.addEventListener('click',e=>{if(!e.target.closest('.account-wrap'))document.getElementById('accountMenu').classList.remove('open')});
 });
 </script>
