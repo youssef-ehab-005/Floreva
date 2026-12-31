@@ -225,3 +225,32 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
  .floreva-home-hero .hero-buttons .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
  #products.section{padding-top:38px}
 }
+
+
+/* Floreva product cards — bold editorial grid inspired by Wafa */
+#products .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px;align-items:start}
+#products .product-card{min-width:0;display:flex;flex-direction:column;text-align:initial}
+#products .product-image-wrap{position:relative;width:100%;overflow:hidden;background:#f8edef}
+#products .product-card .product-image{height:clamp(260px,34vw,470px)!important;width:100%;background:#f8edef;overflow:hidden;position:relative}
+#products .product-card .product-image img{width:100%;height:100%;object-fit:cover;padding:0;display:block}
+#products .product-card .product-label{position:absolute;top:14px;inset-inline-start:14px;z-index:2;background:#a94e63;color:#fff;padding:10px 15px;font:800 11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+#products .product-stock-badge{position:absolute;top:14px;inset-inline-start:14px;z-index:3;background:#bd4050;color:#fff;padding:10px 14px;font:800 11px Arial,sans-serif;letter-spacing:1px}
+#products .product-card .wishlist-toggle{position:absolute;z-index:4;top:14px;inset-inline-end:14px;width:52px;height:52px;border:0;border-radius:50%;background:#171416;color:#fff;font-size:28px;display:grid;place-items:center}
+#products .product-card .wishlist-toggle.is-saved{color:#e6a9b8}
+#products .product-card .quick-add{position:absolute;z-index:3;left:6%;right:6%;bottom:18px;min-height:58px;border:0;border-radius:0;background:#fffdfd;color:#211d20;font:800 14px Arial,sans-serif;letter-spacing:1.4px;cursor:pointer}
+#products .product-card .quick-add:disabled{opacity:.55;cursor:not-allowed}
+#products .product-title-price{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#products .product-title-price h3{margin:0;font-size:16px}
+#products .product-title-price strong{white-space:nowrap;font-size:17px;color:inherit}
+#products .product-discount{display:inline-block;margin-top:9px;font-size:11px;font-weight:900;color:#a94e63}
+#products .product-old-price{display:block;color:#8c8085;font-size:12px;margin-top:5px}
+#products .product-info p{margin-top:9px;color:#8c8085}
+@media(max-width:700px){
+ #products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 12px!important}
+ #products .product-card .product-image{height:clamp(220px,68vw,370px)!important}
+ #products .product-card .wishlist-toggle{width:43px;height:43px;top:10px;inset-inline-end:10px;font-size:24px}
+ #products .product-card .product-label,#products .product-stock-badge{top:10px;inset-inline-start:10px;padding:8px 10px;font-size:9px}
+ #products .product-card .quick-add{left:5%;right:5%;bottom:12px;min-height:48px;font-size:11px}
+ #products .product-title-price h3{font-size:13px}
+ #products .product-title-price strong{font-size:13px}
+}
