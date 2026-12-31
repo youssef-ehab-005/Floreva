@@ -332,6 +332,33 @@ body.light .product-editor-panel,body.light .inventory-panel{background:#fff;col
 #productView .inventory-no-image{font:700 18px 'Playfair Display',serif;border:1px solid #e6cbd2}
 body.light #productView .inventory-table button[data-product-edit]{color:#633541!important;border-color:#cba3ad!important}
 body.light #productView .form-actions .outline{color:#633541!important;border-color:#cba3ad!important}
+
+/* Categories manager — Wafa layout adapted to Floreva palette */
+#categoriesView .admin-panel{position:relative}
+#categoriesView .admin-panel>h2{color:#fff!important;font:800 clamp(28px,3vw,40px)/1.2 Cairo,Arial,sans-serif!important;letter-spacing:-.5px;margin:10px 0 24px!important;opacity:1!important}
+#categoriesView .admin-panel>h2 span{color:#a94e63}
+#categoriesView .category-toolbar{position:absolute;top:38px;right:28px;display:flex;align-items:center;gap:14px}
+#categoriesView .category-toolbar label{font:800 10px Arial,sans-serif;letter-spacing:1.1px;color:#aaa}
+#categoriesView .category-toolbar select{width:165px;min-height:44px;padding:0 14px;border:1px solid #51474b;border-radius:6px;background:#171416;color:#fff;font:700 11px Arial,sans-serif;letter-spacing:.5px}
+#categoriesView .category-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;max-width:none;margin:0}
+#categoriesView .category-form input{width:100%;min-width:0;min-height:48px;padding:13px 15px;border:1px solid #51474b;border-radius:6px;background:#2b2529;color:#fff;font:14px Cairo,Arial,sans-serif}
+#categoriesView .category-form input::placeholder{color:#aaa}
+#categoriesView .category-form button{justify-self:start;min-width:160px;min-height:48px;padding:0 24px;border:0;border-radius:3px;background:#a94e63;color:#fff;font:800 11px Arial,sans-serif;letter-spacing:1px}
+#categoriesView .category-form button:hover{background:#633541}
+#categoriesView #categoryFeedback{grid-column:1/-1;min-height:18px;margin:0;color:#e6b6c2;font-size:12px}
+#categoriesView .category-list{margin-top:28px;border-top:1px solid #494044}
+#categoriesView .category-item{min-height:68px;padding:15px 4px;border-bottom:1px solid #494044;background:transparent}
+#categoriesView .category-item b{display:block;color:#fff;font:700 13px Cairo,Arial,sans-serif}
+#categoriesView .category-item small{display:block;margin-top:5px;color:#b8aeb2;font-size:11px}
+#categoriesView .category-item button{min-width:46px;min-height:32px;padding:7px 12px;border:1px solid #4c4247;background:#080808;color:#fff;font:800 9px Arial,sans-serif;letter-spacing:.5px}
+#categoriesView .category-item button.delete{border-color:#a94e63;background:#f8edef;color:#633541}
+#categoriesView .category-empty{padding:24px 4px;color:#b8aeb2;font-size:13px}
+@media(max-width:760px){
+ #categoriesView .category-toolbar{position:static;margin:-8px 0 20px;justify-content:space-between}
+ #categoriesView .category-toolbar select{flex:1;max-width:190px}
+ #categoriesView .category-form{grid-template-columns:1fr}
+ #categoriesView #categoryFeedback{grid-column:auto}
+}
 </style>
 </head>
 <body>
