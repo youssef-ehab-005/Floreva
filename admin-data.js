@@ -1,6 +1,6 @@
 import {auth,db} from './firebase.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {collection,doc,getDoc,setDoc,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,6 +15,42 @@ const sections=[
  ['customize','تخصيص المتجر','customize','لون الهوية (HEX)','text','#a94e63'],
  ['navigation','قائمة التنقل','navigation','روابط القائمة (كل رابط في سطر: الاسم | الرابط)','textarea','المنتجات | #products\nعن Floreva | #about\nتواصل معنا | #contact']
 ];
+let categories=[];
+function mountCategories(){
+ const host=$('categoriesView');if(!host||$('categoryManagerForm'))return;
+ const panel=host.querySelector('.admin-panel');if(!panel)return;
+ panel.innerHTML=`
+  <div class="dash-eyebrow">STORE CATEGORIES</div>
+  <div class="category-manager-head"><h2>Manage categories<span>.</span></h2><label class="category-page-label">MANAGE PAGE <select id="categoryPage"><option value="ALL">ALL</option><option value="العناية بالبشرة">العناية بالبشرة</option><option value="العناية بالشعر">العناية بالشعر</option><option value="المكياج">المكياج</option><option value="العطور">العطور</option></select></label></div>
+  <form id="categoryManagerForm" class="category-manager-form">
+   <input name="name" placeholder="e.g. Skin Care / Face Care" required>
+   <input name="nameAr" placeholder="اسم القسم بالعربية (اختياري)">
+   <button class="btn category-add-btn" type="submit">ADD CATEGORY</button>
+   <p class="category-feedback" role="status"></p>
+  </form>
+  <div id="categoryManagerList" class="category-manager-list"><p>Loading categories...</p></div>`;
+ const form=$('categoryManagerForm');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();const name=form.elements.name.value.trim(),nameAr=form.elements.nameAr.value.trim(),page=$('categoryPage').value;
+  if(!name)return;const feedback=form.querySelector('.category-feedback');
+  try{await addDoc(collection(db,'categories'),{name,nameAr,page,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});form.reset();feedback.textContent='Category added successfully.'}
+  catch(err){feedback.textContent='Could not save category: '+err.message}
+ });
+ $('categoryManagerList').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-action]');if(!btn)return;const id=btn.dataset.id,cat=categories.find(x=>x.id===id);if(!cat)return;
+  if(btn.dataset.action==='delete'){if(!confirm('Delete this category?'))return;try{await deleteDoc(doc(db,'categories',id))}catch(err){alert('Could not delete category: '+err.message)}}
+  if(btn.dataset.action==='edit'){
+   const name=prompt('Category name (English)',cat.name||'');if(name===null)return;
+   const nameAr=prompt('Category name in Arabic',cat.nameAr||'');if(nameAr===null)return;
+   const page=prompt('Manage page (ALL / العناية بالبشرة / العناية بالشعر / المكياج / العطور)',cat.page||'ALL');if(page===null)return;
+   try{await updateDoc(doc(db,'categories',id),{name:name.trim(),nameAr:nameAr.trim(),page:page.trim()||'ALL',updatedAt:serverTimestamp()})}catch(err){alert('Could not update category: '+err.message)}
+  }
+ });
+}
+function renderCategories(){
+ const list=$('categoryManagerList');if(!list)return;
+ list.innerHTML=categories.length?categories.map(c=>`<div class="category-row"><div><strong>${esc(c.name)}</strong>${c.nameAr?'<small>'+esc(c.nameAr)+'</small>':''}<small>${esc(c.page||'ALL')}</small></div><div class="category-actions"><button type="button" data-action="edit" data-id="${esc(c.id)}">EDIT</button><button type="button" class="delete" data-action="delete" data-id="${esc(c.id)}">DELETE</button></div></div>`).join(''):'<p class="category-empty">No saved categories yet.</p>';
+}
 function mountSettings(){
  for(const [view,title,key,label,type,def] of sections){
   const host=$(view+'View');if(!host)continue;
@@ -46,7 +82,9 @@ onAuthStateChanged(auth,async user=>{
  try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()||snap.data().role!=='admin'){location.replace('login.html?denied=1');return}
   if($('accountEmail'))$('accountEmail').textContent=user.email||'Admin';
   mountSettings();
+  mountCategories();
   onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()},e=>console.error(e));
+  onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));renderCategories();refreshDashboard()},e=>console.error(e));
   onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>d.data());refreshDashboard()},e=>console.error(e));
   onSnapshot(collection(db,'settings'),s=>{settings=Object.fromEntries(s.docs.map(d=>[d.id,d.data().value]));applySettings()},e=>console.error(e));
  }catch(e){console.error(e);alert('تعذر التحقق من صلاحية الإدارة: '+e.message)}
