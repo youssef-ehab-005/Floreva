@@ -82,7 +82,7 @@ function mountProducts(){
   if(b&&confirm('Delete this order?'))try{await deleteDoc(doc(db,'orders',b.dataset.orderDelete))}catch(x){alert(x.message)}
  });
 }
-function $(selector){return [...document.querySelectorAll(selector)]}
+function $$(selector){return [...document.querySelectorAll(selector)]}
 function updateOrderSelection(){
  const selected=$('input[data-order-select]:checked').length,total=$('input[data-order-select]').length;
  const all=$('ordersSelectAll'),btn=$('ordersDeleteSelected');
