@@ -241,6 +241,21 @@ body.dark-mode #productView .admin-panel h2{color:#f8f3f4!important}
 body.dark-mode #productView .admin-form input,body.dark-mode #productView .admin-form textarea{background:#302a2e!important;color:#f8f3f4!important}
 body.dark-mode #productView .admin-list{color:#f8f3f4!important}
 body:not(.dark-mode) #productView .admin-panel{background:#fff!important;color:#292326!important}
+
+/* Functional admin lists and responsive management forms */
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.admin-form input,.admin-form select,.admin-form textarea{width:100%;min-width:0;padding:13px;border:1px solid #e6d7db;border-radius:4px;background:#fff;color:#292326;font:inherit}
+.admin-form textarea{grid-column:1/-1;min-height:100px}
+.admin-form button{justify-self:start;min-height:42px;padding:10px 20px}
+.admin-list{display:grid;gap:9px;margin-top:20px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px;border:1px solid #eee2e4;background:#fff;color:#292326}
+.admin-item>div:first-child{display:grid;gap:5px;min-width:0}
+.admin-item small{display:block;color:#82777a;overflow-wrap:anywhere}
+.admin-item button{padding:8px 12px;border:1px solid #ead4d9;background:#f8edef;color:#633541;cursor:pointer}
+.admin-item button.delete{background:#633541;color:white}
+.delivery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.delivery-grid label{display:grid;gap:6px;font-size:12px}
+@media(max-width:700px){.admin-form{grid-template-columns:1fr}.admin-item{align-items:flex-start;flex-direction:column}.delivery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -303,8 +318,8 @@ body:not(.dark-mode) #productView .admin-panel{background:#fff!important;color:#
 document.addEventListener('DOMContentLoaded',()=>{
  const translations={en:{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders','View Store':'View Store','STORE MANAGEMENT':'STORE MANAGEMENT','Manage your Floreva products from one place.':'Manage your Floreva products from one place.','TOTAL PRODUCTS':'TOTAL PRODUCTS','PRODUCT CATEGORIES':'PRODUCT CATEGORIES','ORDERS':'ORDERS','STORAGE':'STORAGE','LOCAL BROWSER':'LOCAL BROWSER','LATEST ACTIVITY':'LATEST ACTIVITY','Store overview':'Store overview','MANAGE PRODUCTS ↗':'MANAGE PRODUCTS ↗','Product catalogue':'Product catalogue','Admin access':'Admin access','FIREBASE AUTHENTICATED':'FIREBASE AUTHENTICATED','SIGN OUT':'SIGN OUT','VIEW STORE ↗':'VIEW STORE ↗'},ar:{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات','View Store':'عرض المتجر','STORE MANAGEMENT':'إدارة المتجر','Manage your Floreva products from one place.':'أدر منتجات Floreva من مكان واحد.','TOTAL PRODUCTS':'إجمالي المنتجات','PRODUCT CATEGORIES':'أقسام المنتجات','ORDERS':'الطلبات','STORAGE':'التخزين','LOCAL BROWSER':'المتصفح المحلي','LATEST ACTIVITY':'أحدث النشاطات','Store overview':'نظرة عامة على المتجر','MANAGE PRODUCTS ↗':'إدارة المنتجات ↗','Product catalogue':'كتالوج المنتجات','Admin access':'صلاحية الإدارة','FIREBASE AUTHENTICATED':'تم التحقق من الحساب','SIGN OUT':'تسجيل الخروج','VIEW STORE ↗':'عرض المتجر ↗'}};
  let language=localStorage.getItem('floreva_admin_language')||'en';
- const labels=language==='ar'?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',customize:'تخصيص المتجر',navigation:'قائمة التنقل'}:{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',customize:'Customize',navigation:'Navigation Menu'};
- const views={dashboard:document.getElementById('dashboardView'),products:document.getElementById('productView'),categories:document.getElementById('categoriesView'),orders:document.getElementById('ordersView'),customers:document.getElementById('customersView'),status:document.getElementById('statusView'),homepage:document.getElementById('homepageView'),contact:document.getElementById('contactView'),promos:document.getElementById('promosView'),delivery:document.getElementById('deliveryView'),customize:document.getElementById('customizeView'),navigation:document.getElementById('navigationView')};
+ const labels=language==='ar'?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',navigation:'قائمة التنقل'}:{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',navigation:'Navigation Menu'};
+ const views={dashboard:document.getElementById('dashboardView'),products:document.getElementById('productView'),categories:document.getElementById('categoriesView'),orders:document.getElementById('ordersView'),customers:document.getElementById('customersView'),status:document.getElementById('statusView'),homepage:document.getElementById('homepageView'),contact:document.getElementById('contactView'),promos:document.getElementById('promosView'),delivery:document.getElementById('deliveryView'),navigation:document.getElementById('navigationView')};
  function getProducts(){try{return typeof window.getFlorevaProducts==='function'?window.getFlorevaProducts():[]}catch{return []}}
  function stats(){const p=getProducts();const cats=[...new Set(p.map(x=>x.category).filter(Boolean))];document.getElementById('dashProducts').textContent=p.length;document.getElementById('dashCategories').textContent=cats.length;document.getElementById('dashProductNote').textContent=p.length+' products are currently listed in the Firestore catalogue.';const categoryList=document.getElementById('dashCategoryList');if(categoryList)categoryList.innerHTML=cats.length?cats.map(c=>'<p class="activity-card">'+c+'</p>').join(''):'<p>No saved product categories yet.</p>'}
  function show(v){if(v==='store'){location.href='index.html';return}Object.entries(views).forEach(([k,el])=>el.classList.toggle('active',k===v));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.getElementById('activeTitle').textContent=labels[v]||'Dashboard';if(v==='dashboard'||v==='categories')stats()}
@@ -315,8 +330,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  function applyLanguage(){
   const ar=language==='ar';
   const navNames=ar
-   ?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',customize:'تخصيص المتجر',navigation:'قائمة التنقل',store:'عرض المتجر'}
-   :{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',customize:'Customize',navigation:'Navigation Menu',store:'View Store'};
+   ?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',navigation:'قائمة التنقل',store:'عرض المتجر'}
+   :{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',navigation:'Navigation Menu',store:'View Store'};
   document.documentElement.lang=language;
   document.documentElement.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-view]').forEach(b=>{
