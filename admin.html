@@ -66,6 +66,28 @@ body.light .admin-panel{background:#fff;border-color:#e2d7db}
 body.light .activity-card{background:#fff;border-color:#e2d7db}
 @media(max-width:1000px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{padding:12px}.sidebar-brand{display:none}.sidebar-nav{display:flex;overflow:auto}.sidebar-link{white-space:nowrap;min-height:42px;width:auto}.admin-content{padding:22px 14px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.category-manager-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:12px 0 22px}
+.category-manager-head h2{font:800 38px Cairo,Arial,sans-serif;margin:0;color:#f7f4f4}
+.category-manager-head h2 span{color:#e45a2a}
+.category-page-label{display:flex;align-items:center;gap:12px;color:#aaa;font:700 10px Arial;letter-spacing:1px}
+.category-page-label select{min-width:160px;background:#111;color:#eee;border:1px solid #393939;padding:13px;border-radius:6px}
+.category-manager-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 44px}
+.category-manager-form input{width:100%;min-width:0;background:#fff;color:#222;border:1px solid #ddd;padding:15px 14px;border-radius:2px;font:600 14px Cairo,Arial}
+.category-add-btn{grid-column:1;justify-self:start;background:#f05a24!important;color:#111!important;border:0!important;border-radius:0!important;padding:15px 27px!important;font:800 12px Arial!important;letter-spacing:1px;min-height:50px}
+.category-feedback{grid-column:1/-1;color:#d9a1ae;margin:0;font-size:12px}
+.category-manager-list{border-top:1px solid #393939}
+.category-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 5px;border-bottom:1px solid #393939}
+.category-row strong{display:block;color:#f4eeee;font-size:14px}
+.category-row small{display:block;color:#a99da1;font-size:11px;margin-top:5px}
+.category-actions{display:flex;gap:8px}
+.category-actions button{border:0;background:#090909;color:#fff;padding:9px 13px;font:800 10px Arial;cursor:pointer}
+.category-actions button.delete{background:#f1eeee;color:#a33b3b}
+.category-empty{color:#aaa;padding:18px 5px}
+body.light .category-manager-head h2,body.light .category-row strong{color:#292326}
+body.light .category-manager-list,.light .category-row{border-color:#e2d7db}
+@media(max-width:700px){.category-manager-head{align-items:flex-start;flex-direction:column}.category-manager-form{grid-template-columns:1fr}.category-add-btn{grid-column:1}.category-row{align-items:flex-start;flex-direction:column;width:100%}}
+
 </style>
 </head>
 <body>
@@ -111,7 +133,7 @@ body.light .activity-card{background:#fff;border-color:#e2d7db}
 </section>
 <section class="admin-view" id="productView"><section class="admin-panel"><div class="panel-heading"><div><div class="dash-eyebrow">CATALOGUE</div><h2>Product management<span>.</span></h2></div><span class="dash-eyebrow">FLOREVA STORE</span></div><p class="muted">يمكنك إضافة المنتجات وتعديلها وحذفها. تُحفظ المنتجات وصورها في Firestore وFirebase Storage.</p>
 <form id="productForm" class="admin-form"><input name="name" placeholder="اسم المنتج بالعربية" required><input name="title" placeholder="اسم المنتج بالإنجليزية" required><input name="category" placeholder="القسم" required><input name="image" placeholder="رابط الصورة أو مسارها"><input name="imageFile" type="file" accept="image/*"><input name="price" type="number" min="0" placeholder="السعر بالجنيه"><textarea name="description" placeholder="وصف المنتج"></textarea><button class="btn dark" type="submit">إضافة المنتج</button></form><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px"><h2>المنتجات الحالية</h2><button type="button" class="btn dark" id="importSeedBtn">استيراد المنتجات الافتراضية إلى Firestore</button></div><div id="adminList" class="admin-list"></div></section></section>
-<section class="admin-view" id="categoriesView"><section class="admin-panel"><div class="dash-eyebrow">STORE CATEGORIES</div><h2>Categories<span style="color:var(--dash-accent)">.</span></h2><p>الأقسام تُستخرج حالياً من المنتجات الموجودة. لإضافة قسم جديد، أضف منتجاً وحدد القسم في نموذج المنتجات.</p><div id="dashCategoryList"></div></section></section>
+<section class="admin-view" id="categoriesView"><section class="admin-panel"><div class="dash-eyebrow">STORE CATEGORIES</div><h2>Categories<span style="color:var(--dash-accent)">.</span></h2><p>Manage your Floreva store categories.</p></section></section>
 <section class="admin-view" id="ordersView"><section class="admin-panel"><div class="dash-eyebrow">ORDER MANAGEMENT</div><h2>Orders<span style="color:var(--dash-accent)">.</span></h2><p>الطلبات المسجلة من المتجر تظهر هنا مباشرة من Firestore.</p><div id="ordersAdminList" class="admin-list"></div></section></section>
 <section class="admin-view" id="customersView"><section class="admin-panel"><div class="dash-eyebrow">CUSTOMER MANAGEMENT</div><h2>Customers<span style="color:var(--dash-accent)">.</span></h2><p>يتم عرض بيانات العملاء المستخرجة من الطلبات المحفوظة في Firestore.</p></section></section>
 <section class="admin-view" id="statusView"><section class="admin-panel"><div class="dash-eyebrow">STORE STATUS</div><h2>Store Status<span style="color:var(--dash-accent)">.</span></h2><p>يمكنك تعديل حالة استقبال الطلبات وحفظها في Firestore.</p></section></section>
