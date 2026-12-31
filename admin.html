@@ -29,6 +29,43 @@ html[dir="ltr"] .sidebar-link{text-align:left}html[dir="ltr"] .admin-sidebar{bor
 @media(max-width:700px){.top-tools{gap:6px}.round-tool{width:40px;height:40px}.account-trigger{width:44px;height:44px}.admin-top-actions{gap:6px}.admin-top-actions .admin-mode{display:none}.account-menu{top:54px}}
 @media(max-width:1000px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-layout{grid-template-columns:210px minmax(0,1fr)}}
 @media(max-width:700px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{padding:12px;gap:10px}.sidebar-brand{display:none}.sidebar-nav{display:flex;overflow:auto}.sidebar-link{white-space:nowrap;width:auto;padding:10px}.sidebar-footer{display:none}.admin-content{padding:22px 14px}.workspace-head{align-items:flex-start;flex-direction:column}.workspace-actions{flex-wrap:wrap}.admin-stats{grid-template-columns:1fr 1fr;gap:8px}.admin-stat{padding:15px;min-height:105px}.admin-stat strong{font-size:25px}.dash-activity{grid-template-columns:1fr}.admin-topbar{padding:0 14px}.admin-top-actions .admin-mode{display:none}}
+
+/* Wafa-inspired admin refinement, retaining Floreva branding */
+.admin-layout{grid-template-columns:245px minmax(0,1fr);direction:inherit}
+.admin-sidebar{background:#171717;border-color:#343434;padding:26px 16px;gap:22px}
+.sidebar-brand{padding:5px 10px 28px;border-color:#343434}
+.sidebar-nav{gap:6px}
+.sidebar-link{min-height:48px;border-radius:2px;padding:13px 14px;font-weight:800;letter-spacing:.2px;color:#c8c5c4}
+.sidebar-link:hover,.sidebar-link.active{background:#383127;color:#e3bf55}
+.sidebar-icon{color:#c8a76a;font-size:16px}
+.sidebar-footer{border-color:#343434}
+.admin-content{padding:32px clamp(20px,3vw,48px)}
+.workspace-head{margin-bottom:30px;padding-bottom:24px}
+.workspace-head h1{font-weight:800;letter-spacing:-1px}
+.dash-intro h2{font-weight:800;letter-spacing:-2px}
+.admin-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.admin-stat{background:#1e1e1e;border:1px solid #383838;padding:24px 22px;min-height:132px}
+.admin-stat small{letter-spacing:1.3px;color:#888}
+.admin-stat strong{font-size:30px}
+.admin-stat.accent{border:2px solid #c69a43;background:#382b1b}
+.admin-stat.alert{border:2px solid #a85b3c;background:#35231e}
+.admin-stat.alert strong{color:#e1a36b}
+.admin-panel{background:#1e1e1e;border-color:#383838;padding:25px}
+.panel-heading h2{font-weight:800;letter-spacing:-.8px}
+.activity-card{background:#202020;border-color:#383838}
+#productView .admin-panel{background:#fff;border-color:#eee2e4}
+#productView .product-form input,#productView .product-form textarea,#productView .product-form select{border-radius:2px}
+#productView .admin-form button{min-height:46px}
+body.light .admin-sidebar{background:#fff;border-color:#e2d7db}
+body.light .sidebar-link{color:#625a5d}
+body.light .sidebar-link:hover,body.light .sidebar-link.active{background:#f4e7ea;color:#914b5d}
+body.light .admin-stat{background:#fff;border-color:#e2d7db}
+body.light .admin-stat.accent{background:#fff5e5;border-color:#c69a43}
+body.light .admin-stat.alert{background:#fff0e9;border-color:#a85b3c}
+body.light .admin-panel{background:#fff;border-color:#e2d7db}
+body.light .activity-card{background:#fff;border-color:#e2d7db}
+@media(max-width:1000px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{padding:12px}.sidebar-brand{display:none}.sidebar-nav{display:flex;overflow:auto}.sidebar-link{white-space:nowrap;min-height:42px;width:auto}.admin-content{padding:22px 14px}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -66,7 +103,7 @@ html[dir="ltr"] .sidebar-link{text-align:left}html[dir="ltr"] .admin-sidebar{bor
 <div class="admin-stats">
 <article class="admin-stat"><small>TOTAL PRODUCTS</small><strong id="dashProducts">0</strong></article>
 <article class="admin-stat"><small>PRODUCT CATEGORIES</small><strong id="dashCategories">0</strong></article>
-<article class="admin-stat accent"><small>ORDERS</small><strong>—</strong><span>Order tracking not connected yet</span></article>
+<article class="admin-stat accent"><small>PENDING ORDERS</small><strong>—</strong><span>Order tracking not connected yet</span></article><article class="admin-stat alert"><small>LOW STOCK / OUT OF STOCK</small><strong>—</strong><span>Inventory tracking not connected yet</span></article>
 <article class="admin-stat storage"><small>STORAGE</small><strong>LOCAL BROWSER</strong><span>Cloud Firestore connection is next</span></article>
 </div>
 <section class="admin-panel"><div class="panel-heading"><div><div class="dash-eyebrow">LATEST ACTIVITY</div><h2>Store overview<span>.</span></h2></div><button class="text-action" data-jump="products">MANAGE PRODUCTS ↗</button></div>
@@ -93,7 +130,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const labels=language==='ar'?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',customize:'تخصيص المتجر',navigation:'قائمة التنقل'}:{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',customize:'Customize',navigation:'Navigation Menu'};
  const views={dashboard:document.getElementById('dashboardView'),products:document.getElementById('productView'),categories:document.getElementById('categoriesView'),orders:document.getElementById('ordersView'),customers:document.getElementById('customersView'),status:document.getElementById('statusView'),homepage:document.getElementById('homepageView'),contact:document.getElementById('contactView'),promos:document.getElementById('promosView'),delivery:document.getElementById('deliveryView'),customize:document.getElementById('customizeView'),navigation:document.getElementById('navigationView')};
  function getProducts(){try{return JSON.parse(localStorage.getItem('floreva_products'))||[]}catch{return []}}
- function stats(){const p=getProducts();const cats=[...new Set(p.map(x=>x.category).filter(Boolean))];document.getElementById('dashProducts').textContent=p.length||14;document.getElementById('dashCategories').textContent=cats.length||4;document.getElementById('dashProductNote').textContent=(p.length||14)+' products are currently listed in the storefront catalogue.';document.getElementById('dashCategoryList').innerHTML=cats.length?cats.map(c=>'<p class="activity-card">'+c+'</p>').join(''):'<p>No saved product categories yet.</p>'}
+ function stats(){const p=getProducts();const cats=[...new Set(p.map(x=>x.category).filter(Boolean))];document.getElementById('dashProducts').textContent=p.length;document.getElementById('dashCategories').textContent=cats.length;document.getElementById('dashProductNote').textContent=p.length+' products are currently listed in the storefront catalogue.';document.getElementById('dashCategoryList').innerHTML=cats.length?cats.map(c=>'<p class="activity-card">'+c+'</p>').join(''):'<p>No saved product categories yet.</p>'}
  function show(v){if(v==='store'){location.href='index.html';return}Object.entries(views).forEach(([k,el])=>el.classList.toggle('active',k===v));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.getElementById('activeTitle').textContent=labels[v]||'Dashboard';if(v==='dashboard'||v==='categories')stats()}
  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));
  document.getElementById('todayLabel').textContent=new Intl.DateTimeFormat('en',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(new Date());stats();
