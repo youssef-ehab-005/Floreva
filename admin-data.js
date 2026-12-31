@@ -56,8 +56,63 @@ function mountProducts(){
  }catch(x){setStatus($('formMessage'),'Could not save product: '+x.message)}});
  $('inventory')?.addEventListener('click',async e=>{const edit=e.target.closest('[data-product-edit]'),del=e.target.closest('[data-product-delete]');try{if(edit){const p=products.find(x=>x.id===edit.dataset.productEdit);if(!p)return;editingProduct=p;pendingImages=[];f.elements.id.value=p.id;f.elements.name.value=p.name||p.title||'';f.elements.price.value=p.price||'';f.elements.comparePrice.value=p.comparePrice||p.oldPrice||'';syncProductCategoryOptions(p.category||'');f.elements.category.value=p.category||'';f.elements.tag.value=p.tag||p.label||'';f.elements.image.value=p.image||'';f.elements.stock.value=p.stock??0;f.elements.description.value=p.description||'';$('formHeading').textContent='Edit product.';$('formMode').textContent='EDITING ITEM';$('saveButton').textContent='UPDATE PRODUCT';$('githubUploadStatus').textContent='Choose new images to replace the current gallery.';updateGallery();updateDiscount();f.scrollIntoView({behavior:'smooth',block:'start'})}if(del&&confirm('Delete this product?'))await deleteDoc(doc(db,'products',del.dataset.productDelete))}catch(x){alert(x.message)}});
  updateGallery();updateDiscount();
-}function mountOrders(){panel('orders','ORDER MANAGEMENT','Customer orders<span>.</span>',`<div class="admin-form"><input id="orderSearch" type="search" placeholder="Search by name, phone or order ID"><select id="orderStatus"><option value="">All statuses</option><option>pending</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></div><div id="ordersListAdmin" class="admin-list"></div>`);$('orderSearch').addEventListener('input',renderOrders);$('orderStatus').addEventListener('change',renderOrders);$('ordersListAdmin').addEventListener('change',async e=>{if(e.target.matches('[data-order-status]'))try{await updateDoc(doc(db,'orders',e.target.dataset.orderStatus),{status:e.target.value,updatedAt:serverTimestamp()})}catch(x){alert(x.message)}});$('ordersListAdmin').addEventListener('click',async e=>{const b=e.target.closest('[data-order-delete]');if(b&&confirm('Delete this order?'))try{await deleteDoc(doc(db,'orders',b.dataset.orderDelete))}catch(x){alert(x.message)}})}
-function renderOrders(){const el=$('ordersListAdmin');if(!el)return;const q=($('orderSearch')?.value||'').toLowerCase(),st=$('orderStatus')?.value||'';const rows=orders.filter(o=>(!st||String(o.status||'pending').toLowerCase()===st)&&[o.id,o.customer?.name,o.customer?.phone,o.customer?.email].join(' ').toLowerCase().includes(q));el.innerHTML=rows.map(o=>`<article class="admin-item"><div><b>#${esc(o.id)}</b><small>${esc(o.customer?.name||'Customer')} · ${esc(o.customer?.phone||'')}</small><small>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.quantity||1)).join('، ')}</small><strong>${money(o.total)}</strong></div><div><select data-order-status="${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${String(o.status||'pending').toLowerCase()===s?'selected':''}>${s}</option>`).join('')}</select><button class="delete" data-order-delete="${esc(o.id)}">DELETE</button></div></article>`).join('')||'<p>No matching orders.</p>'}
+}function mountOrders(){
+ panel('orders','ORDER HISTORY','Customer orders<span>.</span>',`
+ <div class="orders-toolbar">
+  <label class="orders-select-all"><input id="ordersSelectAll" type="checkbox"> <span>Select all</span></label>
+  <button class="orders-delete-selected" id="ordersDeleteSelected" type="button" disabled>DELETE SELECTED (0)</button>
+  <input id="orderSearch" type="search" placeholder="Search order / customer...">
+  <select id="orderStatus"><option value="">All statuses</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
+ </div>
+ <div id="ordersListAdmin" class="orders-list"></div>`);
+ $('orderSearch').addEventListener('input',renderOrders);
+ $('orderStatus').addEventListener('change',renderOrders);
+ $('ordersSelectAll').addEventListener('change',e=>{$('input[data-order-select]').forEach(x=>x.checked=e.target.checked);updateOrderSelection()});
+ $('ordersDeleteSelected').addEventListener('click',async()=>{
+  const ids=$('input[data-order-select]:checked').map(x=>x.dataset.orderSelect);
+  if(!ids.length||!confirm('Delete '+ids.length+' selected order(s)?'))return;
+  try{await Promise.all(ids.map(id=>deleteDoc(doc(db,'orders',id))))}catch(x){alert(x.message)}
+ });
+ $('ordersListAdmin').addEventListener('change',async e=>{
+  if(e.target.matches('[data-order-status]'))try{await updateDoc(doc(db,'orders',e.target.dataset.orderStatus),{status:e.target.value,updatedAt:serverTimestamp()})}catch(x){alert(x.message)}
+  if(e.target.matches('[data-order-select]'))updateOrderSelection();
+ });
+ $('ordersListAdmin').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-order-delete]');
+  if(b&&confirm('Delete this order?'))try{await deleteDoc(doc(db,'orders',b.dataset.orderDelete))}catch(x){alert(x.message)}
+ });
+}
+function $(selector){return [...document.querySelectorAll(selector)]}
+function updateOrderSelection(){
+ const selected=$('input[data-order-select]:checked').length,total=$('input[data-order-select]').length;
+ const all=$('ordersSelectAll'),btn=$('ordersDeleteSelected');
+ if(all){all.checked=total>0&&selected===total;all.indeterminate=selected>0&&selected<total}
+ if(btn){btn.textContent='DELETE SELECTED ('+selected+')';btn.disabled=!selected}
+}
+function renderOrders(){
+ const el=$('ordersListAdmin');if(!el)return;
+ const q=($('orderSearch')?.value||'').toLowerCase(),st=$('orderStatus')?.value||'';
+ const rows=orders.filter(o=>{
+  const c=o.customer||o.customerInfo||{};
+  return (!st||String(o.status||'pending').toLowerCase()===st)&&[o.id,c.name,c.phone,c.email,o.orderNumber].join(' ').toLowerCase().includes(q)
+ });
+ const statuses=['pending','processing','shipped','delivered','cancelled'];
+ const dateText=o=>{const v=o.createdAt?.toDate?o.createdAt.toDate():o.createdAt?.seconds?new Date(o.createdAt.seconds*1000):o.createdAt?new Date(o.createdAt):null;return v&&!Number.isNaN(v.getTime())?v.toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Date unavailable'};
+ el.innerHTML=rows.map(o=>{
+  const c=o.customer||o.customerInfo||{},items=Array.isArray(o.items)?o.items:[];
+  const id=String(o.id||''),status=String(o.status||'pending').toLowerCase();
+  const itemHtml=items.map(i=>{
+   const image=i.image||i.imageUrl||i.productImage||'';
+   const name=i.name||i.title||'Product';
+   const qty=Number(i.quantity||i.qty||1),price=Number(i.price||i.unitPrice||0);
+   return '<div class="order-product">'+(image?'<img src="'+esc(image)+'" alt="">':'<span class="order-product-placeholder">F</span>')+'<div><b>'+esc(name)+'</b><small>Qty: '+qty+'</small><strong>'+money(price*qty)+'</strong></div></div>'
+  }).join('');
+  const address=c.address||o.address||o.shippingAddress||'';
+  const payment=o.paymentMethod||o.payment||o.paymentType||'';
+  return '<article class="order-card"><div class="order-card-head"><label class="order-check"><input type="checkbox" data-order-select="'+esc(id)+'"></label><div class="order-id"><b>'+esc(o.orderNumber||('FL-'+id.slice(-8).toUpperCase()))+'</b><small>'+dateText(o)+'</small></div><select data-order-status="'+esc(id)+'">'+statuses.map(s=>'<option value="'+s+'" '+(status===s?'selected':'')+'>'+s[0].toUpperCase()+s.slice(1)+'</option>').join('')+'</select><button class="order-delete" data-order-delete="'+esc(id)+'" type="button">DELETE ORDER</button></div><div class="order-card-body"><div class="order-customer"><b>'+esc(c.name||o.customerName||'Customer')+'</b>'+(c.phone||o.phone?'<a href="tel:'+esc(c.phone||o.phone)+'">'+esc(c.phone||o.phone)+' ↗</a>':'')+(c.email?'<small>'+esc(c.email)+'</small>':'')+(address?'<small>'+esc(address)+'</small>':'')+'</div><div class="order-products">'+(itemHtml||'<span class="order-empty-items">Order items</span>')+'</div><div class="order-total"><small>'+esc(payment||'Order total')+'</small><strong>'+money(o.total??o.grandTotal??o.totalAmount)+'</strong></div></div></article>'
+ }).join('')||'<p class="orders-empty">No matching orders.</p>';
+ updateOrderSelection();
+}
 function renderCustomers(){const el=$('customersList');if(!el)return;const map=new Map();orders.forEach(o=>{const c=o.customer||{},key=c.phone||c.email||c.name||'unknown';const v=map.get(key)||{...c,count:0,total:0};v.count++;v.total+=Number(o.total||0);map.set(key,v)});el.innerHTML=[...map.values()].map(c=>`<div class="admin-item"><div><b>${esc(c.name||'Customer')}</b><small>${esc(c.phone||'')} · ${esc(c.email||'')}</small></div><div>${c.count} orders · ${money(c.total)}</div></div>`).join('')||'<p>No customer data yet.</p>'}
 function mountCustomers(){panel('customers','CUSTOMER MANAGEMENT','Customers<span>.</span>','<input id="customerSearch" type="search" placeholder="Search customers"><div id="customersList" class="admin-list"></div>');$('customerSearch').addEventListener('input',()=>{const q=$('customerSearch').value.toLowerCase();$('customersList').querySelectorAll('.admin-item').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})}
 function mountSettings(){
