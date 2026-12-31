@@ -29,8 +29,16 @@ function renderProducts(){
  el.innerHTML=rows.length?'<div class="inventory-table-wrap"><table class="inventory-table"><thead><tr><th>PRODUCT</th><th>PAGE</th><th>CATEGORY</th><th>PRICE</th><th>STOCK</th><th>LABEL</th><th>ACTIONS</th></tr></thead><tbody>'+rows.map(p=>{const imgs=Array.isArray(p.images)?p.images:[];return '<tr class="'+(Number(p.stock||0)<=0?'out-of-stock-row':'')+'"><td><div class="inventory-product">'+(p.image?'<img src="'+esc(p.image)+'" alt="">':'<span class="inventory-no-image">F</span>')+'<div><b>'+esc(p.name||p.title)+'</b><small>ID: '+esc(p.id)+' · '+(imgs.length|| (p.image?1:0))+' image(s)</small></div></div></td><td>'+esc(String(p.collection||'all').toUpperCase())+'</td><td>'+esc(p.category||'')+'</td><td><b>'+money(p.price)+'</b>'+(Number(p.oldPrice||p.comparePrice)>Number(p.price)?'<small class="old-price">'+money(p.oldPrice||p.comparePrice)+' · '+Math.round((1-Number(p.price)/Number(p.oldPrice||p.comparePrice))*100)+'% OFF</small>':'')+'</td><td>'+(Number(p.stock||0)<=0?'<span class="stock-out">0 · OUT</span>':Number(p.stock)<=3?'<span class="stock-low">'+Number(p.stock)+' · LOW</span>':Number(p.stock))+'</td><td>'+esc(p.label||p.tag||'—')+'</td><td><button data-product-edit="'+esc(p.id)+'">EDIT</button> <button class="delete" data-product-delete="'+esc(p.id)+'">DELETE</button></td></tr>'}).join('')+'</tbody></table></div>':'<p>No matching products.</p>';
 }function resetProduct(){const f=$('productForm');if(!f)return;f.reset();f.elements.id.value='';f.elements.stock.value=0;f.querySelector('button[type="submit"]').textContent='SAVE PRODUCT';if($('formMessage'))$('formMessage').textContent='';if($('productImages'))$('productImages').value='';if($('productColorImages'))$('productColorImages').value='';if($('productImagesPreview'))$('productImagesPreview').innerHTML='<span>Add image URLs to preview them here.</span>';if($('productColorImagesPreview'))$('productColorImagesPreview').innerHTML='<span>Add color image URLs to preview them here.</span>';if($('productColorsPreview'))$('productColorsPreview').innerHTML=''}
 async function imageData(file){if(!file)return '';const im=await createImageBitmap(file),scale=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();return c.toDataURL('image/webp',.75)}
+function syncProductCategoryOptions(selected=''){
+ const select=$('productCategory');if(!select)return;
+ const current=selected||select.value;
+ const names=[...new Set(categories.map(c=>String(c.name||'').trim()).filter(Boolean))];
+ select.innerHTML='<option value="">Select a category</option>'+names.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
+ if(current&&!names.includes(current))select.insertAdjacentHTML('beforeend','<option value="'+esc(current)+'">'+esc(current)+' (existing product)</option>');
+ select.value=current||'';
+}
 function mountProducts(){
- const f=$('productForm');if(!f)return;resetProduct();
+ const f=$('productForm');if(!f)return;syncProductCategoryOptions();resetProduct();
  const parseLines=v=>String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
  const preview=(id,urls)=>{const box=$(id);if(!box)return;box.innerHTML=urls.length?urls.map((u,i)=>'<div class="product-image-preview"><img src="'+esc(u)+'" alt="Preview '+(i+1)+'"><small>IMAGE '+(i+1)+'</small></div>').join(''):'<span>Add image URLs to preview them here.</span>'};
  const updateGallery=()=>{const urls=[f.elements.image.value,...parseLines($('productImages').value)].filter(Boolean).slice(0,10);preview('productImagesPreview',urls)};
@@ -87,7 +95,7 @@ function refreshDashboard(){
 }
 onAuthStateChanged(auth,async user=>{if(!user){location.replace('login.html?denied=1');return}try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()||snap.data().role!=='admin'){location.replace('login.html?denied=1');return}if($('accountEmail'))$('accountEmail').textContent=user.email||'Admin';mountCategories();mountProducts();mountOrders();mountCustomers();mountSettings();
  onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
- onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
+ onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));syncProductCategoryOptions();refreshDashboard()});
  onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()},e=>console.error(e));
  onSnapshot(collection(db,'settings'),s=>{settings=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));renderSettings()});
  }catch(e){console.error(e);alert('تعذر التحقق من صلاحية الإدارة: '+e.message)}});
