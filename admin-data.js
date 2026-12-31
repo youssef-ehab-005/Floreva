@@ -4,88 +4,61 @@ import {collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
-let products=[],orders=[],settings={};
-const sections=[
- ['status','حالة المتجر','storeStatus','هل المتجر يستقبل الطلبات؟','select','open'],
- ['homepage','الصفحة الرئيسية','homepage','عنوان الصفحة الرئيسية','text','Floreva — جمالك يبدأ بالعناية'],
- ['contact','التواصل','contact','رقم واتساب (بصيغة دولية بدون +)','text','201096173410'],
- ['promos','العروض وطرق الدفع','promos','رابط InstaPay أو تعليمات الدفع','text',''],
- ['delivery','التوصيل','delivery','رسوم التوصيل بالجنيه','number','0'],
- ['customize','تخصيص المتجر','customize','لون الهوية (HEX)','text','#a94e63'],
- ['navigation','قائمة التنقل','navigation','روابط القائمة (كل رابط في سطر: الاسم | الرابط)','textarea','المنتجات | #products\nعن Floreva | #about\nتواصل معنا | #contact']
-];
-let categories=[];
+const money=n=>Number(n||0).toLocaleString('en-US')+' EGP';
+const govs=['Cairo','Giza','Alexandria','Qalyubia','Sharqia','Dakahlia','Gharbia','Monufia','Beheira','Kafr El Sheikh','Damietta','Port Said','Ismailia','Suez','North Sinai','South Sinai','Fayoum','Beni Suef','Minya','Assiut','Sohag','Qena','Luxor','Aswan','Red Sea','New Valley','Matrouh'];
+let products=[],orders=[],categories=[],settings={};
+const setStatus=(el,msg)=>{if(el)el.textContent=msg};
+function panel(view,eyebrow,title,body){const host=$(view+'View');if(!host)return;host.innerHTML='<section class="admin-panel"><div class="dash-eyebrow">'+eyebrow+'</div><h2>'+title+'</h2>'+body+'</section>'}
 function mountCategories(){
- const host=$('categoriesView');if(!host||$('categoryManagerForm'))return;
- const panel=host.querySelector('.admin-panel');if(!panel)return;
- panel.innerHTML=`
-  <div class="dash-eyebrow">STORE CATEGORIES</div>
-  <div class="category-manager-head"><h2>Manage categories<span>.</span></h2><label class="category-page-label">MANAGE PAGE <select id="categoryPage"><option value="ALL">ALL</option><option value="العناية بالبشرة">العناية بالبشرة</option><option value="العناية بالشعر">العناية بالشعر</option><option value="المكياج">المكياج</option><option value="العطور">العطور</option></select></label></div>
-  <form id="categoryManagerForm" class="category-manager-form">
-   <input name="name" placeholder="e.g. Skin Care / Face Care" required>
-   <input name="nameAr" placeholder="اسم القسم بالعربية (اختياري)">
-   <button class="btn category-add-btn" type="submit">ADD CATEGORY</button>
-   <p class="category-feedback" role="status"></p>
-  </form>
-  <div id="categoryManagerList" class="category-manager-list"><p>Loading categories...</p></div>`;
- const form=$('categoryManagerForm');
- form.addEventListener('submit',async e=>{
-  e.preventDefault();const name=form.elements.name.value.trim(),nameAr=form.elements.nameAr.value.trim(),page=$('categoryPage').value;
-  if(!name)return;const feedback=form.querySelector('.category-feedback');
-  try{await addDoc(collection(db,'categories'),{name,nameAr,page,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});form.reset();feedback.textContent='Category added successfully.'}
-  catch(err){feedback.textContent='Could not save category: '+err.message}
- });
- $('categoryManagerList').addEventListener('click',async e=>{
-  const btn=e.target.closest('button[data-action]');if(!btn)return;const id=btn.dataset.id,cat=categories.find(x=>x.id===id);if(!cat)return;
-  if(btn.dataset.action==='delete'){if(!confirm('Delete this category?'))return;try{await deleteDoc(doc(db,'categories',id))}catch(err){alert('Could not delete category: '+err.message)}}
-  if(btn.dataset.action==='edit'){
-   const name=prompt('Category name (English)',cat.name||'');if(name===null)return;
-   const nameAr=prompt('Category name in Arabic',cat.nameAr||'');if(nameAr===null)return;
-   const page=prompt('Manage page (ALL / العناية بالبشرة / العناية بالشعر / المكياج / العطور)',cat.page||'ALL');if(page===null)return;
-   try{await updateDoc(doc(db,'categories',id),{name:name.trim(),nameAr:nameAr.trim(),page:page.trim()||'ALL',updatedAt:serverTimestamp()})}catch(err){alert('Could not update category: '+err.message)}
-  }
- });
+ panel('categories','STORE CATEGORIES','Manage categories<span>.</span>',`<form id="categoryForm" class="admin-form"><input name="name" placeholder="Category name in English" required><input name="nameAr" placeholder="اسم القسم بالعربية"><select name="page"><option value="all">All storefront</option><option value="skincare">Skin care</option><option value="haircare">Hair care</option><option value="makeup">Makeup</option><option value="perfume">Perfume</option></select><button class="btn dark">ADD CATEGORY</button><p id="categoryFeedback"></p></form><div id="categoryList" class="admin-list"></div>`);
+ $('categoryForm').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{await addDoc(collection(db,'categories'),{...d,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});e.currentTarget.reset();setStatus($('categoryFeedback'),'Category saved.')}catch(x){setStatus($('categoryFeedback'),x.message)}});
+ $('categoryList').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const c=categories.find(x=>x.id===b.dataset.id);if(!c)return;try{if(b.dataset.action==='delete'&&confirm('Delete this category?'))await deleteDoc(doc(db,'categories',c.id));if(b.dataset.action==='edit'){const name=prompt('Category name',c.name);if(name===null)return;const nameAr=prompt('Arabic name',c.nameAr||'');if(nameAr===null)return;await updateDoc(doc(db,'categories',c.id),{name,nameAr,updatedAt:serverTimestamp()})}}catch(x){alert(x.message)}});
 }
-function renderCategories(){
- const list=$('categoryManagerList');if(!list)return;
- list.innerHTML=categories.length?categories.map(c=>`<div class="category-row"><div><strong>${esc(c.name)}</strong>${c.nameAr?'<small>'+esc(c.nameAr)+'</small>':''}<small>${esc(c.page||'ALL')}</small></div><div class="category-actions"><button type="button" data-action="edit" data-id="${esc(c.id)}">EDIT</button><button type="button" class="delete" data-action="delete" data-id="${esc(c.id)}">DELETE</button></div></div>`).join(''):'<p class="category-empty">No saved categories yet.</p>';
+function renderCategories(){const el=$('categoryList');if(!el)return;el.innerHTML=categories.map(c=>`<div class="admin-item"><div><b>${esc(c.name)}</b><small>${esc(c.nameAr)} · ${esc(c.page||'all')}</small></div><div><button data-action="edit" data-id="${esc(c.id)}">EDIT</button> <button class="delete" data-action="delete" data-id="${esc(c.id)}">DELETE</button></div></div>`).join('')||'<p>No categories yet.</p>'}
+function renderProducts(){const el=$('adminList');if(!el)return;el.innerHTML=products.map(p=>`<div class="admin-item product-admin-item"><div><b>${esc(p.name||p.title)}</b><small>${money(p.price)} ${p.oldPrice? ' · Before: '+money(p.oldPrice):''} · Stock: ${Number(p.stock||0)}</small><small>${esc(p.category||'')}</small></div><div><button data-product-edit="${esc(p.id)}">EDIT</button> <button class="delete" data-product-delete="${esc(p.id)}">DELETE</button></div></div>`).join('')||'<p>No products saved yet.</p>'}
+function resetProduct(){const f=$('productForm');if(!f)return;f.reset();f.elements.id.value='';f.elements.stock.value=0;f.querySelector('button[type="submit"]').textContent='حفظ المنتج'}
+async function imageData(file){if(!file)return '';const im=await createImageBitmap(file),scale=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close();return c.toDataURL('image/webp',.75)}
+function mountProducts(){
+ const f=$('productForm');if(!f)return;resetProduct();
+ f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const file=f.elements.imageFile.files[0];try{let image=d.image;if(file)image=await imageData(file);const colors=String(d.colors||'').split(',').map(x=>x.trim()).filter(Boolean);const data={name:d.name.trim(),title:d.title.trim(),category:d.category.trim(),image,price:Number(d.price||0),oldPrice:Number(d.oldPrice||0),stock:Number(d.stock||0),label:d.label.trim(),colors,description:d.description.trim(),updatedAt:serverTimestamp()};if(d.id)await updateDoc(doc(db,'products',d.id),data);else await addDoc(collection(db,'products'),{...data,createdAt:serverTimestamp()});resetProduct();setStatus($('productFeedback'),'Product saved successfully.')}catch(x){alert('Could not save product: '+x.message)}});
+ $('cancelProductEdit')?.addEventListener('click',resetProduct);
+ $('adminList')?.addEventListener('click',async e=>{const edit=e.target.closest('[data-product-edit]'),del=e.target.closest('[data-product-delete]');try{if(edit){const p=products.find(x=>x.id===edit.dataset.productEdit);if(!p)return;Object.entries({id:p.id,name:p.name,title:p.title,category:p.category,image:p.image,price:p.price,oldPrice:p.oldPrice,stock:p.stock,label:p.label,colors:Array.isArray(p.colors)?p.colors.join(', '):p.colors,description:p.description}).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v??''});f.querySelector('button[type="submit"]').textContent='تحديث المنتج';f.scrollIntoView({behavior:'smooth',block:'start'})}if(del&&confirm('Delete this product?'))await deleteDoc(doc(db,'products',del.dataset.productDelete))}catch(x){alert(x.message)}});
 }
+function mountOrders(){panel('orders','ORDER MANAGEMENT','Customer orders<span>.</span>',`<div class="admin-form"><input id="orderSearch" type="search" placeholder="Search by name, phone or order ID"><select id="orderStatus"><option value="">All statuses</option><option>pending</option><option>processing</option><option>shipped</option><option>delivered</option><option>cancelled</option></select></div><div id="ordersListAdmin" class="admin-list"></div>`);$('orderSearch').addEventListener('input',renderOrders);$('orderStatus').addEventListener('change',renderOrders);$('ordersListAdmin').addEventListener('change',async e=>{if(e.target.matches('[data-order-status]'))try{await updateDoc(doc(db,'orders',e.target.dataset.orderStatus),{status:e.target.value,updatedAt:serverTimestamp()})}catch(x){alert(x.message)}});$('ordersListAdmin').addEventListener('click',async e=>{const b=e.target.closest('[data-order-delete]');if(b&&confirm('Delete this order?'))try{await deleteDoc(doc(db,'orders',b.dataset.orderDelete))}catch(x){alert(x.message)}})}
+function renderOrders(){const el=$('ordersListAdmin');if(!el)return;const q=($('orderSearch')?.value||'').toLowerCase(),st=$('orderStatus')?.value||'';const rows=orders.filter(o=>(!st||String(o.status||'pending').toLowerCase()===st)&&[o.id,o.customer?.name,o.customer?.phone,o.customer?.email].join(' ').toLowerCase().includes(q));el.innerHTML=rows.map(o=>`<article class="admin-item"><div><b>#${esc(o.id)}</b><small>${esc(o.customer?.name||'Customer')} · ${esc(o.customer?.phone||'')}</small><small>${(o.items||[]).map(i=>esc(i.name)+' × '+Number(i.quantity||1)).join('، ')}</small><strong>${money(o.total)}</strong></div><div><select data-order-status="${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option value="${s}" ${String(o.status||'pending').toLowerCase()===s?'selected':''}>${s}</option>`).join('')}</select><button class="delete" data-order-delete="${esc(o.id)}">DELETE</button></div></article>`).join('')||'<p>No matching orders.</p>'}
+function renderCustomers(){const el=$('customersList');if(!el)return;const map=new Map();orders.forEach(o=>{const c=o.customer||{},key=c.phone||c.email||c.name||'unknown';const v=map.get(key)||{...c,count:0,total:0};v.count++;v.total+=Number(o.total||0);map.set(key,v)});el.innerHTML=[...map.values()].map(c=>`<div class="admin-item"><div><b>${esc(c.name||'Customer')}</b><small>${esc(c.phone||'')} · ${esc(c.email||'')}</small></div><div>${c.count} orders · ${money(c.total)}</div></div>`).join('')||'<p>No customer data yet.</p>'}
+function mountCustomers(){panel('customers','CUSTOMER MANAGEMENT','Customers<span>.</span>','<input id="customerSearch" type="search" placeholder="Search customers"><div id="customersList" class="admin-list"></div>');$('customerSearch').addEventListener('input',()=>{const q=$('customerSearch').value.toLowerCase();$('customersList').querySelectorAll('.admin-item').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))})}
 function mountSettings(){
- for(const [view,title,key,label,type,def] of sections){
-  const host=$(view+'View');if(!host)continue;
-  const form=document.createElement('form');form.className='admin-panel';form.dataset.setting=key;
-  form.innerHTML='<div class="dash-eyebrow">FIRESTORE SETTINGS</div><h2>'+title+'</h2><label style="display:block;margin:18px 0 8px">'+label+'</label>'+
-   (type==='textarea'?'<textarea name="value" rows="5" style="width:100%;padding:12px">'+esc(def)+'</textarea>':type==='select'?'<select name="value" style="padding:12px;width:100%"><option value="open">مفتوح لاستقبال الطلبات</option><option value="closed">مغلق مؤقتاً</option></select>':'<input name="value" '+(type==='number'?'type="number" min="0"':'type="text"')+' style="width:100%;padding:12px" value="'+esc(def)+'">')+
-   '<button class="btn dark" style="margin-top:18px" type="submit">حفظ في Firebase</button><p class="save-result" role="status"></p>';
-  host.appendChild(form);
-  form.addEventListener('submit',async e=>{e.preventDefault();const value=form.elements.value.value;const result=form.querySelector('.save-result');try{await setDoc(doc(db,'settings',key),{value,updatedAt:new Date()},{merge:true});result.textContent='تم الحفظ في Firestore.';settings[key]=value;}catch(err){result.textContent='تعذر الحفظ: '+err.message}});
- }
+ panel('status','STORE VISIBILITY','Coming Soon Mode<span>.</span>',`<p>Turn on Coming Soon to hide shopping from visitors while keeping admin access.</p><label><input id="storeComingSoon" type="checkbox"> Enable Coming Soon mode</label><p id="statusFeedback"></p><button class="btn dark" id="saveStatus">SAVE STORE STATUS</button>`);
+ panel('homepage','HOMEPAGE CONTENT','Edit homepage<span>.</span>',`<form id="homepageForm" class="admin-form"><input name="eyebrow" placeholder="Small heading"><input name="headline" placeholder="Main headline"><textarea name="description" placeholder="Hero description"></textarea><input name="buttonText" placeholder="Button text"><input name="heroImage" placeholder="Hero image URL"><input name="sectionTitle" placeholder="Collection title"><textarea name="sectionDescription" placeholder="Collection description"></textarea><input name="bannerTitle" placeholder="Second banner headline"><input name="bannerImage" placeholder="Second banner image URL"><button class="btn dark">SAVE HOMEPAGE</button><p id="homepageFeedback"></p></form>`);
+ panel('contact','CUSTOMER SUPPORT','Contact details<span>.</span>',`<form id="contactForm" class="admin-form"><input name="whatsapp" placeholder="WhatsApp number (international)"><input name="phone" placeholder="Phone"><input name="email" type="email" placeholder="Support email"><input name="address" placeholder="Store address"><input name="hours" placeholder="Working hours"><input name="maps" placeholder="Google Maps URL"><input name="instagram" placeholder="Instagram URL"><input name="facebook" placeholder="Facebook URL"><input name="tiktok" placeholder="TikTok URL"><button class="btn dark">SAVE CONTACT DETAILS</button><p id="contactFeedback"></p></form>`);
+ panel('promos','PAYMENT & DISCOUNTS','InstaPay & Promo Codes<span>.</span>',`<form id="instapayForm" class="admin-form"><input name="holder" placeholder="Account holder name"><input name="handle" placeholder="InstaPay number / handle"><button class="btn dark">SAVE INSTAPAY</button><p id="instapayFeedback"></p></form><hr><form id="promoForm" class="admin-form"><input name="code" placeholder="Promo code" required><select name="type"><option value="percent">Percentage</option><option value="fixed">Fixed EGP</option></select><input name="value" type="number" min="0" placeholder="Discount value" required><input name="expiry" type="date"><button class="btn dark">CREATE PROMO CODE</button><p id="promoFeedback"></p></form><div id="promoList" class="admin-list"></div>`);
+ panel('delivery','DELIVERY SETTINGS','Rates by governorate<span>.</span>',`<form id="deliveryForm" class="admin-form delivery-grid">${govs.map(g=>`<label>${g}<input type="number" min="0" step="1" name="${g}" placeholder="EGP"></label>`).join('')}<button class="btn dark">SAVE DELIVERY RATES</button><p id="deliveryFeedback"></p></form>`);
+ panel('navigation','STOREFRONT HEADER','Navigation menu<span>.</span>',`<form id="navForm" class="admin-form"><input type="hidden" name="id"><input name="label" placeholder="Menu label" required><input name="url" placeholder="Destination URL" required><label><input name="visible" type="checkbox" checked> Show link in store</label><button class="btn dark">SAVE MENU LINK</button><p id="navFeedback"></p></form><div id="navList" class="admin-list"></div>`);
+ const bind=(id,key,feedback)=>$(id)?.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{await setDoc(doc(db,'settings',key),{value:d,updatedAt:serverTimestamp()},{merge:true});setStatus($(feedback),'Saved to Firebase.')}catch(x){setStatus($(feedback),x.message)}});
+ bind('homepageForm','homepage','homepageFeedback');bind('contactForm','contact','contactFeedback');bind('instapayForm','instapay','instapayFeedback');bind('deliveryForm','delivery','deliveryFeedback');
+ $('saveStatus').onclick=async()=>{try{await setDoc(doc(db,'settings','storeStatus'),{value:$('storeComingSoon').checked?'coming-soon':'live',updatedAt:serverTimestamp()});setStatus($('statusFeedback'),'Store status saved.')}catch(x){setStatus($('statusFeedback'),x.message)}};
+ $('promoForm').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{await addDoc(collection(db,'promos'),{...d,value:Number(d.value),createdAt:serverTimestamp()});e.currentTarget.reset();setStatus($('promoFeedback'),'Promo created.')}catch(x){setStatus($('promoFeedback'),x.message)}});
+ $('promoList').addEventListener('click',async e=>{const b=e.target.closest('[data-promo-delete]');if(b&&confirm('Delete promo?'))await deleteDoc(doc(db,'promos',b.dataset.promoDelete))});
+ $('navForm').addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));d.visible=$('navForm').elements.visible.checked;try{if(d.id)await updateDoc(doc(db,'navigation',d.id),d);else await addDoc(collection(db,'navigation'),{...d,createdAt:serverTimestamp()});e.currentTarget.reset();setStatus($('navFeedback'),'Menu link saved.')}catch(x){setStatus($('navFeedback'),x.message)}});
+ $('navList').addEventListener('click',async e=>{const b=e.target.closest('[data-nav-action]');if(!b)return;const n=navItems.find(x=>x.id===b.dataset.id);if(!n)return;try{if(b.dataset.navAction==='delete'&&confirm('Delete link?'))await deleteDoc(doc(db,'navigation',n.id));if(b.dataset.navAction==='toggle')await updateDoc(doc(db,'navigation',n.id),{visible:!n.visible});if(b.dataset.navAction==='edit'){const label=prompt('Label',n.label);if(label===null)return;const url=prompt('URL',n.url);if(url===null)return;await updateDoc(doc(db,'navigation',n.id),{label,url})}if(b.dataset.navAction==='up'||b.dataset.navAction==='down'){const sorted=[...navItems].sort((a,b)=>(a.order||0)-(b.order||0)),i=sorted.findIndex(x=>x.id===n.id),j=i+(b.dataset.navAction==='up'?-1:1);if(j<0||j>=sorted.length)return;const other=sorted[j];await Promise.all([updateDoc(doc(db,'navigation',n.id),{order:other.order??j}),updateDoc(doc(db,'navigation',other.id),{order:n.order??i})])}}catch(x){alert(x.message)}});
 }
+let navItems=[],promos=[];
+function renderSettings(){const s=settings.storeStatus?.value;$('storeComingSoon')&&($('storeComingSoon').checked=s==='coming-soon');for(const [id,key] of [['homepageForm','homepage'],['contactForm','contact'],['instapayForm','instapay'],['deliveryForm','delivery']]){const form=$(id),v=settings[key]?.value;if(form&&v)Object.entries(v).forEach(([k,val])=>{if(form.elements[k])form.elements[k].value=val})}}
+function renderPromos(){const el=$('promoList');if(el)el.innerHTML=promos.map(p=>`<div class="admin-item"><b>${esc(p.code)}</b><span>${esc(p.value)} ${p.type==='percent'?'%':'EGP'}</span><button class="delete" data-promo-delete="${esc(p.id)}">DELETE</button></div>`).join('')||'<p>No promo codes.</p>'}
+function renderNavigation(){const el=$('navList');if(el)el.innerHTML=navItems.sort((a,b)=>(a.order||0)-(b.order||0)).map(n=>`<div class="admin-item"><div><b>${esc(n.label)}</b><small>${esc(n.url)} · ${n.visible?'Visible':'Hidden'}</small></div><div><button data-nav-action="up" data-id="${n.id}">↑</button><button data-nav-action="down" data-id="${n.id}">↓</button><button data-nav-action="edit" data-id="${n.id}">EDIT</button><button data-nav-action="toggle" data-id="${n.id}">${n.visible?'HIDE':'SHOW'}</button><button class="delete" data-nav-action="delete" data-id="${n.id}">DELETE</button></div></div>`).join('')||'<p>No menu links.</p>'}
 function refreshDashboard(){
- if($('dashProducts'))$('dashProducts').textContent=products.length;
- if($('dashCategories'))$('dashCategories').textContent=new Set(products.map(p=>p.category).filter(Boolean)).size;
- const pending=orders.filter(o=>!['completed','cancelled','shipped'].includes(o.status||'pending')).length;
- const stats=document.querySelectorAll('#dashboardView .admin-stat');
- if(stats[2]){stats[2].querySelector('strong').textContent=pending;stats[2].querySelector('span').textContent='طلبات تحتاج متابعة';}
- if(stats[3]){stats[3].querySelector('strong').textContent='—';stats[3].querySelector('span').textContent='تتبع المخزون غير مفعّل بعد';}
- const storage=stats[4];if(storage){storage.querySelector('strong').textContent='FIRESTORE';storage.querySelector('span').textContent='البيانات محفوظة على Firebase';}
- const note=$('dashProductNote');if(note)note.textContent='يوجد '+products.length+' منتج محفوظ في Firestore.';
- const cats=$('dashCategoryList');if(cats)cats.innerHTML=[...new Set(products.map(p=>p.category).filter(Boolean))].map(c=>'<div class="admin-item">'+esc(c)+' <span> '+products.filter(p=>p.category===c).length+' منتج</span></div>').join('')||'لا توجد أقسام بعد.';
- const customerBox=$('customersView')?.querySelector('.admin-panel');if(customerBox){let host=$('customerFirestoreList');if(!host){host=document.createElement('div');host.id='customerFirestoreList';customerBox.appendChild(host)}const map=new Map();orders.forEach(o=>{const c=o.customer||{};if(c.phone)map.set(c.phone,{...c,count:(map.get(c.phone)?.count||0)+1})});host.innerHTML='<h3>العملاء من الطلبات</h3>'+([...map.values()].map(c=>'<div class="admin-item"><b>'+esc(c.name||'عميل')+'</b><span>'+esc(c.phone)+' — '+c.count+' طلب</span></div>').join('')||'<p>لا توجد بيانات عملاء بعد.</p>')}
+ const low=products.filter(p=>Number(p.stock||0)<=3),pending=orders.filter(o=>!['delivered','cancelled'].includes(String(o.status||'pending').toLowerCase()));
+ const stats=document.querySelectorAll('#dashboardView .admin-stat');if(stats[0])stats[0].querySelector('strong').textContent=products.length;if(stats[1])stats[1].querySelector('strong').textContent=categories.length;if(stats[2]){stats[2].querySelector('strong').textContent=pending.length;stats[2].querySelector('span').textContent='Orders needing attention'}if(stats[3]){stats[3].querySelector('strong').textContent=low.length;stats[3].querySelector('span').textContent='Low / out of stock'}if(stats[4]){stats[4].querySelector('strong').textContent='FIRESTORE';stats[4].querySelector('span').textContent='Cloud data sync'}
+ const host=$('dashProductNote');if(host)host.textContent=products.length+' products · '+orders.length+' total orders · '+low.length+' low-stock items';
+ let recent=$('recentOrdersAdmin');if(!recent){recent=document.createElement('div');recent.id='recentOrdersAdmin';recent.className='admin-list';$('dashboardView')?.querySelector('.admin-panel')?.appendChild(recent)}recent.innerHTML=orders.slice(0,5).map(o=>`<div class="admin-item"><b>${esc(o.customer?.name||'Customer')}</b><span>#${esc(o.id)} · ${money(o.total)} · ${esc(o.status||'pending')}</span></div>`).join('')||'<p>No orders yet.</p>';
+ renderProducts();renderOrders();renderCustomers();renderCategories();renderPromos();renderNavigation();
 }
-function applySettings(){
- for(const [view,title,key,label,type,def] of sections){const f=document.querySelector('[data-setting="'+key+'"]');if(f&&settings[key]!==undefined)f.elements.value.value=settings[key]}
-}
-onAuthStateChanged(auth,async user=>{
- if(!user){location.replace('login.html?denied=1');return}
- try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()||snap.data().role!=='admin'){location.replace('login.html?denied=1');return}
-  if($('accountEmail'))$('accountEmail').textContent=user.email||'Admin';
-  mountSettings();
-  mountCategories();
-  onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()},e=>console.error(e));
-  onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));renderCategories();refreshDashboard()},e=>console.error(e));
-  onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>d.data());refreshDashboard()},e=>console.error(e));
-  onSnapshot(collection(db,'settings'),s=>{settings=Object.fromEntries(s.docs.map(d=>[d.id,d.data().value]));applySettings()},e=>console.error(e));
- }catch(e){console.error(e);alert('تعذر التحقق من صلاحية الإدارة: '+e.message)}
-});
+onAuthStateChanged(auth,async user=>{if(!user){location.replace('login.html?denied=1');return}try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()||snap.data().role!=='admin'){location.replace('login.html?denied=1');return}if($('accountEmail'))$('accountEmail').textContent=user.email||'Admin';mountCategories();mountProducts();mountOrders();mountCustomers();mountSettings();
+ onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
+ onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
+ onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()},e=>console.error(e));
+ onSnapshot(collection(db,'settings'),s=>{settings=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));renderSettings()});
+ onSnapshot(collection(db,'promos'),s=>{promos=s.docs.map(d=>({id:d.id,...d.data()}));renderPromos()});
+ onSnapshot(collection(db,'navigation'),s=>{navItems=s.docs.map(d=>({id:d.id,...d.data()}));renderNavigation()});
+ }catch(e){console.error(e);alert('تعذر التحقق من صلاحية الإدارة: '+e.message)}});
