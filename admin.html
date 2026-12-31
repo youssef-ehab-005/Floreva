@@ -1028,6 +1028,78 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
  #categoriesView .category-item{align-items:flex-start}
 }
 
+
+/* Unified Floreva admin system — Wafa-inspired structure, Floreva identity */
+.admin-view .admin-panel{
+ background:#1b181a!important;color:#f8f1f3!important;
+ border:1px solid #44383e!important;border-radius:3px!important;
+ padding:clamp(18px,2vw,28px)!important;box-shadow:0 12px 35px #0002;
+}
+.admin-view .admin-panel>.dash-eyebrow{
+ color:#d58a9a!important;font-size:10px!important;letter-spacing:2.5px!important;
+}
+.admin-view .admin-panel>h2{
+ color:#fff!important;font:800 clamp(28px,3vw,40px)/1.2 Cairo,Arial,sans-serif!important;
+ letter-spacing:-.7px!important;margin:8px 0 24px!important;
+}
+.admin-view .admin-panel h3{
+ color:#f4dce3!important;font-size:15px!important;font-weight:800!important;
+}
+.admin-view .admin-form{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px 18px;align-items:end;
+}
+.admin-view .admin-form input:not([type=checkbox]):not([type=hidden]),
+.admin-view .admin-form select,.admin-view .admin-form textarea{
+ width:100%;min-width:0;min-height:48px;box-sizing:border-box;
+ padding:12px 14px;background:#fff!important;color:#292326!important;
+ border:1px solid #d8cbd0!important;border-radius:2px!important;
+ font:500 13px Cairo,Arial,sans-serif!important;
+}
+.admin-view .admin-form textarea{min-height:100px;resize:vertical}
+.admin-view .admin-form input:focus,.admin-view .admin-form select:focus,.admin-view .admin-form textarea:focus{
+ outline:2px solid #d58a9a!important;outline-offset:1px;
+}
+.admin-view .admin-form label{display:grid;gap:7px;color:#e6d9de;font-size:12px;font-weight:700}
+.admin-view .admin-form label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px}
+.admin-view .admin-form input[type=checkbox]{accent-color:#d58a9a;width:17px;height:17px}
+.admin-view .admin-form button,.admin-view .admin-panel>.btn{
+ min-height:46px;padding:0 20px;background:#d58a9a!important;
+ color:#26191e!important;border:1px solid #d58a9a!important;
+ border-radius:2px!important;font-size:11px!important;font-weight:900!important;
+ letter-spacing:.7px;cursor:pointer;
+}
+.admin-view .admin-form button:hover,.admin-view .admin-panel>.btn:hover{filter:brightness(1.06)}
+.admin-view .admin-list{display:grid;gap:0;color:#f8f1f3}
+.admin-view .admin-item{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:15px 4px;background:transparent!important;
+ border:0!important;border-bottom:1px solid #44383e!important;border-radius:0!important;
+}
+.admin-view .admin-item b{color:#fff;font-size:13px}
+.admin-view .admin-item small{display:block;color:#b9aeb2;font-size:10px;margin-top:5px}
+.admin-view .admin-item button{
+ min-height:34px;padding:0 12px;background:#292326!important;
+ color:#f8f1f3!important;border:1px solid #594b50!important;
+ border-radius:2px!important;font-size:10px;font-weight:800;
+}
+.admin-view .admin-item button.delete{background:#f4ebed!important;color:#9d4658!important;border-color:#f4ebed!important}
+.admin-view hr{border:0;border-top:1px solid #44383e;margin:26px 0}
+.admin-view .delivery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.admin-view .delivery-grid label{padding:12px;background:#211d20;border:1px solid #44383e}
+#dashboardView .admin-panel{margin-top:22px}
+#dashboardView .admin-panel .dash-eyebrow{margin-bottom:8px}
+#dashboardView .admin-panel h2{margin-bottom:20px}
+#statusView .admin-panel>p,#statusView .admin-panel>label{color:#c9bdc2;line-height:1.8}
+#statusView .admin-panel>label{display:flex;align-items:center;gap:10px;margin:20px 0}
+#statusView input[type=checkbox]{accent-color:#d58a9a;width:18px;height:18px}
+@media(max-width:760px){
+ .admin-view .admin-form{grid-template-columns:1fr!important}
+ .admin-view .delivery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .admin-view .admin-item{align-items:flex-start;flex-direction:column}
+ .admin-view .admin-item>div:last-child{display:flex;flex-wrap:wrap}
+}
+
 </style>
 </head>
 <body>
