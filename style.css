@@ -269,3 +269,44 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
   height:clamp(220px,68vw,370px)!important;
  }
 }
+
+
+/* Floreva product detail page, mobile-first gallery and purchase panel */
+.product-detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:42px;align-items:start;margin-top:24px}
+.detail-gallery{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}
+.detail-thumbs{display:grid;gap:10px}
+.detail-thumb{padding:0;border:1px solid var(--line);background:var(--blush);border-radius:9px;overflow:hidden;cursor:pointer}
+.detail-thumb.active{border:2px solid var(--rose)}
+.detail-thumb img{width:100%;height:90px;object-fit:contain;display:block}
+.detail-main-image{position:relative;background:var(--blush);border-radius:12px;overflow:hidden;min-height:480px}
+.detail-main-image>img{width:100%;height: min(68vh,650px);min-height:480px;object-fit:contain;display:block}
+.detail-zoom{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#292326;font-size:24px}
+.detail-info{padding:8px 0}
+.detail-kicker{color:var(--rose);font-size:12px;font-weight:800;letter-spacing:2px}
+.detail-label{display:inline-block;margin-top:24px;padding:8px 17px;background:var(--blush);border-radius:24px;font-size:12px;font-weight:800}
+.detail-info h1{font-size:clamp(30px,4vw,48px);margin:20px 0}
+.detail-prices{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.detail-prices strong{font-size:clamp(24px,3vw,38px)}
+.detail-prices del{font-size:20px;color:#999}
+.detail-prices span{padding:8px 13px;background:var(--blush);color:var(--rose);font-weight:800;border-radius:6px}
+.detail-description{color:var(--muted);line-height:2;margin:30px 0}
+.detail-info hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.detail-stock{color:#4b9d62;font-weight:800;margin:22px 0}
+.detail-quantity{display:flex;align-items:center;justify-content:space-between;max-width:250px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:24px 0}
+.detail-quantity button{border:0;background:transparent;font-size:25px;padding:4px 12px}
+.detail-actions{display:flex;gap:12px}
+.detail-add{flex:1;min-height:64px;border:0;border-radius:12px;background:#633541;color:white;font:800 14px Cairo,Arial;cursor:pointer}
+.detail-add:disabled{opacity:.5}
+.detail-wish{width:64px;border:1px solid var(--line);border-radius:12px;background:white;color:#633541;font-size:30px}
+.detail-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);margin-top:32px;padding-top:24px;font-size:12px;font-weight:700}
+.product-card-open{display:block;color:inherit;text-decoration:none}
+@media(max-width:800px){
+ .product-detail-layout{grid-template-columns:1fr;gap:30px}
+ .detail-gallery{grid-template-columns:62px minmax(0,1fr);gap:10px}
+ .detail-thumb img{height:76px}
+ .detail-main-image{min-height:360px}
+ .detail-main-image>img{height:clamp(360px,115vw,570px);min-height:360px;object-fit:contain}
+ .detail-info h1{margin:16px 0}
+ .detail-description{margin:20px 0}
+ .detail-benefits{font-size:10px}
+}
