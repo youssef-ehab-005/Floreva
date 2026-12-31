@@ -205,6 +205,42 @@ body:not(.dark-mode) #productView .admin-form select{
  color:#292326!important;
  border-color:#e6d7db!important;
 }
+
+/* Final unified admin theme tokens and component contrast */
+body.dark-mode{
+ --dash-bg:#171416;--dash-panel:#211d20;--dash-line:#40363a;--dash-accent:#d58a9a;
+ background:#171416!important;color:#f8f3f4!important;
+}
+body:not(.dark-mode){
+ --dash-bg:#f7f2f3;--dash-panel:#fff;--dash-line:#eadde1;--dash-accent:#a94e63;
+ background:#fffdfd!important;color:#292326!important;
+}
+body.dark-mode .admin-content,body.dark-mode .admin-shell{background:var(--dash-bg)!important;color:#f8f3f4!important}
+body:not(.dark-mode) .admin-content,body:not(.dark-mode) .admin-shell{background:var(--dash-bg)!important;color:#292326!important}
+body.dark-mode .workspace-head h1,body.dark-mode .admin-view h2,body.dark-mode .admin-panel h2,body.dark-mode .admin-panel h3,body.dark-mode .admin-panel label,body.dark-mode .admin-panel strong{color:#f8f3f4}
+body:not(.dark-mode) .workspace-head h1,body:not(.dark-mode) .admin-view h2,body:not(.dark-mode) .admin-panel h2,body:not(.dark-mode) .admin-panel h3,body:not(.dark-mode) .admin-panel label,body:not(.dark-mode) .admin-panel strong{color:#292326}
+body.dark-mode .admin-panel,body.dark-mode .admin-stat,body.dark-mode .activity-card{background:#211d20!important;color:#f8f3f4!important;border-color:#40363a!important}
+body:not(.dark-mode) .admin-panel,body:not(.dark-mode) .admin-stat,body:not(.dark-mode) .activity-card{background:#fff!important;color:#292326!important;border-color:#eadde1!important}
+body.dark-mode .admin-panel p,body.dark-mode .admin-panel .muted,body.dark-mode .admin-stat small,body.dark-mode .activity-card p{color:#b9aeb2!important}
+body:not(.dark-mode) .admin-panel p,body:not(.dark-mode) .admin-panel .muted,body:not(.dark-mode) .admin-stat small,body:not(.dark-mode) .activity-card p{color:#756a6e!important}
+body.dark-mode .admin-form input,body.dark-mode .admin-form textarea,body.dark-mode .admin-form select,body.dark-mode .admin-panel input:not([type=file]),body.dark-mode .admin-panel textarea,body.dark-mode .admin-panel select{
+ background:#302a2e!important;color:#f8f3f4!important;border:1px solid #51434a!important;border-radius:7px!important;
+}
+body.dark-mode .admin-form input::placeholder,body.dark-mode .admin-form textarea::placeholder{color:#b9aeb2!important}
+body:not(.dark-mode) .admin-form input,body:not(.dark-mode) .admin-form textarea,body:not(.dark-mode) .admin-form select,body:not(.dark-mode) .admin-panel input:not([type=file]),body:not(.dark-mode) .admin-panel textarea,body:not(.dark-mode) .admin-panel select{
+ background:#fff!important;color:#292326!important;border:1px solid #e2d4d9!important;border-radius:7px!important;
+}
+body.dark-mode .admin-item,body.dark-mode .category-row,body.dark-mode .category-manager-list{background:#211d20!important;color:#f8f3f4!important;border-color:#40363a!important}
+body:not(.dark-mode) .admin-item,body:not(.dark-mode) .category-row,body:not(.dark-mode) .category-manager-list{background:#fff!important;color:#292326!important;border-color:#eadde1!important}
+body.dark-mode table,body.dark-mode th,body.dark-mode td{color:#f8f3f4!important;border-color:#40363a!important}
+body:not(.dark-mode) table,body:not(.dark-mode) th,body:not(.dark-mode) td{color:#292326!important;border-color:#eadde1!important}
+body.dark-mode .admin-panel button:not(.btn),body.dark-mode .admin-panel .text-action{color:#f8f3f4}
+body:not(.dark-mode) .admin-panel button:not(.btn),body:not(.dark-mode) .admin-panel .text-action{color:#633541}
+body.dark-mode #productView .admin-panel{background:#211d20!important;color:#f8f3f4!important}
+body.dark-mode #productView .admin-panel h2{color:#f8f3f4!important}
+body.dark-mode #productView .admin-form input,body.dark-mode #productView .admin-form textarea{background:#302a2e!important;color:#f8f3f4!important}
+body.dark-mode #productView .admin-list{color:#f8f3f4!important}
+body:not(.dark-mode) #productView .admin-panel{background:#fff!important;color:#292326!important}
 </style>
 </head>
 <body>
