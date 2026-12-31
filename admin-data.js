@@ -67,9 +67,9 @@ function mountProducts(){
  <div id="ordersListAdmin" class="orders-list"></div>`);
  $('orderSearch').addEventListener('input',renderOrders);
  $('orderStatus').addEventListener('change',renderOrders);
- $('ordersSelectAll').addEventListener('change',e=>{$$('input[data-order-select]').forEach(x=>x.checked=e.target.checked);updateOrderSelection()});
+ $('ordersSelectAll').addEventListener('change',e=>{$$$('input[data-order-select]').forEach(x=>x.checked=e.target.checked);updateOrderSelection()});
  $('ordersDeleteSelected').addEventListener('click',async()=>{
-  const ids=$$('input[data-order-select]:checked').map(x=>x.dataset.orderSelect);
+  const ids=$$$('input[data-order-select]:checked').map(x=>x.dataset.orderSelect);
   if(!ids.length||!confirm('Delete '+ids.length+' selected order(s)?'))return;
   try{await Promise.all(ids.map(id=>deleteDoc(doc(db,'orders',id))))}catch(x){alert(x.message)}
  });
