@@ -132,6 +132,57 @@ body.light .admin-sidebar{background:#f8edef!important}
 body.light .admin-panel,body.light .admin-stat,body.light .activity-card{background:#fff!important}
 @media(max-width:800px){.admin-layout{grid-template-columns:1fr!important}.admin-sidebar{padding:14px!important}.sidebar-nav{display:flex!important;overflow-x:auto!important;gap:5px!important}.sidebar-link{white-space:nowrap!important;flex:0 0 auto!important}.admin-content{padding:22px 15px!important}.workspace-head{align-items:flex-start!important;flex-direction:column!important}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+/* FIX: make the theme toggle control both palettes */
+body:not(.light){background:#fffdfd!important;color:#292326!important}
+body:not(.light) .admin-shell,body:not(.light) .admin-layout,body:not(.light) .admin-content{background:#fffdfd!important}
+body:not(.light) .admin-topbar{background:#fff!important;border-color:#eee2e4!important}
+body:not(.light) .admin-brand,body:not(.light) .admin-top-actions,body:not(.light) .admin-top-actions button{color:#292326!important}
+body:not(.light) .admin-sidebar{background:#f8edef!important;border-color:#eee2e4!important}
+body:not(.light) .sidebar-brand{border-color:#eee2e4!important}
+body:not(.light) .sidebar-brand-copy strong,body:not(.light) .workspace-head h1,body:not(.light) .dash-intro h2,body:not(.light) .panel-heading h2,body:not(.light) .admin-stat strong,body:not(.light) .category-manager-head h2,body:not(.light) .category-row strong{color:#292326!important}
+body:not(.light) .sidebar-brand-copy small,body:not(.light) .sidebar-footer,body:not(.light) .admin-stat small,body:not(.light) .dash-intro p,body:not(.light) .activity-card p,body:not(.light) .workspace-actions{color:#82777a!important}
+body:not(.light) .sidebar-link{color:#51464a!important}
+body:not(.light) .sidebar-link:hover,body:not(.light) .sidebar-link.active{background:#ead4d9!important;color:#633541!important}
+body:not(.light) .admin-stat,body:not(.light) .admin-panel,body:not(.light) .activity-card{background:#fff!important;border-color:#eee2e4!important;color:#292326!important}
+body:not(.light) .admin-stat.accent{background:#fff2f4!important;border-color:#c77b89!important}
+body:not(.light) .admin-stat.alert{background:#fff0e9!important;border-color:#a85b3c!important}
+body:not(.light) .admin-stat.storage strong{color:#633541!important}
+body:not(.light) .activity-card h3{color:#292326!important}
+body:not(.light) .workspace-actions a{color:#633541!important;border-color:#c77b89!important}
+body:not(.light) .account-menu{background:#fff!important;border-color:#eee2e4!important}
+body:not(.light) .account-menu strong{color:#292326!important}
+body:not(.light) .round-tool,body:not(.light) .account-trigger{color:#292326!important;border-color:#cdbfc4!important}
+body:not(.light) .category-manager-list,body:not(.light) .category-row{border-color:#eee2e4!important}
+body:not(.light) .category-row small{color:#82777a!important}
+body:not(.light) .category-page-label{color:#82777a!important}
+body:not(.light) .category-page-label select{background:#fff!important;color:#292326!important;border-color:#e6d7db!important}
+body:not(.light) .category-actions button{background:#f8edef!important;color:#633541!important;border-color:#ead4d9!important}
+body:not(.light) .category-actions button.delete{background:#633541!important;color:#fff!important}
+body:not(.light) .category-empty{color:#82777a!important}
+body.light{background:#171416!important;color:#f8f3f4!important}
+body.light .admin-shell,body.light .admin-layout,body.light .admin-content{background:#171416!important}
+body.light .admin-topbar{background:#100e0f!important;border-color:#40363a!important}
+body.light .admin-brand,body.light .admin-top-actions,body.light .admin-top-actions button,body.light .workspace-head h1,body.light .dash-intro h2,body.light .panel-heading h2,body.light .admin-stat strong,body.light .activity-card h3,body.light .category-manager-head h2,body.light .category-row strong{color:#f8f3f4!important}
+body.light .admin-sidebar{background:#191719!important;border-color:#40363a!important}
+body.light .sidebar-brand,body.light .sidebar-footer{border-color:#40363a!important}
+body.light .sidebar-brand-copy small,body.light .sidebar-footer,body.light .admin-stat small,body.light .dash-intro p,body.light .activity-card p,body.light .workspace-actions{color:#b9aeb2!important}
+body.light .sidebar-link{color:#c9c0c3!important}
+body.light .sidebar-link:hover,body.light .sidebar-link.active{background:#3a292f!important;color:#f0c7d0!important}
+body.light .admin-stat,body.light .admin-panel,body.light .activity-card{background:#211d20!important;border-color:#40363a!important;color:#f8f3f4!important}
+body.light .admin-stat.accent{background:#302329!important;border-color:#a96b7b!important}
+body.light .admin-stat.alert{background:#35231e!important;border-color:#a85b3c!important}
+body.light .admin-stat.storage strong{color:#e4c2ca!important}
+body.light .workspace-actions a{color:#fff!important;border-color:#76666c!important}
+body.light .account-menu{background:#211d20!important;border-color:#51434a!important}
+body.light .account-menu strong{color:#fff!important}
+body.light .round-tool,body.light .account-trigger{color:#fff!important;border-color:#75656b!important}
+body.light .category-manager-list,body.light .category-row{border-color:#393939!important}
+body.light .category-row small,body.light .category-empty,body.light .category-page-label{color:#a99da1!important}
+body.light .category-page-label select{background:#111!important;color:#eee!important;border-color:#393939!important}
+body.light .category-actions button{background:#090909!important;color:#fff!important;border-color:#393939!important}
+body.light .category-actions button.delete{background:#f1eeee!important;color:#a33b3b!important}
+
 </style>
 </head>
 <body>
