@@ -244,8 +244,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-view]').forEach(b=>{
    const key=b.dataset.view;
    const label=navNames[key]||key;
-   const textNode=Array.from(b.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);
-   if(textNode) textNode.textContent=label; else b.append(document.createTextNode(label));
+   const textNodes=Array.from(b.childNodes).filter(n=>n.nodeType===Node.TEXT_NODE);
+   const textNode=textNodes.reverse().find(n=>n.textContent.trim().length>0);
+   if(textNode) textNode.textContent=' '+label; else b.append(document.createTextNode(label));
    b.setAttribute('aria-label',label);
   });
   const active=document.querySelector('.sidebar-link.active')?.dataset.view||'dashboard';
