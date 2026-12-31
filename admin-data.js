@@ -59,6 +59,4 @@ onAuthStateChanged(auth,async user=>{if(!user){location.replace('login.html?deni
  onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
  onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()},e=>console.error(e));
  onSnapshot(collection(db,'settings'),s=>{settings=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));renderSettings()});
- onSnapshot(collection(db,'promos'),s=>{promos=s.docs.map(d=>({id:d.id,...d.data()}));renderPromos()});
- onSnapshot(collection(db,'navigation'),s=>{navItems=s.docs.map(d=>({id:d.id,...d.data()}));renderNavigation()});
  }catch(e){console.error(e);alert('تعذر التحقق من صلاحية الإدارة: '+e.message)}});
