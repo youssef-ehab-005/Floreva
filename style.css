@@ -166,3 +166,46 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
  .about{grid-template-columns:1fr;gap:10px;padding:45px 20px}
  footer{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Mobile storefront corrections */
+@media(max-width:620px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .header>.brand{order:1;max-width:calc(100% - 58px)}
+  .header>.head-actions{order:2;margin-inline-start:auto;display:flex;align-items:center;gap:7px}
+  .header>.head-actions .store-tools{display:flex;align-items:center;gap:7px}
+  .header>.head-actions .store-tool{width:42px;height:42px;font-size:13px}
+  .header>.head-actions .menu-btn{display:none}
+  #products.section{width:100%;max-width:100%;box-sizing:border-box;padding:34px 16px 54px}
+  #products .catalog-heading{width:100%;box-sizing:border-box;align-items:stretch;gap:13px;margin-bottom:22px}
+  #products .catalog-heading h2{font-size:34px;line-height:1.35;margin:0}
+  #products .catalog-heading .search{width:100%;max-width:none;min-height:52px;box-sizing:border-box}
+  #products .catalog-toolbar{width:100%;box-sizing:border-box;display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:0 0 15px}
+  #products .category-chip{flex:0 0 auto;min-height:44px}
+  #products .product-grid{
+    display:grid!important;
+    direction:ltr!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start;justify-items:stretch;
+    gap:22px 12px!important;
+    width:100%;min-width:0;
+  }
+  #products .product-card{width:100%;min-width:0;direction:rtl}
+  #products .product-card .product-image{
+    width:100%;height:clamp(185px,56vw,260px)!important;
+    aspect-ratio: .82/1;box-sizing:border-box;
+    background:#f8edef;overflow:hidden;
+  }
+  #products .product-card .product-image img{
+    display:block;width:100%;height:100%;object-fit:contain;
+    padding:8px;box-sizing:border-box;
+  }
+  #products .product-card .product-info{padding:10px 1px 0;text-align:right}
+  #products .product-card .product-info h3{font-size:13px;line-height:1.5}
+  #products .product-card .product-info p{font-size:10px}
+  #products .product-card .product-info strong{font-size:13px}
+  #products .product-card:only-child{grid-column:1/-1;width:min(100%,360px);justify-self:center}
+  #products .product-card:only-child .product-image{height:clamp(250px,78vw,360px)!important}
+  #products .wishlist-toggle{width:42px;height:42px;top:10px;inset-inline-start:10px}
+}
