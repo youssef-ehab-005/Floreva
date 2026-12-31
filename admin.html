@@ -529,6 +529,28 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
  #productView .product-form> .form-grid:has(#productStock){grid-template-columns:1fr}
  #productView #productDiscountPreview{min-height:52px}
 }
+
+/* Match the description field to the Product name input */
+#productView .product-description-field textarea{
+  display:block;
+  width:100%;
+  min-height:58px;
+  height:58px;
+  box-sizing:border-box;
+  padding:15px 14px;
+  border:1px solid #e6d7db;
+  border-radius:2px;
+  background:#fff;
+  color:#292326;
+  font:600 14px Cairo,Arial,sans-serif;
+  line-height:1.6;
+  resize:vertical;
+}
+#productView .product-description-field textarea:focus{
+  outline:1px solid #a94e63;
+  border-color:#a94e63;
+}
+
 </style>
 </head>
 <body>
