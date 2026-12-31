@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | Floreva</title><link rel="stylesheet" href="style.css"></head>
+<body class="checkout-page"><div class="announcement">FLOREVA® / STORE MANAGEMENT</div>
+<header class="header"><a class="brand" href="index.html"><img src="assets/floreva-logo.png" alt="Floreva"><span><b>Floreva</b><small>ORGANIC SKINCARE</small></span></a><a class="cart-link" href="cart.html">YOUR BAG <em id="cartCount">0</em></a></header>
+<main class="page checkout-layout"><section><span class="eyebrow">YOUR BAG</span><h2>CHECKOUT</h2><p class="muted">Enter your delivery details and select your payment method.</p><form id="checkoutForm" class="checkout-form">
+<input name="name" placeholder="Full name *" autocomplete="name" required>
+<input name="phone" type="tel" placeholder="Phone number *" autocomplete="tel" required>
+<input name="email" type="email" placeholder="Email address" autocomplete="email">
+<input name="address" placeholder="Full address *" autocomplete="street-address" required>
+<input name="city" placeholder="City *" required>
+<select name="governorate" id="governorate" required><option value="">Select governorate *</option></select>
+<input name="country" value="Egypt" readonly aria-label="Country">
+<div class="promo-box"><input id="promoCode" placeholder="PROMO CODE" autocomplete="off"><button type="button" id="applyPromo">APPLY</button><p id="promoMessage" role="status"></p></div>
+<div class="checkout-totals"><div><span>Subtotal (Before Discount)</span><b id="subtotal">EGP 0</b></div><div><span>Delivery</span><b id="delivery">EGP 0</b></div><div><span>Discount</span><b id="discount">EGP 0</b></div><hr><div class="grand-total"><span>Total (After Discount + Delivery)</span><b id="total">EGP 0</b></div></div>
+<fieldset class="payment-options"><legend>Payment method</legend><label><input type="radio" name="paymentMethod" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="paymentMethod" value="InstaPay"> InstaPay</label><div id="instapayInfo" hidden></div></fieldset>
+<button class="place-order" id="placeOrder" type="submit">PLACE ORDER</button><p id="checkoutFeedback" role="status"></p></form></section>
+<aside class="checkout-order"><h3>ORDER SUMMARY</h3><div id="checkoutItems"></div></aside></main>
+<footer><b>Floreva</b><span>© 2026 Floreva. All rights reserved.</span><a href="index.html">Home</a></footer>
+<script type="module" src="checkout.js"></script></body></html>
