@@ -163,6 +163,48 @@ body.dark-mode .category-page-label select{background:#111!important;color:#eee!
 body.dark-mode .category-actions button{background:#090909!important;color:#fff!important;border-color:#393939!important}
 body.dark-mode .category-actions button.delete{background:#f1eeee!important;color:#a33b3b!important}
 #productView .admin-panel{background:#fff!important;color:#292326!important}
+
+/* Product panel follows the selected admin theme */
+body.dark-mode #productView .admin-panel{
+ background:#211d20!important;
+ color:#f8f3f4!important;
+ border-color:#40363a!important;
+}
+body.dark-mode #productView .admin-panel h2,
+body.dark-mode #productView .admin-panel .panel-heading h2{
+ color:#f8f3f4!important;
+}
+body.dark-mode #productView .admin-panel p,
+body.dark-mode #productView .admin-panel .muted{
+ color:#c9c0c3!important;
+}
+body.dark-mode #productView .admin-form input,
+body.dark-mode #productView .admin-form textarea,
+body.dark-mode #productView .admin-form select{
+ background:#2b2529!important;
+ color:#f8f3f4!important;
+ border:1px solid #51434a!important;
+}
+body.dark-mode #productView .admin-form input::placeholder,
+body.dark-mode #productView .admin-form textarea::placeholder{
+ color:#b9aeb2!important;
+}
+body:not(.dark-mode) #productView .admin-panel{
+ background:#fff!important;
+ color:#292326!important;
+ border-color:#eee2e4!important;
+}
+body:not(.dark-mode) #productView .admin-panel h2,
+body:not(.dark-mode) #productView .admin-panel .panel-heading h2{
+ color:#292326!important;
+}
+body:not(.dark-mode) #productView .admin-form input,
+body:not(.dark-mode) #productView .admin-form textarea,
+body:not(.dark-mode) #productView .admin-form select{
+ background:#fff!important;
+ color:#292326!important;
+ border-color:#e6d7db!important;
+}
 </style>
 </head>
 <body>
