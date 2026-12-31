@@ -14,7 +14,7 @@ const seedProducts=[
 {id:'perfume',name:'عطر',title:'Perfume',category:'العطور',image:'assets/product-perfume.jpg',price:0,description:'عطر Floreva.'},
 {id:'serum',name:'سيروم',title:'Serum',category:'العناية بالبشرة',image:'assets/product-serum.jpg',price:0,description:'سيروم للعناية بالبشرة.'}
 ];
-const getProducts=()=>JSON.parse(localStorage.getItem('floreva_products')||'null')||seedProducts;
+const getProducts=()=>JSON.parse(localStorage.getItem('floreva_products')||'null')||seedProducts;window.getFlorevaProducts=getProducts;
 const saveProducts=p=>localStorage.setItem('floreva_products',JSON.stringify(p));
 const getCart=()=>JSON.parse(localStorage.getItem('floreva_cart')||'[]');
 const saveCart=c=>{localStorage.setItem('floreva_cart',JSON.stringify(c));updateCount()};
