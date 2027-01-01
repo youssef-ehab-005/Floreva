@@ -1100,6 +1100,29 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
  .admin-view .admin-item>div:last-child{display:flex;flex-wrap:wrap}
 }
 
+
+/* Stable Add Product layout: direct grid items, no display:contents dependencies */
+#productView #productForm.product-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"name name" "sale compare" "discount stock" "category category" "description description" "tag tag" "features features" "upload gallery" "actions actions" "message message"!important;gap:20px 24px!important;align-items:start!important}
+#productView #productForm .pf-field,#productView #productForm .pf-upload,#productView #productForm .pf-gallery{min-width:0}
+#productView #productForm .pf-name{grid-area:name}
+#productView #productForm .pf-sale{grid-area:sale}
+#productView #productForm .pf-compare{grid-area:compare}
+#productView #productForm .pf-discount{grid-area:discount;display:flex;align-items:center;min-height:54px;padding:14px 18px;border:1px solid #59434b;border-radius:10px;background:#1d191c;color:#f4c5d0;font-weight:600}
+#productView #productForm .pf-category{grid-area:category}
+#productView #productForm .pf-stock{grid-area:stock}
+#productView #productForm .pf-description{grid-area:description}
+#productView #productForm .pf-tag{grid-area:tag}
+#productView #productForm .pf-features{grid-area:features;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;background:#1d191c;border:1px solid #59434b;border-radius:10px}
+#productView #productForm .feature-check{display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 14px;background:#292126;border:1px solid #594b50;border-radius:8px;color:#f8edf0}
+#productView #productForm .feature-check input{width:19px;height:19px;min-height:19px;accent-color:#d58a9a}
+#productView #productForm .pf-upload{grid-area:upload;display:flex;flex-direction:column;gap:14px;min-height:100%;padding:20px;background:#1d191c;border:1px solid #59434b;border-radius:10px}
+#productView #productForm .pf-gallery{grid-area:gallery;min-height:100%;padding:20px;background:#1d191c;border:1px solid #59434b;border-radius:10px}
+#productView #productForm .pf-actions{grid-area:actions;display:flex;justify-content:flex-end;gap:12px}
+#productView #productForm .pf-message{grid-area:message}
+#productView #productForm input:not([type=hidden]),#productView #productForm select{width:100%;min-height:54px;box-sizing:border-box}
+#productView #productForm textarea{width:100%;min-height:116px;box-sizing:border-box}
+@media(max-width:760px){#productView #productForm.product-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "sale" "compare" "discount" "stock" "category" "description" "tag" "features" "upload" "gallery" "actions" "message"!important;gap:16px!important}#productView #productForm .pf-features{grid-template-columns:1fr}#productView #productForm .pf-actions{flex-direction:column}#productView #productForm .pf-actions button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -1150,24 +1173,20 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 </div>
 <form id="productForm" class="admin-form product-form">
 <input id="productId" name="id" type="hidden">
-<label>Product name<input id="productName" name="name" maxlength="80" placeholder="e.g. FLORAL FACE SERUM" required></label>
-<div class="form-grid">
-<label>Sale price / Current price (EGP)<input id="productPrice" name="price" type="number" min="1" step="1" placeholder="e.g. 450" required></label>
-<label>Price before discount (EGP)<input id="productComparePrice" name="comparePrice" type="number" min="0" step="1" placeholder="Optional, e.g. 600"></label>
-<label>Category<select id="productCategory" name="category" required><option value="">Select a category</option></select></label>
-
-</div>
-<div class="form-grid product-editor-details"><div id="productDiscountPreview" class="product-discount-preview">No discount set</div><label class="product-description-field">Product details / Description<textarea id="productDescription" name="description" rows="3" placeholder="Ingredients, benefits, usage and product details..."></textarea></label></div>
-<label>Product label<input id="productTag" name="tag" maxlength="24" placeholder="NEW / BEST SELLER (optional)"></label>
-<div class="form-grid product-feature-controls"><label class="feature-check"><input id="productFeatured" name="featured" type="checkbox" value="true"> Show in Featured Picks / اختيارات مميزة</label><label class="feature-check"><input id="productNewArrival" name="newArrival" type="checkbox" value="true"> Show in New Arrivals / وصل حديثًا</label></div>
+<div class="pf-field pf-name"><label>Product name<input id="productName" name="name" maxlength="80" placeholder="e.g. FLORAL FACE SERUM" required></label></div>
+<div class="pf-field pf-sale"><label>Sale price / Current price (EGP)<input id="productPrice" name="price" type="number" min="1" step="1" placeholder="e.g. 450" required></label></div>
+<div class="pf-field pf-compare"><label>Price before discount (EGP)<input id="productComparePrice" name="comparePrice" type="number" min="0" step="1" placeholder="Optional, e.g. 600"></label></div>
+<div class="pf-field pf-discount" id="productDiscountPreview">No discount set</div>
+<div class="pf-field pf-category"><label>Category<select id="productCategory" name="category" required><option value="">Select a category</option></select></label></div>
+<div class="pf-field pf-stock"><label>Stock quantity<input id="productStock" name="stock" min="0" step="1" type="number" value="10"></label></div>
+<div class="pf-field pf-description"><label>Product details / Description<textarea id="productDescription" name="description" rows="3" placeholder="Ingredients, benefits, usage and product details..."></textarea></label></div>
+<div class="pf-field pf-tag"><label>Product label<input id="productTag" name="tag" maxlength="24" placeholder="NEW / BEST SELLER (optional)"></label></div>
+<div class="pf-features"><label class="feature-check"><input id="productFeatured" name="featured" type="checkbox" value="true"> Show in Featured Picks / اختيارات مميزة</label><label class="feature-check"><input id="productNewArrival" name="newArrival" type="checkbox" value="true"> Show in New Arrivals / وصل حديثًا</label></div>
 <input id="productImage" name="image" type="hidden">
-<div class="form-grid" style="grid-column:1/-1;align-items:end">
-<label>Upload product images<input id="githubImageFiles" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
-<div><button class="outline" id="githubConnectButton" type="button">IMAGE UPLOAD READY</button><small id="githubUploadStatus" role="status" style="display:block;margin-top:8px">Images are saved with Floreva product data.</small></div>
-</div>
-<div class="product-gallery-preview-wrap"><small>IMAGE GALLERY PREVIEW</small><div id="productImagesPreview" class="product-images-preview"><span>Add image URLs to preview them here.</span></div></div>
-<div class="form-grid"><label>Stock quantity<input id="productStock" name="stock" min="0" step="1" type="number" value="10"></label></div>
-<div class="form-actions"><button class="cta" id="saveButton" type="submit">SAVE PRODUCT</button><button class="outline" id="resetButton" type="button">CLEAR FORM</button></div><p class="form-message" id="formMessage" role="status"></p>
+<div class="pf-upload"><label>Upload product images<input id="githubImageFiles" name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button class="outline" id="githubConnectButton" type="button">IMAGE UPLOAD READY</button><small id="githubUploadStatus" role="status">Images are saved with Floreva product data.</small></div>
+<div class="pf-gallery"><small>IMAGE GALLERY PREVIEW</small><div id="productImagesPreview" class="product-images-preview"><span>Upload product images to preview them here.</span></div></div>
+<div class="form-actions pf-actions"><button class="cta" id="saveButton" type="submit">SAVE PRODUCT</button><button class="outline" id="resetButton" type="button">CLEAR FORM</button></div>
+<p class="form-message pf-message" id="formMessage" role="status"></p>
 </form>
 </section>
 <section class="admin-panel inventory-panel"><div class="panel-heading inventory-heading"><div><div class="dash-eyebrow">YOUR COLLECTION</div><h2>Product inventory<span>.</span></h2></div><input class="search-input" id="searchProducts" placeholder="Search products..." type="search"></div><div class="inventory-list" id="inventory"></div></section>
