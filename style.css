@@ -390,3 +390,19 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
 .floreva-promo-strip strong{color:#633541!important;font-family:Cairo,sans-serif!important;font-size:18px!important;font-weight:800!important;line-height:1.8!important;text-shadow:none!important;opacity:1!important}
 .floreva-promo-strip span,.floreva-promo-strip a{color:#8f4055!important;opacity:1!important}
 @media(max-width:700px){.floreva-promo-strip strong{font-size:15px!important;line-height:1.65!important}}
+
+/* FLOREVA Coming Soon storefront screen */
+body.store-coming-soon-active> :not(#florevaComingSoon):not(script){filter:blur(7px);pointer-events:none;user-select:none}
+body.store-coming-soon-active{overflow:hidden}
+.floreva-coming-soon{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:rgba(15,11,13,.72);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);color:#fff;overflow:hidden}
+.floreva-coming-soon:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(169,78,99,.2),transparent 62%)}
+.coming-soon-orbit{position:absolute;width:min(76vw,820px);aspect-ratio:1;border:1px solid rgba(248,237,239,.14);border-radius:50%;pointer-events:none}
+.coming-soon-card{position:relative;width:min(100%,790px);min-height:560px;padding:clamp(36px,6vw,76px) 28px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:rgba(20,16,18,.78);border:1px solid rgba(248,237,239,.2);border-radius:4px;box-shadow:0 25px 90px rgba(0,0,0,.28)}
+.coming-soon-brand{font-family:Georgia,serif;font-size:25px;font-weight:700;letter-spacing:.24em;color:#fff;margin-bottom:48px}
+.coming-soon-eyebrow{font-size:11px;font-weight:800;letter-spacing:.34em;color:#d58a9a;margin-bottom:22px}
+.coming-soon-card h1{font-size:clamp(58px,9vw,112px);line-height:.92;letter-spacing:-.055em;margin:0;color:#fff;font-weight:900}
+.coming-soon-card h1 i{font-style:normal;color:#d58a9a}
+.coming-soon-rule{width:60px;height:1px;background:#d58a9a;margin:38px 0 28px}
+.coming-soon-card p{max-width:440px;margin:0;color:rgba(255,255,255,.82);font-size:15px;line-height:1.9}
+.coming-soon-card>strong{margin-top:52px;font-size:10px;letter-spacing:.28em;color:#dca5b0}
+@media(max-width:600px){.floreva-coming-soon{padding:16px}.coming-soon-orbit{width:110vw}.coming-soon-card{min-height:470px;padding:38px 20px}.coming-soon-brand{margin-bottom:42px}.coming-soon-card h1{font-size:clamp(54px,15vw,82px)}.coming-soon-card p{font-size:14px}}
