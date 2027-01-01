@@ -1424,3 +1424,12 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{await si
 #promosView .payment-promo-list .admin-item small{color:#82777a}
 @media(max-width:720px){#promosView .payment-settings-panel{padding:20px 16px}#promosView .payment-settings-heading{gap:12px}#promosView .payment-settings-tag{padding:9px;font-size:9px}#promosView .payment-form-grid{grid-template-columns:1fr}#promosView .payment-form-grid>button,#promosView .payment-form-grid>p{grid-column:1}}
 </style>
+
+
+/* Product gallery: keep reorder controls visible below each thumbnail */
+#productView .product-images-preview{align-items:flex-start!important;overflow:visible!important}
+#productView .product-image-preview{height:auto!important;min-height:96px!important;overflow:visible!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#productView .product-image-preview img{width:96px!important;height:96px!important;flex:0 0 96px!important;display:block!important}
+#productView .product-image-preview>small{position:static!important;display:block!important;order:2!important}
+#productView .product-image-preview>div{display:flex!important;position:static!important;order:3!important;visibility:visible!important;opacity:1!important}
+#productView .product-image-preview button{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:static!important;min-width:0!important;min-height:30px!important;font-size:10px!important}
