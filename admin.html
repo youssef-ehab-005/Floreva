@@ -1222,7 +1222,13 @@ body.dark-mode .bulk-import-box{background:#211d20;border-color:#51434a;border-l
 body.dark-mode .bulk-import-copy strong{color:#f0c7d0}body.dark-mode .bulk-import-copy small,body.dark-mode #productsExcelStatus{color:#c9bec2}
 @media(max-width:760px){.bulk-import-box{grid-template-columns:1fr;padding:16px}.bulk-import-controls{display:grid;grid-template-columns:1fr}.bulk-import-controls input{max-width:none;width:100%;box-sizing:border-box}.bulk-import-controls button{width:100%}}
 </style>
-</head>
+<style>
+#productView .product-form .pf-weight{grid-column:1/-1}
+.product-weight{display:inline-block;margin-top:5px;color:var(--rose);font-size:11px;font-weight:700}
+.detail-weight{display:inline-flex;align-items:center;gap:7px;margin:8px 0 14px;padding:8px 13px;background:var(--blush);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:13px}
+.detail-weight strong{color:var(--rose)}
+body.store-dark .detail-weight{background:#2b2025;border-color:#51434a}
+</style></head>
 <body>
 <div class="announcement">FLOREVA® / STORE MANAGEMENT</div>
 <header class="admin-topbar">
@@ -1284,6 +1290,7 @@ body.dark-mode .bulk-import-copy strong{color:#f0c7d0}body.dark-mode .bulk-impor
 <div class="pf-field pf-discount" id="productDiscountPreview">No discount set</div>
 <div class="pf-field pf-category"><label>Category<select id="productCategory" name="category" required><option value="">Select a category</option></select></label></div>
 <div class="pf-field pf-stock"><label>Stock quantity<input id="productStock" name="stock" min="0" step="1" type="number" value="10"></label></div>
+<div class="pf-field pf-weight"><label>Product weight (grams)<input id="productWeight" name="weight" type="number" min="0" step="1" placeholder="e.g. 50"></label></div>
 <div class="pf-field pf-description"><label>Product details / Description<textarea id="productDescription" name="description" rows="3" placeholder="Ingredients, benefits, usage and product details..."></textarea></label></div>
 <div class="pf-field pf-tag"><label>Product label<input id="productTag" name="tag" maxlength="24" placeholder="NEW / BEST SELLER (optional)"></label></div>
 <div class="pf-features"><label class="feature-check"><input id="productFeatured" name="featured" type="checkbox" value="true"> Show in Featured Picks / اختيارات مميزة</label><label class="feature-check"><input id="productNewArrival" name="newArrival" type="checkbox" value="true"> Show in New Arrivals / وصل حديثًا</label></div>
