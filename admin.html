@@ -1330,3 +1330,21 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{await si
 
 <div class="order-image-lightbox" id="orderImageLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product image preview"><button type="button" class="order-lightbox-close" id="closeOrderImageLightbox" aria-label="Close image preview">×</button><img id="orderLightboxImage" src="" alt="Product preview"></div>
 </body></html>
+<style>
+
+/* Contact Us settings — Wafa-inspired admin layout */
+#contactView .admin-panel{position:relative;padding:30px!important}
+#contactView .panel-heading h2{font-size:clamp(28px,3vw,38px)!important}
+#contactView .contact-admin-intro{max-width:900px;margin:12px 0 28px;color:#b9aeb2;font-size:14px;line-height:1.7}
+#contactView .contact-admin-badge{position:absolute;top:30px;right:30px;padding:10px 15px;background:#292126;border:1px solid #59434b;color:#e4b2bd;font-size:10px;font-weight:800;letter-spacing:.1em}
+#contactView .contact-admin-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 16px!important;margin-top:24px!important}
+#contactView .contact-admin-form>label{display:flex;flex-direction:column;gap:9px;min-width:0;color:#f8f3f4;font-size:12px;font-weight:700}
+#contactView .contact-admin-form>label input:not([type=checkbox]){width:100%;min-height:47px;padding:13px 15px!important;box-sizing:border-box}
+#contactView .contact-admin-form .contact-full{grid-column:1/-1}
+#contactView .contact-admin-form .contact-notifications{flex-direction:row;align-items:center;gap:10px}
+#contactView .contact-admin-form .contact-notifications input{width:18px;height:18px;accent-color:#d58a9a}
+#contactView .contact-admin-form>button{grid-column:1;min-width:220px;min-height:50px}
+#contactView #contactFeedback{align-self:center;margin:0}
+@media(max-width:700px){#contactView .admin-panel{padding:20px!important}#contactView .contact-admin-badge{position:static;display:inline-block;margin:12px 0}#contactView .contact-admin-form{grid-template-columns:1fr!important;gap:16px!important}#contactView .contact-admin-form .contact-full{grid-column:1}#contactView .contact-admin-form>button{width:100%;grid-column:1}}
+
+</style>
