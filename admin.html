@@ -1164,6 +1164,8 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 #productView #productForm input:not([type=hidden]):not([type=checkbox]),#productView #productForm select,#productView #productForm textarea{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
 @media(max-width:760px){#productView #productForm.product-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "sale" "compare" "discount" "stock" "category" "description" "tag" "features" "upload" "gallery" "actions" "message"!important}#productView #productForm>.pf-features{grid-template-columns:1fr!important}#productView #productForm>.pf-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important}#productView #productForm>.pf-actions button{width:100%!important}}
 
+
+.section-visibility-panel{margin-top:18px!important}.section-visibility-panel h3{margin:8px 0;color:#f8edf0}.section-visibility-panel p{color:#b9aeb2}.section-visibility-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.section-visibility-controls label{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #59434b;border-radius:8px;background:#1d191c;color:#f8edf0}.section-visibility-controls input{width:19px;height:19px;accent-color:#d58a9a}@media(max-width:700px){.section-visibility-controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1204,7 +1206,7 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 <article class="admin-stat storage"><small>STORAGE</small><strong>LOCAL BROWSER</strong><span>Cloud Firestore connection is next</span></article>
 </div>
 <section class="admin-panel"><div class="panel-heading"><div><div class="dash-eyebrow">LATEST ACTIVITY</div><h2>Store overview<span>.</span></h2></div><button class="text-action" data-jump="products">MANAGE PRODUCTS ↗</button></div>
-<div class="dash-activity"><div class="activity-card"><h3>Product catalogue</h3><p id="dashProductNote">Your current product list is available in the Products section.</p></div><div class="activity-card"><h3>Admin access</h3><p>Firebase Authentication is active. Only the account with the admin role can access this dashboard.</p></div></div></section>
+<div class="dash-activity"><div class="activity-card"><h3>Product catalogue</h3><p id="dashProductNote">Your current product list is available in the Products section.</p></div><div class="activity-card"><h3>Admin access</h3><p>Firebase Authentication is active. Only the account with the admin role can access this dashboard.</p></div></div></section></section><section class="admin-panel section-visibility-panel"><div class="dash-eyebrow">STOREFRONT SECTIONS</div><h3>Homepage section visibility</h3><p>Control whether these sections appear on the storefront. Product selections remain unchanged.</p><div class="section-visibility-controls"><label><input id="showFeaturedSection" type="checkbox" checked> <span>Show Featured Picks / اختيارات مميزة</span></label><label><input id="showNewArrivalsSection" type="checkbox" checked> <span>Show New Arrivals / وصل حديثًا</span></label></div><small id="sectionVisibilityFeedback" role="status"></small></section>
 </section>
 <section class="admin-view" id="productView">
 <section class="admin-panel product-editor-panel">
