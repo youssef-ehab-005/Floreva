@@ -57,15 +57,17 @@ function mountProducts(){
    const get=(row,field)=>{const headers=Object.keys(row),wanted=aliases[field].map(key);let found=headers.find(k=>wanted.includes(key(k)));if(found===undefined){const hints={name:['productname','name'],price:['saleprice','currentprice','price'],comparePrice:['compareprice','oldprice','originalprice'],stock:['stock','quantity'],weight:['weight','gram'],category:['category'],description:['description','details'],tag:['tag','label'],image:['image','photo'],images:['images','imageurls'],featured:['featured'],newArrival:['newarrival']};found=headers.find(k=>hints[field]?.some(h=>key(k).includes(h)))}return found===undefined?'':row[found]};
    const truthy=v=>['true','1','yes','y','نعم','صح'].includes(String(v).trim().toLowerCase());
    const prepared=rows.map((r,i)=>{
-    const name=String(get(r,'name')).trim(),priceText=String(get(r,'price')).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))),price=Number(priceText.replace(/[^0-9.-]/g,''));
-    if(!name||!Number.isFinite(price)||price<=0)throw new Error('Row '+(i+2)+': product name and a valid price are required.');
+    const name=String(get(r,'name')).trim(),priceRaw=String(get(r,'price')).trim(),priceText=priceRaw.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))),parsedPrice=Number(priceText.replace(/[^0-9.-]/g,'')),price=priceRaw&&Number.isFinite(parsedPrice)?Math.max(0,parsedPrice):0;
+    if(!name&&!priceRaw&&!String(get(r,'category')).trim()&&!String(get(r,'description')).trim()&&!String(get(r,'image')).trim()&&!String(get(r,'images')).trim())return null;
+    if(!name)throw new Error('Row '+(i+2)+': Product name is required.');
     const category=String(get(r,'category')).trim()||'Uncategorized';
     const oldText=String(get(r,'comparePrice')).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))),old=Number(oldText.replace(/[^0-9.-]/g,''))||0;
     const rawImages=String(get(r,'images')||get(r,'image')).trim();
     const images=rawImages?rawImages.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean):[];
     return {name,title:name,price,category,collection:'all',oldPrice:old,comparePrice:old,stock:Math.max(0,Number(get(r,'stock'))||0),weight:Math.max(0,Number(get(r,'weight'))||0),description:String(get(r,'description')).trim(),tag:String(get(r,'tag')).trim(),label:String(get(r,'tag')).trim(),image:images[0]||'',images,featured:truthy(get(r,'featured')),newArrival:truthy(get(r,'newArrival')),colors:[],colorImages:{},createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
-   });
-   if(!confirm('Import '+prepared.length+' products from '+file.name+' into Floreva Firebase?'))return;
+   }).filter(Boolean);
+   if(!prepared.length)throw new Error('No valid product rows found. Add at least a product name in each row.');
+   if(!confirm('Import '+prepared.length+' products from '+file.name+' into Floreva Firebase? Missing optional fields will be left blank; missing prices will be set to 0.'))return;
    for(let start=0;start<prepared.length;start+=450){const batch=writeBatch(db);prepared.slice(start,start+450).forEach(item=>batch.set(doc(collection(db,'products')),item));await batch.commit()}
    setStatus(status,'Successfully imported '+prepared.length+' products. The inventory will update automatically.');status?.classList.add('is-success');
   }catch(err){setStatus(status,'Import failed: '+err.message);status?.classList.add('is-error')}
