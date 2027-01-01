@@ -52,31 +52,39 @@ function renderCartUI(){
 
 function getWishlist(){try{return JSON.parse(localStorage.getItem('floreva_wishlist')||'[]')}catch{return []}}
 function saveWishlist(items){localStorage.setItem('floreva_wishlist',JSON.stringify(items))}
+function productCard(p,index){
+ const image=getImage(p,index),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
+ const old=Number(p.oldPrice||p.comparePrice||0),price=Number(p.price||0);
+ const stock=Number(p.stock??p.quantity??1),soldOut=p.available===false||p.inStock===false||stock<=0;
+ const discount=old>price&&price>0?Math.round((old-price)/old*100):0;
+ const wish=getWishlist();
+ return '<article class="product-card"><div class="product-image-wrap"><a class="product-card-open" href="product.html?id='+encodeURIComponent(id)+'" aria-label="عرض تفاصيل '+esc(name)+'"><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+(discount?'<span class="product-stock-badge sale-badge">-'+discount+'%</span>':'')+(soldOut?'<span class="product-stock-badge">نفد من المخزون</span>':'')+'</div></a><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><button class="quick-add" type="button" data-quick-add="'+esc(id)+'" '+(soldOut?'disabled':'')+'>ADD TO CART +</button></div><div class="product-info"><div class="product-title-price"><h3><a href="product.html?id='+encodeURIComponent(id)+'">'+esc(name)+'</a></h3><strong>'+money(price)+'</strong></div>'+(old>price?'<del class="product-old-price">'+money(old)+'</del>':'')+'<p>'+esc(p.category||'FLOREVA')+'</p></div></article>';
+}
+function wireProductCards(host){
+ host.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
+ host.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;
+  let cart=readCart();const id=String(p.id||''),existing=cart.find(item=>String(item.id||item.productId||'')===id);
+  if(existing)existing.qty=(Number(existing.qty)||1)+1;
+  else cart.push({id,name:p.name||p.title||'Floreva Product',price:Number(p.price)||0,image:getImage(p,products.indexOf(p)),category:p.category||'',qty:1});
+  writeCart(cart);b.textContent='ADDED ✓';b.classList.add('added-to-cart');
+  setTimeout(()=>{if(b.isConnected){b.textContent='ADD TO CART +';b.classList.remove('added-to-cart')}},1400);
+ }));
+}
 function renderProducts(){
  const grid=$('productGrid');if(!grid)return;
  renderFilters();
  const list=products.filter(p=>(activeCategory==='all'||p.category===activeCategory)&&[p.name,p.title,p.category,p.description].join(' ').toLowerCase().includes(searchTerm));
  const count=$('productCount');if(count)count.textContent=String(list.length).padStart(2,'0')+' PRODUCTS';
- const wish=getWishlist();
- grid.innerHTML=list.length?list.map((p,index)=>{
-  const image=getImage(p,index),id=String(p.id||''),name=p.name||p.title||'Floreva Product',label=p.label||p.tag||'';
-  const old=Number(p.oldPrice||p.comparePrice||0),price=Number(p.price||0);
-  const stock=Number(p.stock??p.quantity??1),soldOut=p.available===false||p.inStock===false||stock<=0;
-  const discount=old>price&&price>0?Math.round((old-price)/old*100):0;
-  return '<article class="product-card"><a class="product-card-open" href="product.html?id='+encodeURIComponent(id)+'" aria-label="عرض تفاصيل '+esc(name)+'"><div class="product-image-wrap"><button class="wishlist-toggle '+(wish.includes(id)?'is-saved':'')+'" type="button" data-wish="'+esc(id)+'" aria-label="Add to wishlist">'+(wish.includes(id)?'♥':'♡')+'</button><div class="product-image">'+(image?'<img src="'+esc(image)+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.opacity=0">':'<span class="catalog-image-placeholder">FLOREVA</span>')+(label?'<span class="product-label">'+esc(label)+'</span>':'')+(soldOut?'<span class="product-stock-badge">نفد من المخزون</span>':'')+'</div><button class="quick-add" type="button" data-quick-add="'+esc(id)+'" '+(soldOut?'disabled':'')+'>QUICK ADD +</button></div></a><div class="product-info"><div class="product-title-price"><h3>'+esc(name)+'</h3><strong>'+money(price)+'</strong></div>'+(discount?'<span class="product-discount">'+discount+'% OFF</span>':'')+'<p>'+esc(p.category||'FLOREVA')+'</p>'+(old>price?' <del class="product-old-price">'+money(old)+'</del>':'')+'</div></article>';
- }).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
- grid.querySelectorAll('[data-wish]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.wish,items=getWishlist(),next=items.includes(id)?items.filter(x=>x!==id):[...items,id];saveWishlist(next);renderProducts()}));
- grid.querySelectorAll('[data-quick-add]').forEach(b=>b.addEventListener('click',()=>{
-  const p=products.find(x=>String(x.id||'')===b.dataset.quickAdd);if(!p)return;
-  let cart=readCart();
-  const id=String(p.id||''),existing=cart.find(item=>String(item.id||item.productId||'')===id);
-  if(existing)existing.qty=(Number(existing.qty)||1)+1;
-  else cart.push({id,name:p.name||p.title||'Floreva Product',price:Number(p.price)||0,image:getImage(p,products.indexOf(p)),category:p.category||'',qty:1});
-  writeCart(cart);
-  b.textContent='ADDED TO CART ✓';b.classList.add('added-to-cart');
-  setTimeout(()=>{if(b.isConnected){b.textContent='QUICK ADD +';b.classList.remove('added-to-cart')}},1400);
-}));
+ grid.innerHTML=list.length?list.map((p,index)=>productCard(p,index)).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
+ wireProductCards(grid);
+ const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
+ const curated=products.filter(p=>Number(p.stock??p.quantity??1)>0&&p.available!==false&&p.inStock!==false);
+ if(featured){const picks=curated.slice(0,4);featured.innerHTML=picks.map((p)=>productCard(p,products.indexOf(p))).join('');wireProductCards(featured)}
+ if(latest){const fresh=curated.filter(p=>/new|جديد|وصل/i.test(String(p.label||p.tag||'')));const picks=(fresh.length?fresh:curated.slice(-4).reverse()).slice(0,4);latest.innerHTML=picks.map(p=>productCard(p,products.indexOf(p))).join('');wireProductCards(latest)}
 }
+
 window.renderProducts=renderProducts;
 
 function renderProductDetail(){
