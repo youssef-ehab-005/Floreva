@@ -29,7 +29,7 @@ function renderInstaPayInfo(){
   const val=document.createElement('b');val.textContent=String(value);
   row.append(key,val);info.append(row);
  });
- const note=document.createElement('small');note.textContent='Please complete the transfer using the details above, then place your order.';info.append(note);
+ const note=document.createElement('small');note.textContent='After completing the transfer, please send a screenshot of your payment confirmation to us on WhatsApp.';info.append(note);
 }
 async function loadSettings(){
  try{
