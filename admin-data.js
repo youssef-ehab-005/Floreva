@@ -1,6 +1,6 @@
 import {auth,db} from './firebase.js';
 import {onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {collection,doc,getDoc,setDoc,addDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,6 +43,34 @@ function mountProducts(){
  const preview=(urls)=>{const box=$('productImagesPreview');if(!box)return;box.innerHTML=urls.length?urls.map((u,i)=>'<div class="product-image-preview"><img src="'+esc(u)+'" alt="Preview '+(i+1)+'"><small>IMAGE '+(i+1)+'</small></div>').join(''):'<span>Upload product images to preview them here.</span>'};
  const updateGallery=()=>preview(pendingImages.length?pendingImages:(editingProduct?.images||[editingProduct?.image]).filter(Boolean));
  const updateDiscount=()=>{const p=Number(f.elements.price.value),old=Number(f.elements.comparePrice.value);$('productDiscountPreview').textContent=old>p&&p>0?'Discount: '+Math.round((1-p/old)*100)+'%':'No discount set'};
+ $('importProductsExcel')?.addEventListener('click',async()=>{
+  const file=$('productsExcelFile')?.files?.[0],status=$('productsExcelStatus'),button=$('importProductsExcel');
+  if(!file){setStatus(status,'Please choose an Excel or CSV file first.');status?.classList.add('is-error');return}
+  if(!window.XLSX){setStatus(status,'Excel reader did not load. Refresh the page and try again.');status?.classList.add('is-error');return}
+  button.disabled=true;button.textContent='IMPORTING…';status?.classList.remove('is-error','is-success');
+  try{
+   const buffer=await file.arrayBuffer(),workbook=window.XLSX.read(buffer,{type:'array'}),sheet=workbook.Sheets[workbook.SheetNames[0]];
+   const rows=window.XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
+   if(!rows.length)throw new Error('The selected sheet has no product rows.');
+   const key=s=>String(s??'').trim().toLowerCase().replace(/[\s_\-()./]+/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+   const aliases={name:['name','productname','title','اسم','اسمالمنتج','اسم المنتج'],price:['price','saleprice','currentprice','السعر','سعرالبيع','السعرالحالي'],category:['category','التصنيف','القسم','الفئة'],stock:['stock','quantity','qty','المخزون','الكمية'],description:['description','details','الوصف','التفاصيل'],comparePrice:['compareprice','oldprice','originalprice','pricebeforediscount','السعرقبلالخصم','السعرالقديم'],tag:['tag','label','productlabel','العلامة','وسم'],image:['image','imageurl','photo','الصورة','رابطالصورة'],images:['images','imageurls','صور','روابطالصور'],featured:['featured','اختياراتمميزة'],newArrival:['newarrival','وصلحديثا']};
+   const get=(row,field)=>{const wanted=aliases[field].map(key);const found=Object.keys(row).find(k=>wanted.includes(key(k)));return found===undefined?'':row[found]};
+   const truthy=v=>['true','1','yes','y','نعم','صح'].includes(String(v).trim().toLowerCase());
+   const prepared=rows.map((r,i)=>{
+    const name=String(get(r,'name')).trim(),price=Number(String(get(r,'price')).replace(/[, EGPجنيه]/g,''));
+    if(!name||!Number.isFinite(price)||price<=0)throw new Error('Row '+(i+2)+': product name and a valid price are required.');
+    const category=String(get(r,'category')).trim()||'Uncategorized';
+    const old=Number(String(get(r,'comparePrice')).replace(/[, EGPجنيه]/g,''))||0;
+    const rawImages=String(get(r,'images')||get(r,'image')).trim();
+    const images=rawImages?rawImages.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean):[];
+    return {name,title:name,price,category,collection:'all',oldPrice:old,comparePrice:old,stock:Math.max(0,Number(get(r,'stock'))||0),description:String(get(r,'description')).trim(),tag:String(get(r,'tag')).trim(),label:String(get(r,'tag')).trim(),image:images[0]||'',images,featured:truthy(get(r,'featured')),newArrival:truthy(get(r,'newArrival')),colors:[],colorImages:{},createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+   });
+   if(!confirm('Import '+prepared.length+' products from '+file.name+' into Floreva Firebase?'))return;
+   for(let start=0;start<prepared.length;start+=450){const batch=writeBatch(db);prepared.slice(start,start+450).forEach(item=>batch.set(doc(collection(db,'products')),item));await batch.commit()}
+   setStatus(status,'Successfully imported '+prepared.length+' products. The inventory will update automatically.');status?.classList.add('is-success');
+  }catch(err){setStatus(status,'Import failed: '+err.message);status?.classList.add('is-error')}
+  finally{button.disabled=false;button.textContent='IMPORT ALL PRODUCTS'}
+ });
  $('searchProducts')?.addEventListener('input',renderProducts);
  f.elements.price.addEventListener('input',updateDiscount);f.elements.comparePrice.addEventListener('input',updateDiscount);
  $('githubImageFiles').addEventListener('change',async()=>{const files=[...$('githubImageFiles').files];if(!files.length)return;try{pendingImages=[];for(const file of files.slice(0,10))pendingImages.push(await imageData(file));f.elements.image.value=pendingImages[0]||'';$('githubUploadStatus').textContent=pendingImages.length+' image(s) prepared';updateGallery()}catch(x){$('githubUploadStatus').textContent=x.message}});
