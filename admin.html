@@ -1123,6 +1123,35 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 #productView #productForm textarea{width:100%;min-height:116px;box-sizing:border-box}
 @media(max-width:760px){#productView #productForm.product-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "sale" "compare" "discount" "stock" "category" "description" "tag" "features" "upload" "gallery" "actions" "message"!important;gap:16px!important}#productView #productForm .pf-features{grid-template-columns:1fr}#productView #productForm .pf-actions{flex-direction:column}#productView #productForm .pf-actions button{width:100%}}
 
+
+/* Final corrective pass: full-width form, non-overlapping actions, compact toggles */
+#productView .product-editor-panel{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#productView #productForm.product-form{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"name name" "sale compare" "discount stock" "category category" "description description" "tag tag" "features features" "upload gallery" "actions actions" "message message"!important;gap:22px 24px!important;align-items:start!important}
+#productView #productForm>.pf-field,#productView #productForm>.pf-upload,#productView #productForm>.pf-gallery,#productView #productForm>.pf-features,#productView #productForm>.pf-actions,#productView #productForm>.pf-message{position:relative!important;inset:auto!important;float:none!important;transform:none!important;margin:0!important;min-width:0!important;width:auto!important;max-width:none!important;box-sizing:border-box!important}
+#productView #productForm>.pf-name{grid-area:name!important}
+#productView #productForm>.pf-sale{grid-area:sale!important}
+#productView #productForm>.pf-compare{grid-area:compare!important}
+#productView #productForm>.pf-discount{grid-area:discount!important}
+#productView #productForm>.pf-stock{grid-area:stock!important}
+#productView #productForm>.pf-category{grid-area:category!important}
+#productView #productForm>.pf-description{grid-area:description!important}
+#productView #productForm>.pf-tag{grid-area:tag!important}
+#productView #productForm>.pf-features{grid-area:features!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important}
+#productView #productForm>.pf-upload{grid-area:upload!important}
+#productView #productForm>.pf-gallery{grid-area:gallery!important}
+#productView #productForm>.pf-actions{grid-area:actions!important;display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;align-items:center!important;gap:12px!important;padding-top:18px!important;border-top:1px solid #493b41!important}
+#productView #productForm>.pf-message{grid-area:message!important}
+#productView #productForm .pf-features .feature-check{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:48px!important;padding:12px 16px!important;box-sizing:border-box!important}
+#productView #productForm .pf-features .feature-check input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;display:inline-block!important;flex:0 0 19px!important;width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;max-width:19px!important;margin:0!important;padding:0!important;accent-color:#d58a9a!important}
+#productView #productForm .pf-actions button{position:static!important;inset:auto!important;transform:none!important;flex:0 0 auto!important;min-width:160px!important;margin:0!important}
+#productView #productForm input:not([type=hidden]):not([type=checkbox]),#productView #productForm select,#productView #productForm textarea{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+@media(max-width:760px){
+ #productView #productForm.product-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "sale" "compare" "discount" "stock" "category" "description" "tag" "features" "upload" "gallery" "actions" "message"!important}
+ #productView #productForm>.pf-features{grid-template-columns:1fr!important}
+ #productView #productForm>.pf-actions{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ #productView #productForm>.pf-actions button{width:100%!important}
+}
+
 </style>
 </head>
 <body>
