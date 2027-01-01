@@ -4,6 +4,23 @@ import {collection,onSnapshot,query,orderBy} from 'https://www.gstatic.com/fireb
 let products=[],activeCategory='all',searchTerm='';
 let storefrontSections={featuredVisible:true,newArrivalsVisible:true};
 const $=id=>document.getElementById(id);
+let comingSoonOverlay=null;
+function renderStoreStatus(value){
+ const enabled=value==='coming-soon';
+ document.body.classList.toggle('store-coming-soon-active',enabled);
+ if(!enabled){comingSoonOverlay?.remove();comingSoonOverlay=null;return}
+ if(!comingSoonOverlay){
+  comingSoonOverlay=document.createElement('section');
+  comingSoonOverlay.id='florevaComingSoon';
+  comingSoonOverlay.className='floreva-coming-soon';
+  comingSoonOverlay.setAttribute('role','dialog');
+  comingSoonOverlay.setAttribute('aria-modal','true');
+  document.body.appendChild(comingSoonOverlay);
+ }
+ const en=isEnglish();
+ comingSoonOverlay.innerHTML='<div class="coming-soon-orbit" aria-hidden="true"></div><div class="coming-soon-card"><span class="coming-soon-brand">FLOREVA</span><span class="coming-soon-eyebrow">'+(en?'A NEW BEAUTY EXPERIENCE IS COMING':'تجربة جمال جديدة على وشك الوصول')+'</span><h1>'+(en?'COMING<br>SOON':'قريبًا<br>نلتقي')+'<i>.</i></h1><span class="coming-soon-rule"></span><p>'+(en?'We are preparing something beautiful for you. Our collection will be available soon.':'نحضّر لكِ تجربة عناية وجمال مميزة. مجموعة Floreva ستكون متاحة قريبًا.')+'</p><strong>FLOREVA</strong></div>';
+}
+
 const isEnglish=()=>document.documentElement.lang==='en';
 const tr=(ar,en)=>isEnglish()?en:ar;
 const money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
@@ -118,13 +135,15 @@ window.addEventListener('storage',updateCartCount);window.addEventListener('flor
 onSnapshot(collection(db,'settings'),snap=>{
  const row=snap.docs.find(d=>d.id==='storefrontSections');
  storefrontSections=row?.data()?.value||{featuredVisible:true,newArrivalsVisible:true};
+ const status=snap.docs.find(d=>d.id==='storeStatus')?.data()?.value||'live';
+ renderStoreStatus(status);
  const contact=snap.docs.find(d=>d.id==='contact')?.data()?.value||{};
  const wa=String(contact.whatsapp||'201096173410').replace(/\\D/g,'');
  const contactLink=document.querySelector('#contact .btn');
  if(contactLink)contactLink.href='https://wa.me/'+wa;
  renderProducts();
 },err=>console.error('Floreva settings listener:',err));
-window.addEventListener('floreva:language-change',()=>{renderProducts();renderProductDetail();renderCartUI()});onSnapshot(query(collection(db,'products')),snap=>{
+window.addEventListener('floreva:language-change',()=>{renderProducts();renderProductDetail();renderCartUI();const active= document.body.classList.contains('store-coming-soon-active');if(active)renderStoreStatus('coming-soon')});onSnapshot(query(collection(db,'products')),snap=>{
  products=snap.docs.map(d=>({id:d.id,...d.data()}));
  renderProducts();renderProductDetail();
 },err=>{console.error('Floreva products listener:',err);const grid=$('productGrid');if(grid)grid.innerHTML='<p class="catalog-empty">تعذر تحميل المنتجات حاليًا.</p>'});
