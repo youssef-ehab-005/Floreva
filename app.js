@@ -2,6 +2,7 @@ import {db} from './firebase.js';
 import {collection,onSnapshot,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 let products=[],activeCategory='all',searchTerm='';
+let storefrontSections={featuredVisible:true,newArrivalsVisible:true};
 const $=id=>document.getElementById(id);
 const money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -80,6 +81,9 @@ function renderProducts(){
  grid.innerHTML=list.length?list.map((p,index)=>productCard(p,index)).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
  wireProductCards(grid);
  const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
+ const featuredSection=$('featured'),arrivalsSection=$('newArrivals');
+ if(featuredSection)featuredSection.hidden=storefrontSections.featuredVisible===false;
+ if(arrivalsSection)arrivalsSection.hidden=storefrontSections.newArrivalsVisible===false;
  const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
  if(featured){const picks=products.filter(p=>p.featured===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);featured.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">سيتم عرض المنتجات التي تختارينها من لوحة الإدارة هنا.</div>';wireProductCards(featured)}
  if(latest){const picks=products.filter(p=>p.newArrival===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);latest.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">أضيفي المنتجات الجديدة من لوحة الإدارة لتظهر هنا.</div>';wireProductCards(latest)}
