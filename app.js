@@ -143,7 +143,7 @@ function renderProductDetail(){
  const p=products.find(x=>String(x.id||'')===String(id));
  if(!p){host.innerHTML='<p class="catalog-empty">المنتج غير موجود أو تم حذفه. <a href="index.html#products">العودة للمنتجات</a></p>';return}
  const name=p.name||p.title||'Floreva Product',price=Number(p.price)||0,old=Number(p.oldPrice||p.comparePrice||0);
- const images=[p.image,p.imageUrl,p.imageURL,p.photoURL,p.imageData,p.thumbnail,p.coverImage,...(Array.isArray(p.images)?p.images.map(x=>typeof x==='string'?x:(x?.url||x?.src||x?.data||'')):[])].filter(x=>typeof x==='string'&&x.trim());
+ const images=[...new Set([p.image,p.imageUrl,p.imageURL,p.photoURL,p.imageData,p.thumbnail,p.coverImage,...(Array.isArray(p.images)?p.images.map(x=>typeof x==='string'?x:(x?.url||x?.src||x?.data||'')):[])].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))];
  if(!images.length)images.push(getImage(p,products.indexOf(p)));
  const stock=Number(p.stock??p.quantity??1),soldOut=p.available===false||p.inStock===false||stock<=0;
  const discount=old>price&&price>0?Math.round((old-price)/old*100):0;
