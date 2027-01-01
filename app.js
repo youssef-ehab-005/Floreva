@@ -84,7 +84,6 @@ function renderProducts(){
  const featuredSection=$('featured'),arrivalsSection=$('newArrivals');
  if(featuredSection)featuredSection.hidden=storefrontSections.featuredVisible===false;
  if(arrivalsSection)arrivalsSection.hidden=storefrontSections.newArrivalsVisible===false;
- const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
  if(featured){const picks=products.filter(p=>p.featured===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);featured.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">سيتم عرض المنتجات التي تختارينها من لوحة الإدارة هنا.</div>';wireProductCards(featured)}
  if(latest){const picks=products.filter(p=>p.newArrival===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);latest.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">أضيفي المنتجات الجديدة من لوحة الإدارة لتظهر هنا.</div>';wireProductCards(latest)}
 }
