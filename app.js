@@ -45,7 +45,7 @@ function renderCartUI(){
  if(!cart.length){host.innerHTML='<div class="catalog-empty">عربة التسوق فارغة حاليًا. <a href="index.html#products">تسوقي المنتجات</a></div>';summary.innerHTML='';return}
  host.innerHTML=cart.map((item,i)=>'<div class="cart-row"><img src="'+esc(item.image||'assets/floreva-logo.png')+'" alt="'+esc(item.name||'Floreva Product')+'"><div><b>'+esc(item.name||'Floreva Product')+'</b><p>'+money(item.price)+'</p><div class="qty"><button type="button" data-cart-change="'+i+'" data-delta="-1">−</button><strong>'+Number(item.qty||1)+'</strong><button type="button" data-cart-change="'+i+'" data-delta="1">+</button><button type="button" class="remove" data-cart-remove="'+i+'">حذف</button></div></div><strong>'+money(Number(item.price||0)*Number(item.qty||1))+'</strong></div>').join('');
  const total=cart.reduce((sum,item)=>sum+(Number(item.price)||0)*(Number(item.qty)||1),0);
- summary.innerHTML='<div class="cart-total"><span>الإجمالي</span><strong>'+money(total)+'</strong></div><a class="checkout-link" href="checkout.html">CONTINUE TO CHECKOUT ↗</a>';
+ summary.innerHTML='<div class="cart-total"><span>الإجمالي</span><strong>'+money(total)+'</strong></div><a class="checkout-link" href="checkout/">CONTINUE TO CHECKOUT ↗</a>';
  host.querySelectorAll('[data-cart-change]').forEach(b=>b.addEventListener('click',()=>{const items=readCart(),i=Number(b.dataset.cartChange);if(!items[i])return;items[i].qty=Math.max(1,(Number(items[i].qty)||1)+Number(b.dataset.delta));writeCart(items)}));
  host.querySelectorAll('[data-cart-remove]').forEach(b=>b.addEventListener('click',()=>{const items=readCart();items.splice(Number(b.dataset.cartRemove),1);writeCart(items)}));
 }
