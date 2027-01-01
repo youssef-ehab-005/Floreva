@@ -17,7 +17,7 @@ function renderStoreStatus(value){
   comingSoonOverlay.setAttribute('aria-modal','true');
   document.body.appendChild(comingSoonOverlay);
  }
- const en=isEnglish();
+ const en=true; // Coming Soon screen is always displayed in English.
  comingSoonOverlay.innerHTML='<div class="coming-soon-orbit" aria-hidden="true"></div><div class="coming-soon-card"><span class="coming-soon-brand">FLOREVA</span><span class="coming-soon-eyebrow">'+(en?'A NEW BEAUTY EXPERIENCE IS COMING':'تجربة جمال جديدة على وشك الوصول')+'</span><h1>'+(en?'COMING<br>SOON':'قريبًا<br>نلتقي')+'<i>.</i></h1><span class="coming-soon-rule"></span><p>'+(en?'We are preparing something beautiful for you. Our collection will be available soon.':'نحضّر لكِ تجربة عناية وجمال مميزة. مجموعة Floreva ستكون متاحة قريبًا.')+'</p><strong>FLOREVA</strong></div>';
 }
 
