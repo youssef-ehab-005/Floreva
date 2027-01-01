@@ -3,7 +3,9 @@ import {collection,onSnapshot,query,orderBy} from 'https://www.gstatic.com/fireb
 
 let products=[],activeCategory='all',searchTerm='';
 let storefrontSections={featuredVisible:true,newArrivalsVisible:true};
-const $=id=>document.getElementById(id);\nconst isEnglish=()=>document.documentElement.lang==='en';\nconst tr=(ar,en)=>isEnglish()?en:ar;
+const $=id=>document.getElementById(id);
+const isEnglish=()=>document.documentElement.lang==='en';
+const tr=(ar,en)=>isEnglish()?en:ar;
 const money=n=>Number(n)>0?Number(n).toLocaleString('en-US')+' ج.م':'السعر عند الطلب';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fallbackProductImages=[
