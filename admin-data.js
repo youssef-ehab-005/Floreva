@@ -52,15 +52,15 @@ function mountProducts(){
    const buffer=await file.arrayBuffer(),workbook=window.XLSX.read(buffer,{type:'array'}),sheet=workbook.Sheets[workbook.SheetNames[0]];
    const rows=window.XLSX.utils.sheet_to_json(sheet,{defval:'',raw:false});
    if(!rows.length)throw new Error('The selected sheet has no product rows.');
-   const key=s=>String(s??'').trim().toLowerCase().replace(/[\s_\-()./]+/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+   const key=s=>String(s??'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[\s_\-()./\[\]{}:：]+/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
    const aliases={name:['name','productname','title','اسم','اسمالمنتج','اسم المنتج'],price:['price','saleprice','currentprice','salepricecurrentpriceegp','السعر','سعرالبيع','السعرالحالي'],category:['category','التصنيف','القسم','الفئة'],stock:['stock','quantity','qty','stockquantity','المخزون','الكمية'],weight:['weight','grams','gram','productweightgrams','weightingrams','الوزن','الجرامات','الوزن بالجرام'],description:['description','details','productdetailsdescription','الوصف','التفاصيل'],comparePrice:['compareprice','oldprice','originalprice','pricebeforediscount','pricebeforediscountegp','السعرقبلالخصم','السعرالقديم'],tag:['tag','label','productlabel','العلامة','وسم'],image:['image','imageurl','photo','uploadproductimages','الصورة','رابطالصورة','رفعصورالمنتج'],images:['images','imageurls','صور','روابطالصور'],featured:['featured','اختياراتمميزة'],newArrival:['newarrival','وصلحديثا']};
-   const get=(row,field)=>{const wanted=aliases[field].map(key);const found=Object.keys(row).find(k=>wanted.includes(key(k)));return found===undefined?'':row[found]};
+   const get=(row,field)=>{const headers=Object.keys(row),wanted=aliases[field].map(key);let found=headers.find(k=>wanted.includes(key(k)));if(found===undefined){const hints={name:['productname','name'],price:['saleprice','currentprice','price'],comparePrice:['compareprice','oldprice','originalprice'],stock:['stock','quantity'],weight:['weight','gram'],category:['category'],description:['description','details'],tag:['tag','label'],image:['image','photo'],images:['images','imageurls'],featured:['featured'],newArrival:['newarrival']};found=headers.find(k=>hints[field]?.some(h=>key(k).includes(h)))}return found===undefined?'':row[found]};
    const truthy=v=>['true','1','yes','y','نعم','صح'].includes(String(v).trim().toLowerCase());
    const prepared=rows.map((r,i)=>{
-    const name=String(get(r,'name')).trim(),price=Number(String(get(r,'price')).replace(/[, EGPجنيه]/g,''));
+    const name=String(get(r,'name')).trim(),priceText=String(get(r,'price')).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))),price=Number(priceText.replace(/[^0-9.-]/g,''));
     if(!name||!Number.isFinite(price)||price<=0)throw new Error('Row '+(i+2)+': product name and a valid price are required.');
     const category=String(get(r,'category')).trim()||'Uncategorized';
-    const old=Number(String(get(r,'comparePrice')).replace(/[, EGPجنيه]/g,''))||0;
+    const oldText=String(get(r,'comparePrice')).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))),old=Number(oldText.replace(/[^0-9.-]/g,''))||0;
     const rawImages=String(get(r,'images')||get(r,'image')).trim();
     const images=rawImages?rawImages.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean):[];
     return {name,title:name,price,category,collection:'all',oldPrice:old,comparePrice:old,stock:Math.max(0,Number(get(r,'stock'))||0),weight:Math.max(0,Number(get(r,'weight'))||0),description:String(get(r,'description')).trim(),tag:String(get(r,'tag')).trim(),label:String(get(r,'tag')).trim(),image:images[0]||'',images,featured:truthy(get(r,'featured')),newArrival:truthy(get(r,'newArrival')),colors:[],colorImages:{},createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
