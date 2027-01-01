@@ -80,9 +80,9 @@ function renderProducts(){
  grid.innerHTML=list.length?list.map((p,index)=>productCard(p,index)).join(''):'<div class="catalog-empty">لا توجد منتجات مطابقة حاليًا.</div>';
  wireProductCards(grid);
  const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
- const curated=products.filter(p=>Number(p.stock??p.quantity??1)>0&&p.available!==false&&p.inStock!==false);
- if(featured){const picks=curated.slice(0,4);featured.innerHTML=picks.map((p)=>productCard(p,products.indexOf(p))).join('');wireProductCards(featured)}
- if(latest){const fresh=curated.filter(p=>/new|جديد|وصل/i.test(String(p.label||p.tag||'')));const picks=(fresh.length?fresh:curated.slice(-4).reverse()).slice(0,4);latest.innerHTML=picks.map(p=>productCard(p,products.indexOf(p))).join('');wireProductCards(latest)}
+ const featured=$('featuredGrid'),latest=$('newArrivalsGrid');
+ if(featured){const picks=products.filter(p=>p.featured===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);featured.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">سيتم عرض المنتجات التي تختارينها من لوحة الإدارة هنا.</div>';wireProductCards(featured)}
+ if(latest){const picks=products.filter(p=>p.newArrival===true&&p.available!==false&&p.inStock!==false&&Number(p.stock??p.quantity??1)>0);latest.innerHTML=picks.length?picks.map(p=>productCard(p,products.indexOf(p))).join(''):'<div class="catalog-empty">أضيفي المنتجات الجديدة من لوحة الإدارة لتظهر هنا.</div>';wireProductCards(latest)}
 }
 
 window.renderProducts=renderProducts;
