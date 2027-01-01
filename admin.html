@@ -1348,3 +1348,27 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{await si
 @media(max-width:700px){#contactView .admin-panel{padding:20px!important}#contactView .contact-admin-badge{position:static;display:inline-block;margin:12px 0}#contactView .contact-admin-form{grid-template-columns:1fr!important;gap:16px!important}#contactView .contact-admin-form .contact-full{grid-column:1}#contactView .contact-admin-form>button{width:100%;grid-column:1}}
 
 </style>
+
+<style>
+/* Floreva payment settings — Wafa-inspired layout */
+#promosView>.admin-panel{padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
+#promosView>.admin-panel>.dash-eyebrow,#promosView>.admin-panel>h2{display:none}
+#promosView .payment-settings-panel{position:relative;margin:0 0 20px;padding:28px;background:var(--dash-panel,#fff);border:1px solid var(--dash-line,#eee2e4);box-shadow:0 8px 28px #6335410b;color:#292326}
+#promosView .payment-settings-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:24px}
+#promosView .payment-settings-heading h2{font:800 clamp(27px,3vw,38px) Cairo,Arial,sans-serif;letter-spacing:-1px;margin:5px 0 8px;color:#292326}
+#promosView .payment-settings-heading h2 span{color:#a94e63}
+#promosView .payment-settings-heading p{margin:0;color:#82777a;font-size:13px;line-height:1.8}
+#promosView .payment-settings-tag{flex:0 0 auto;background:#f8edef;color:#914b5d;padding:11px 15px;font:800 10px Arial;letter-spacing:1px}
+#promosView .payment-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;align-items:end}
+#promosView .payment-form-grid>label{display:grid;gap:8px;color:#292326;font-size:12px;font-weight:800}
+#promosView .payment-form-grid input,#promosView .payment-form-grid select{width:100%;min-width:0;min-height:48px;padding:13px 15px;background:#fff;color:#292326;border:1px solid #ded6d8;border-radius:2px;font:600 13px Cairo,Arial,sans-serif}
+#promosView .payment-form-grid input:focus,#promosView .payment-form-grid select:focus{outline:2px solid #d9a3af;outline-offset:1px}
+#promosView .payment-form-grid>button{justify-self:start;min-height:50px;padding:0 25px;background:#a94e63!important;color:#fff!important;border:0!important;border-radius:2px!important;font:800 11px Arial!important;letter-spacing:1px}
+#promosView .payment-form-grid>p{grid-column:1/-1;margin:0;color:#914b5d;font-size:12px}
+#promosView .payment-settings-panel hr{border:0;border-top:1px solid #eee2e4}
+#promosView .payment-promo-list{margin-top:26px;border-top:1px solid #eee2e4}
+#promosView .payment-promo-list .admin-item{padding:18px 4px;border-bottom:1px solid #eee2e4}
+#promosView .payment-promo-list .admin-item b{color:#292326}
+#promosView .payment-promo-list .admin-item small{color:#82777a}
+@media(max-width:720px){#promosView .payment-settings-panel{padding:20px 16px}#promosView .payment-settings-heading{gap:12px}#promosView .payment-settings-tag{padding:9px;font-size:9px}#promosView .payment-form-grid{grid-template-columns:1fr}#promosView .payment-form-grid>button,#promosView .payment-form-grid>p{grid-column:1}}
+</style>
