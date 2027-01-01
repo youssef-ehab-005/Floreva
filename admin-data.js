@@ -170,6 +170,7 @@ function mountSettings(){
 <label>WhatsApp number (international format)<input name="whatsapp" placeholder="2010XXXXXXXX"></label>
 <label>Phone number<input name="phone" placeholder="01XXXXXXXXX"></label>
 <label>Second phone number<input name="phone2" placeholder="01XXXXXXXXX"></label>
+<label>Third phone number<input name="phone3" placeholder="01XXXXXXXXX"></label>
 <label>Support email<input name="email" type="email" placeholder="support@example.com"></label>
 <label class="contact-full">Store address<input name="address" placeholder="Street, area, city, country"></label>
 <label>Working hours<input name="hours" placeholder="Saturday – Thursday, 10 AM – 10 PM"></label>
