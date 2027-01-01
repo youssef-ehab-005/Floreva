@@ -114,7 +114,7 @@ function renderProductDetail(){
 $('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
 window.addEventListener('storage',updateCartCount);window.addEventListener('floreva:cart-updated',updateCartCount);renderCartUI();
 onSnapshot(collection(db,'settings'),snap=>{const row=snap.docs.find(d=>d.id==='storefrontSections');storefrontSections=row?.data()?.value||{featuredVisible:true,newArrivalsVisible:true};renderProducts()},err=>console.error('Floreva section settings listener:',err));
-window.addEventListener('floreva:language-change',()=>{renderProducts();renderProductDetail();renderCartUI()});\nonSnapshot(query(collection(db,'products')),snap=>{
+window.addEventListener('floreva:language-change',()=>{renderProducts();renderProductDetail();renderCartUI()});onSnapshot(query(collection(db,'products')),snap=>{
  products=snap.docs.map(d=>({id:d.id,...d.data()}));
  renderProducts();renderProductDetail();
 },err=>{console.error('Floreva products listener:',err);const grid=$('productGrid');if(grid)grid.innerHTML='<p class="catalog-empty">تعذر تحميل المنتجات حاليًا.</p>'});
