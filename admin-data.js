@@ -129,16 +129,30 @@ function renderCustomers(){
   const email=c.email||o.email||'';
   const address=c.address||o.address||o.shippingAddress||'';
   const key=phone||email||name;
-  const v=map.get(key)||{name,phone,email,address,count:0,total:0};
+  const v=map.get(key)||{name,phone,email,address,count:0,total:0,latestOrder:null};
   v.count++;v.total+=Number(o.total??o.grandTotal??o.totalAmount??0);
   if(!v.address&&address)v.address=address;
+  const stamp=o.createdAt?.toDate?o.createdAt.toDate().getTime():o.createdAt?.seconds?o.createdAt.seconds*1000:o.createdAt?new Date(o.createdAt).getTime():0;
+  const previous=v.latestOrder?.__stamp||0;
+  if(!v.latestOrder||stamp>=previous)v.latestOrder={...o,__stamp:stamp};
   map.set(key,v);
  });
  const rows=[...map.values()];
  const q=($('customerSearch')?.value||'').trim().toLowerCase();
  const filtered=rows.filter(c=>[c.name,c.phone,c.email,c.address].join(' ').toLowerCase().includes(q));
  const count=$('customersCount');if(count)count.textContent=rows.length+' customers recorded from orders';
- el.innerHTML=filtered.map(c=>'<div class="customer-row"><div class="customer-main"><b>'+esc(c.name)+'</b><small>'+esc(c.address||'Address not provided')+'</small></div><a class="customer-phone" '+(c.phone?'href="tel:'+esc(c.phone)+'"':'')+'>'+esc(c.phone||'—')+(c.phone?' ↗':'')+'</a><a class="customer-email" '+(c.email?'href="mailto:'+esc(c.email)+'"':'')+'>'+esc(c.email||'—')+(c.email?' ↗':'')+'</a><strong class="customer-orders-count">'+c.count+'</strong><strong class="customer-spent">'+money(c.total)+'</strong></div>').join('')||'<p class="customers-empty">No matching customers.</p>';
+ el.innerHTML=filtered.map(c=>{
+  const o=c.latestOrder||{},items=Array.isArray(o.items)?o.items:[];
+  const orderNo=o.orderNumber||('FL-'+String(o.id||'').slice(-8).toUpperCase());
+  const itemLines=items.map(i=>'• '+(i.name||i.title||'Product')+' × '+Number(i.quantity||i.qty||1)+' — '+money(Number(i.price||i.unitPrice||0)*Number(i.quantity||i.qty||1))).join('\n');
+  const subtotal=money(o.subtotal??o.subTotal??o.itemsSubtotal??items.reduce((sum,i)=>sum+Number(i.price||i.unitPrice||0)*Number(i.quantity||i.qty||1),0));
+  const total=money(o.total??o.grandTotal??o.totalAmount??0);
+  const payment=o.paymentMethod||o.payment||o.paymentType||'Not specified';
+  const message='Hello '+c.name+', Florava team is with you regarding your request.\nOrder number: '+orderNo+'\nPhone: '+c.phone+'\nAddress: '+(c.address||'Not provided')+'\nItems:\n'+(itemLines||'Not provided')+'\nSubtotal: '+subtotal+'\nTotal: '+total+'\nPayment: '+payment;
+  const waPhone=String(c.phone||'').replace(/\D/g,'');
+  const waHref=waPhone?'https://wa.me/'+waPhone+'?text='+encodeURIComponent(message):'';
+  return '<div class="customer-row"><div class="customer-main"><b>'+esc(c.name)+'</b><small>'+esc(c.address||'Address not provided')+'</small></div><a class="customer-phone" '+(waHref?'href="'+esc(waHref)+'" target="_blank" rel="noopener noreferrer"':'')+'>'+esc(c.phone||'—')+(c.phone?' ↗':'')+'</a><a class="customer-email" '+(c.email?'href="mailto:'+esc(c.email)+'"':'')+'>'+esc(c.email||'—')+(c.email?' ↗':'')+'</a><strong class="customer-orders-count">'+c.count+'</strong><strong class="customer-spent">'+money(c.total)+'</strong></div>';
+ }).join('')||'<p class="customers-empty">No matching customers.</p>';
 }
 function mountCustomers(){
  panel('customers','CUSTOMER DATABASE','Customer details<span>.</span>',`
