@@ -4,9 +4,10 @@ import {collection,onSnapshot,query,orderBy} from 'https://www.gstatic.com/fireb
 let products=[],activeCategory='all',searchTerm='';
 let storefrontSections={featuredVisible:true,newArrivalsVisible:true};
 const $=id=>document.getElementById(id);
-let comingSoonOverlay=null;
+let comingSoonOverlay=document.getElementById('florevaComingSoon');
 function renderStoreStatus(value){
  const enabled=value==='coming-soon';
+ document.body.classList.remove('store-status-pending');
  document.body.classList.toggle('store-coming-soon-active',enabled);
  if(!enabled){comingSoonOverlay?.remove();comingSoonOverlay=null;return}
  if(!comingSoonOverlay){
