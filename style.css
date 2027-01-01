@@ -383,3 +383,10 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
  .product-title-price strong{display:block;margin-top:5px;font-size:14px}
  .section-more{font-size:10px}
 }
+
+
+/* Improve contrast in the Floreva Beauty Edit strip */
+.floreva-promo-strip{color:#633541!important}
+.floreva-promo-strip strong{color:#633541!important;font-family:Cairo,sans-serif!important;font-size:18px!important;font-weight:800!important;line-height:1.8!important;text-shadow:none!important;opacity:1!important}
+.floreva-promo-strip span,.floreva-promo-strip a{color:#8f4055!important;opacity:1!important}
+@media(max-width:700px){.floreva-promo-strip strong{font-size:15px!important;line-height:1.65!important}}
