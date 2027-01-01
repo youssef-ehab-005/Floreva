@@ -182,7 +182,26 @@ function mountSettings(){
 <label>Contact description<input name="contactDescription" placeholder="We are here to help with your order."></label>
 <label class="contact-full contact-notifications"><input name="orderNotifications" type="checkbox"> Enable order notification preference</label>
 <button class="btn dark">SAVE CONTACT DETAILS</button><p id="contactFeedback"></p></form>`);
- panel('promos','PAYMENT & DISCOUNTS','InstaPay & Promo Codes<span>.</span>',`<form id="instapayForm" class="admin-form instapay-admin-form"><label>Beneficiary name<input name="holder" placeholder="Enter the account holder name" required></label><label>InstaPay number / username<input name="handle" placeholder="Phone number or InstaPay username" required></label><button class="btn dark">SAVE INSTAPAY DETAILS</button><p id="instapayFeedback"></p></form><hr><form id="promoForm" class="admin-form"><input name="code" placeholder="Promo code" required><select name="type"><option value="percent">Percentage</option><option value="fixed">Fixed EGP</option></select><input name="value" type="number" min="0" placeholder="Discount value" required><input name="expiry" type="date"><button class="btn dark">CREATE PROMO CODE</button><p id="promoFeedback"></p></form><div id="promoList" class="admin-list"></div>`);
+ panel('promos','PAYMENT & DISCOUNTS','InstaPay & Promo Codes<span>.</span>',`
+ <section class="payment-settings-panel instapay-settings-panel">
+  <div class="payment-settings-heading"><div><div class="dash-eyebrow">PAYMENT GATEWAY</div><h2>InstaPay account settings<span>.</span></h2><p>Set the InstaPay recipient name and transfer number/handle displayed to customers at checkout.</p></div><span class="payment-settings-tag">INSTAPAY</span></div>
+  <form id="instapayForm" class="admin-form payment-form-grid">
+   <label>Account holder name (اسم المستفيد)<input name="holder" placeholder="Enter account holder name" required></label>
+   <label>InstaPay number / handle (رقم أو عنوان التحويل)<input name="handle" placeholder="Phone number or InstaPay username" required></label>
+   <button class="btn dark">SAVE INSTAPAY DETAILS</button><p id="instapayFeedback" role="status"></p>
+  </form>
+ </section>
+ <section class="payment-settings-panel promo-settings-panel">
+  <div class="payment-settings-heading"><div><div class="dash-eyebrow">DISCOUNTS</div><h2>Promo codes<span>.</span></h2></div><span class="payment-settings-tag">PROMO CODES</span></div>
+  <form id="promoForm" class="admin-form payment-form-grid">
+   <label>Promo code<input name="code" placeholder="e.g. FLOREVA20" required></label>
+   <label>Discount type<select name="type"><option value="percent">Percentage (%)</option><option value="fixed">Fixed amount (EGP)</option></select></label>
+   <label>Discount value<input name="value" type="number" min="0" placeholder="e.g. 20 or 150" required></label>
+   <label>Expiry date<input name="expiry" type="date"></label>
+   <button class="btn dark">CREATE PROMO CODE</button><p id="promoFeedback" role="status"></p>
+  </form>
+  <div id="promoList" class="admin-list payment-promo-list"></div>
+ </section>`);
  panel('delivery','DELIVERY SETTINGS','Rates by governorate<span>.</span>',`<form id="deliveryForm" class="admin-form delivery-grid">${govs.map(g=>`<label>${g}<input type="number" min="0" step="1" name="${g}" placeholder="EGP"></label>`).join('')}<button class="btn dark">SAVE DELIVERY RATES</button><p id="deliveryFeedback"></p></form>`);
  panel('navigation','STOREFRONT HEADER','Navigation menu<span>.</span>',`<form id="navForm" class="admin-form"><input type="hidden" name="id"><input name="label" placeholder="Menu label" required><input name="url" placeholder="Destination URL" required><label><input name="visible" type="checkbox" checked> Show link in store</label><button class="btn dark">SAVE MENU LINK</button><p id="navFeedback"></p></form><div id="navList" class="admin-list"></div>`);
  const bind=(id,key,feedback)=>$(id)?.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));try{await setDoc(doc(db,'settings',key),{value:d,updatedAt:serverTimestamp()},{merge:true});setStatus($(feedback),'Saved to Firebase.')}catch(x){setStatus($(feedback),x.message)}});
