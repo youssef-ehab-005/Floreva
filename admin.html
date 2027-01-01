@@ -1169,6 +1169,19 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 \n.section-visibility-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}.section-visibility-actions .btn{min-height:46px;padding:0 24px;background:#d58a9a;color:#21171a;border:0;border-radius:8px;font-weight:700;cursor:pointer}.section-visibility-actions small{color:#c9b9bf}@media(max-width:700px){.section-visibility-actions{align-items:stretch;flex-direction:column}.section-visibility-actions .btn{width:100%}}\n
 .order-image-preview{display:block;width:74px;height:74px;flex:0 0 74px;padding:0;border:1px solid #55434a;border-radius:6px;background:#211c1f;overflow:hidden;cursor:zoom-in}.order-image-preview img{display:block;width:100%;height:100%;object-fit:cover}.order-image-preview:focus-visible{outline:2px solid #d58a9a;outline-offset:3px}
 .order-image-lightbox{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:64px 22px 28px;background:rgba(8,6,8,.88);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}.order-image-lightbox.is-open{display:flex}.order-image-lightbox>img{display:block;max-width:min(92vw,1100px);max-height:calc(100vh - 100px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.5)}.order-lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(25,20,23,.85);color:#fff;font:32px/1 Arial;cursor:pointer;display:grid;place-items:center}.order-lightbox-close:hover{background:#a94e63;border-color:#a94e63}@media(max-width:600px){.order-image-lightbox{padding:64px 12px 18px}.order-image-lightbox>img{max-width:96vw;max-height:calc(100dvh - 92px)}.order-lightbox-close{top:12px;right:12px;width:42px;height:42px}}
+
+/* Store Status controls */
+#statusView .store-status-description{max-width:980px;color:var(--muted,#b9b1b4);line-height:1.8;margin:18px 0 26px}
+#statusView .store-status-control{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 20px;border:1px solid var(--line,#4a3b40);border-radius:12px;background:rgba(255,255,255,.025)}
+#statusView .store-status-copy h3{margin:0 0 8px;font-size:20px;color:var(--text,#f7f1f3)}
+#statusView .store-status-copy p{margin:0;color:var(--muted,#b9b1b4);line-height:1.6}
+#statusView .store-status-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#statusView .store-status-actions button{min-width:112px;min-height:48px;padding:0 20px;font-weight:800;letter-spacing:.04em}
+#statusView .store-status-actions #statusTurnOn{background:#a94e63!important;color:#fff!important;border:1px solid #a94e63!important}
+#statusView .store-status-actions #statusTurnOff{background:transparent!important;color:var(--text,#f7f1f3)!important;border:1px solid #76666c!important}
+#statusView .store-status-actions button[aria-pressed="true"]{box-shadow:0 0 0 2px #d58a9a inset}
+#statusView #statusFeedback{min-height:20px;margin-top:14px;color:#d58a9a}
+@media(max-width:680px){#statusView .store-status-control{align-items:stretch;flex-direction:column}#statusView .store-status-actions{width:100%}#statusView .store-status-actions button{flex:1;min-width:0}}
 </style>
 </head>
 <body>
