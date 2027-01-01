@@ -1211,6 +1211,17 @@ body.dark-mode #promosView .payment-promo-list .promo-item{background:#211d20!im
 body.dark-mode #promosView .promo-discount{color:#f0c7d0!important}
 @media(max-width:720px){#promosView .payment-promo-list .promo-item{align-items:flex-start;flex-direction:column}#promosView .promo-item-actions{width:100%}#promosView .promo-item-actions button{flex:1}}
 </style>
+<style>
+.bulk-import-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 22px;align-items:center;margin:18px 0 24px;padding:20px 22px;background:#fff7f8;border:1px solid #ead4d9;border-left:4px solid #a94e63;border-radius:8px;color:#292326}
+.bulk-import-copy{display:grid;gap:6px}.bulk-import-copy strong{font-size:17px;color:#633541}.bulk-import-copy small{font-size:12px;color:#756a6e;line-height:1.7}
+.bulk-import-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bulk-import-controls input{max-width:260px;min-width:190px;background:#fff!important;color:#292326!important;border:1px solid #e6d7db!important;padding:10px!important}
+.bulk-import-controls button{min-height:44px;padding:0 18px!important;white-space:nowrap}
+#productsExcelStatus{grid-column:1/-1;margin:0;color:#756a6e;font-size:11px;line-height:1.7}
+#productsExcelStatus.is-error{color:#b42335}#productsExcelStatus.is-success{color:#28744a;font-weight:700}
+body.dark-mode .bulk-import-box{background:#211d20;border-color:#51434a;border-left-color:#d58a9a;color:#f8f3f4}
+body.dark-mode .bulk-import-copy strong{color:#f0c7d0}body.dark-mode .bulk-import-copy small,body.dark-mode #productsExcelStatus{color:#c9bec2}
+@media(max-width:760px){.bulk-import-box{grid-template-columns:1fr;padding:16px}.bulk-import-controls{display:grid;grid-template-columns:1fr}.bulk-import-controls input{max-width:none;width:100%;box-sizing:border-box}.bulk-import-controls button{width:100%}}
+</style>
 </head>
 <body>
 <div class="announcement">FLOREVA® / STORE MANAGEMENT</div>
@@ -1260,6 +1271,11 @@ body.dark-mode #promosView .promo-discount{color:#f0c7d0!important}
 <div><div class="dash-eyebrow">CATALOGUE</div><h2 id="formHeading">Add a product<span>.</span></h2></div>
 <span class="panel-step" id="formMode">NEW ITEM</span>
 </div>
+<section class="bulk-import-box" aria-label="Bulk product import">
+ <div class="bulk-import-copy"><strong>Import products from Excel</strong><small>Upload an .xlsx, .xls or .csv file to add all products to your Floreva catalogue.</small></div>
+ <div class="bulk-import-controls"><input id="productsExcelFile" type="file" accept=".xlsx,.xls,.csv"><button id="importProductsExcel" type="button" class="btn dark">IMPORT ALL PRODUCTS</button></div>
+ <p id="productsExcelStatus" role="status">Use column headers such as Name, Price, Category, Stock, Description, Compare Price, Image, Tag, Featured and New Arrival.</p>
+ </section>
 <form id="productForm" class="admin-form product-form">
 <input id="productId" name="id" type="hidden">
 <div class="pf-field pf-name"><label>Product name<input id="productName" name="name" maxlength="80" placeholder="e.g. FLORAL FACE SERUM" required></label></div>
