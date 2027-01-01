@@ -406,3 +406,44 @@ body.store-coming-soon-active{overflow:hidden}
 .coming-soon-card p{max-width:440px;margin:0;color:rgba(255,255,255,.82);font-size:15px;line-height:1.9}
 .coming-soon-card>strong{margin-top:52px;font-size:10px;letter-spacing:.28em;color:#dca5b0}
 @media(max-width:600px){.floreva-coming-soon{padding:16px}.coming-soon-orbit{width:110vw}.coming-soon-card{min-height:470px;padding:38px 20px}.coming-soon-brand{margin-bottom:42px}.coming-soon-card h1{font-size:clamp(54px,15vw,82px)}.coming-soon-card p{font-size:14px}}
+
+/* Consistent storefront color themes: light is light everywhere, dark is dark everywhere */
+body:not(.store-dark){background:#fffdfd!important;color:#292326!important;--ink:#292326;--muted:#82777a;--line:#eee2e4;--blush:#f8edef;--white:#fff}
+body:not(.store-dark) .header{background:#fff!important;color:#292326!important;border-color:#eee2e4!important}
+body:not(.store-dark) .header nav a,body:not(.store-dark) .brand,body:not(.store-dark) .cart-link{color:#292326!important}
+body:not(.store-dark) .hero{background:linear-gradient(115deg,#fbf0f1,#fff 70%)!important;color:#292326!important}
+body:not(.store-dark) .hero h1,body:not(.store-dark) .catalog-heading h2,body:not(.store-dark) .product-card .product-info h3{color:#292326!important}
+body:not(.store-dark) .hero p,body:not(.store-dark) .catalog-subtitle,body:not(.store-dark) .product-card .product-info p{color:#82777a!important}
+body:not(.store-dark) .benefits{background:#fffdfd!important;color:#292326!important;border-color:#eee2e4!important}
+body:not(.store-dark) .floreva-promo-strip{background:#f8edef!important;border-color:#eee2e4!important;color:#633541!important}
+body:not(.store-dark) .curated-section,body:not(.store-dark) #products,body:not(.store-dark) main{background:#fffdfd!important;color:#292326!important}
+body:not(.store-dark) .catalog-heading,body:not(.store-dark) .catalog-heading h2{background:transparent!important}
+body:not(.store-dark) .catalog-heading .search,body:not(.store-dark) .search{background:#fff!important;color:#292326!important;border-color:#e6d7db!important}
+body:not(.store-dark) .category-chip{background:#fff!important;color:#633541!important;border-color:#e6d7db!important}
+body:not(.store-dark) .category-chip.active,body:not(.store-dark) .category-chip:hover{background:#a94e63!important;color:#fff!important;border-color:#a94e63!important}
+body:not(.store-dark) .product-card .product-image{background:#f6edef!important}
+body:not(.store-dark) .product-card .quick-add{background:#fff!important;color:#292326!important;border:1px solid #e6d7db!important}
+body:not(.store-dark) .about{background:#f8edef!important;color:#292326!important}
+body:not(.store-dark) .about h2,body:not(.store-dark) .about p{color:#633541!important}
+body:not(.store-dark) .contact{background:#fffdfd!important;color:#292326!important}
+body:not(.store-dark) .contact h2,body:not(.store-dark) .contact p{color:#292326!important}
+body:not(.store-dark) footer{background:#f8edef!important;color:#633541!important;border-color:#eee2e4!important}
+body.store-dark{background:#151214!important;color:#f7f1f3!important;--ink:#f7f1f3;--muted:#b9aeb2;--line:#44383e;--blush:#21191e;--white:#211b1f}
+body.store-dark .header,body.store-dark .curated-section,body.store-dark #products,body.store-dark main{background:#171416!important;color:#f7f1f3!important}
+body.store-dark .header nav a,body.store-dark .brand,body.store-dark .cart-link,body.store-dark .catalog-heading h2,body.store-dark .product-card .product-info h3{color:#f7f1f3!important}
+body.store-dark .hero{background:linear-gradient(115deg,#2b2025,#171416 70%)!important;color:#f7f1f3!important}
+body.store-dark .hero p,body.store-dark .catalog-subtitle,body.store-dark .product-card .product-info p{color:#b9aeb2!important}
+body.store-dark .benefits{background:#171416!important;color:#f7f1f3!important;border-color:#44383e!important}
+body.store-dark .floreva-promo-strip{background:#2a2025!important;border-color:#59434b!important;color:#f7f1f3!important}
+body.store-dark .floreva-promo-strip strong{color:#f7f1f3!important}
+body.store-dark .floreva-promo-strip span,body.store-dark .floreva-promo-strip a{color:#e6a9b8!important}
+body.store-dark .catalog-heading,body.store-dark .catalog-heading h2{background:transparent!important}
+body.store-dark .catalog-heading .search,body.store-dark .search{background:#211d20!important;color:#f7f1f3!important;border-color:#594b50!important}
+body.store-dark .category-chip{background:#211d20!important;color:#f7f1f3!important;border-color:#594b50!important}
+body.store-dark .category-chip.active,body.store-dark .category-chip:hover{background:#a94e63!important;color:#fff!important;border-color:#a94e63!important}
+body.store-dark .product-card .product-image{background:#2a2025!important}
+body.store-dark .product-card .quick-add{background:#211d20!important;color:#f7f1f3!important;border-color:#594b50!important}
+body.store-dark .about{background:#21191e!important;color:#f1e8eb!important}
+body.store-dark .about h2,body.store-dark .about p,body.store-dark .contact h2,body.store-dark .contact p{color:#f1e8eb!important}
+body.store-dark .contact{background:#171416!important;color:#f7f1f3!important}
+body.store-dark footer{background:#100e10!important;color:#f7f1f3!important;border-color:#44383e!important}
