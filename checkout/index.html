@@ -26,7 +26,7 @@
 <input name="country" value="Egypt" readonly aria-label="Country">
 <div class="promo-box"><input id="promoCode" placeholder="PROMO CODE" autocomplete="off"><button type="button" id="applyPromo">APPLY</button><p id="promoMessage" role="status"></p></div>
 <div class="checkout-totals"><div><span>Subtotal (Before Discount)</span><b id="subtotal">EGP 0</b></div><div><span>Delivery</span><b id="delivery">EGP 0</b></div><div><span>Discount</span><b id="discount">EGP 0</b></div><hr><div class="grand-total"><span>Total (After Discount + Delivery)</span><b id="total">EGP 0</b></div></div>
-<fieldset class="payment-options"><legend>Payment method</legend><label><input type="radio" name="paymentMethod" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="paymentMethod" value="InstaPay"> InstaPay</label><div id="instapayInfo" hidden></div></fieldset>
+<fieldset class="payment-options"><legend>Payment method</legend><label><input type="radio" name="paymentMethod" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="paymentMethod" value="InstaPay"> InstaPay</label><div id="instapayInfo" class="instapay-info" hidden></div></fieldset>
 <button class="place-order" id="placeOrder" type="submit">PLACE ORDER</button><p id="checkoutFeedback" role="status"></p>
 </form></section>
 <aside class="checkout-order"><h3>ORDER SUMMARY</h3><div id="checkoutItems"></div></aside>
