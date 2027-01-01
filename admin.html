@@ -1248,3 +1248,48 @@ onAuthStateChanged(auth,async user=>{if(!user){location.replace("login.html");re
 document.getElementById("logoutBtn").addEventListener("click",async()=>{await signOut(auth);location.replace("login.html")});
 </script>
 </body></html>
+
+/* Final Add a Product form hierarchy */
+#productView .product-editor-panel{padding:clamp(20px,2.6vw,38px)!important}
+#productView .product-form{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-areas:
+  "name name"
+  "price compare"
+  "category category"
+  "description description"
+  "tag tag"
+  "features features"
+  "upload gallery"
+  "stock stock"
+  "actions actions"
+  "message message";
+ gap:22px 24px!important;align-items:stretch!important;
+}
+#productView .product-form>label:first-of-type{grid-area:name!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form> .form-grid:not(.product-editor-details){display:contents!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(1){grid-area:price!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(2){grid-area:compare!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form> .form-grid:not(.product-editor-details)>label:nth-child(3){grid-area:category!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-editor-details{display:contents!important}
+#productView .product-description-field{grid-area:description!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form>label:has(#productTag){grid-area:tag!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-feature-controls{grid-area:features!important;grid-column:auto!important;grid-row:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;padding:16px!important;background:#1d191c!important;border:1px solid #59434b!important;border-radius:10px!important}
+#productView .product-feature-controls .feature-check{display:flex!important;align-items:center!important;gap:12px!important;min-height:54px;padding:12px 14px;background:#292126;border:1px solid #594b50;border-radius:8px;color:#f8edf0!important}
+#productView .product-feature-controls input{width:19px!important;height:19px!important;min-height:19px!important;accent-color:#d58a9a}
+#productView .product-form> .form-grid:has(#githubImageFiles){grid-area:upload!important;grid-column:auto!important;grid-row:auto!important;display:flex!important;flex-direction:column!important;gap:14px!important;min-height:100%;padding:20px!important;background:#1d191c!important;border:1px solid #59434b!important;border-radius:10px!important}
+#productView .product-form>.product-gallery-preview-wrap{grid-area:gallery!important;grid-column:auto!important;grid-row:auto!important;min-height:100%;padding:20px!important;background:#1d191c!important;border:1px solid #59434b!important;border-radius:10px!important}
+#productView .product-form> .form-grid:has(#productStock){display:contents!important}
+#productView .product-form> .form-grid:has(#productStock)>label{grid-area:stock!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form .form-actions{grid-area:actions!important;grid-column:auto!important;grid-row:auto!important;justify-content:flex-end!important}
+#productView .product-form>#formMessage{grid-area:message!important;grid-column:auto!important;grid-row:auto!important}
+#productView .product-form input:not([type=hidden]),#productView .product-form select{min-height:54px!important}
+#productView .product-description-field textarea{height:116px!important;min-height:116px!important}
+#productView #productDiscountPreview{min-height:54px!important}
+@media(max-width:760px){
+ #productView .product-form{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"name" "price" "compare" "category" "description" "tag" "features" "upload" "gallery" "stock" "actions" "message"!important;gap:17px!important}
+ #productView .product-feature-controls{grid-template-columns:1fr!important}
+ #productView .product-form .form-actions{flex-direction:column!important}
+ #productView .product-form .form-actions button{width:100%!important}
+}
