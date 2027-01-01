@@ -8,23 +8,28 @@ let comingSoonOverlay=document.getElementById('florevaComingSoon');
 function renderContactDetails(contact={}) {
  const phone=String(contact.phone||'').trim();
  const phone2=String(contact.phone2||'').trim();
- const whatsapp=String(contact.whatsapp||'').trim().replace(/\\D/g,'');
- const fields=[
-  ['contactPhoneCard',phone,'tel:'+phone.replace(/[^+\\d]/g,'')],
-  ['contactPhone2Card',phone2,'tel:'+phone2.replace(/[^+\\d]/g,'')],
-  ['contactWhatsappCard',whatsapp,whatsapp?'https://wa.me/'+whatsapp:''],
-  ['contactInstagramCard',String(contact.instagram||'').trim(),contact.instagram],
-  ['contactFacebookCard',String(contact.facebook||'').trim(),contact.facebook],
-  ['contactTiktokCard',String(contact.tiktok||'').trim(),contact.tiktok]
+ const phone3=String(contact.phone3||'').trim();
+ const whatsapp=String(contact.whatsapp||'').trim().replace(/\D/g,'');
+ const entries=[
+  ['contactPhoneCard',phone,'contactPhoneValue','tel:'+phone.replace(/[^+\d]/g,'')],
+  ['contactPhone2Card',phone2,'contactPhone2Value','tel:'+phone2.replace(/[^+\d]/g,'')],
+  ['contactPhone3Card',phone3,'contactPhone3Value','tel:'+phone3.replace(/[^+\d]/g,'')],
+  ['contactWhatsappCard',whatsapp,'','https://wa.me/'+whatsapp],
+  ['contactInstagramCard',String(contact.instagram||'').trim(),'',''],
+  ['contactFacebookCard',String(contact.facebook||'').trim(),'',''],
+  ['contactTiktokCard',String(contact.tiktok||'').trim(),'','']
  ];
- fields.forEach(([id,value,url])=>{const el=document.getElementById(id);if(!el)return;el.hidden=!value;if(value)el.href=url||'#';});
- const set=(id,value)=>{const el=document.getElementById(id);if(el&&value)el.textContent=value;};
- set('contactPhoneValue',phone);set('contactPhone2Value',phone2);
- set('contactTitle',contact.contactHeading);set('contactDescription',contact.contactDescription);
+ entries.forEach(([id,value,textId,url])=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.hidden=!value;
+  if(value&&url)el.href=url;
+  if(textId){const target=document.getElementById(textId);if(target)target.textContent=value;}
+ });
  const cards=document.getElementById('contactCards');
- if(cards)cards.hidden=!fields.some(([,value])=>!!value);
+ const hasContact=entries.some(([,value])=>!!value);
+ if(cards)cards.hidden=!hasContact;
  const section=document.getElementById('contact');
- if(section)section.hidden=!fields.some(([,value])=>!!value)||!!contact.contactHeading||!!contact.contactDescription;
+ if(section)section.hidden=!hasContact;
 }
 
 function renderStoreStatus(value){
