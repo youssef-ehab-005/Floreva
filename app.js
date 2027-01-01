@@ -115,7 +115,15 @@ function renderProductDetail(){
 
 $('search')?.addEventListener('input',e=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()});
 window.addEventListener('storage',updateCartCount);window.addEventListener('floreva:cart-updated',updateCartCount);renderCartUI();
-onSnapshot(collection(db,'settings'),snap=>{const row=snap.docs.find(d=>d.id==='storefrontSections');storefrontSections=row?.data()?.value||{featuredVisible:true,newArrivalsVisible:true};renderProducts()},err=>console.error('Floreva section settings listener:',err));
+onSnapshot(collection(db,'settings'),snap=>{
+ const row=snap.docs.find(d=>d.id==='storefrontSections');
+ storefrontSections=row?.data()?.value||{featuredVisible:true,newArrivalsVisible:true};
+ const contact=snap.docs.find(d=>d.id==='contact')?.data()?.value||{};
+ const wa=String(contact.whatsapp||'201096173410').replace(/\\D/g,'');
+ const contactLink=document.querySelector('#contact .btn');
+ if(contactLink)contactLink.href='https://wa.me/'+wa;
+ renderProducts();
+},err=>console.error('Floreva settings listener:',err));
 window.addEventListener('floreva:language-change',()=>{renderProducts();renderProductDetail();renderCartUI()});onSnapshot(query(collection(db,'products')),snap=>{
  products=snap.docs.map(d=>({id:d.id,...d.data()}));
  renderProducts();renderProductDetail();
