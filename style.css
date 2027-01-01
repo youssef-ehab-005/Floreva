@@ -463,3 +463,17 @@ body.store-dark footer{background:#100e10!important;color:#f7f1f3!important;bord
 .contact-card[hidden],.contact-cards[hidden]{display:none!important}
 @media(max-width:900px){.contact-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.contact{padding:54px 20px}.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.contact-card{min-height:88px;padding:14px}.contact-card strong{font-size:12px}}
+
+
+/* Clear InstaPay transfer details on checkout */
+#instapayInfo{display:grid;gap:12px;padding:16px 18px;background:var(--blush);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:400}
+#instapayInfo[hidden]{display:none!important}
+#instapayInfo>strong{color:var(--rose);font-size:15px}
+#instapayInfo .instapay-detail-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid #e8dadd}
+#instapayInfo .instapay-detail-row span{color:var(--muted);font-size:13px}
+#instapayInfo .instapay-detail-row b{color:var(--ink);overflow-wrap:anywhere;text-align:end}
+#instapayInfo small{color:var(--muted);font-size:12px;line-height:1.7}
+.instapay-admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.instapay-admin-form label{display:grid;gap:8px;font-weight:700}
+.instapay-admin-form button,.instapay-admin-form p{grid-column:1/-1}
+@media(max-width:700px){.instapay-admin-form{grid-template-columns:1fr}}
