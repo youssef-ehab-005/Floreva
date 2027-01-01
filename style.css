@@ -447,3 +447,19 @@ body.store-dark .about{background:#21191e!important;color:#f1e8eb!important}
 body.store-dark .about h2,body.store-dark .about p,body.store-dark .contact h2,body.store-dark .contact p{color:#f1e8eb!important}
 body.store-dark .contact{background:#171416!important;color:#f7f1f3!important}
 body.store-dark footer{background:#100e10!important;color:#f7f1f3!important;border-color:#44383e!important}
+
+
+/* Storefront contact details — editorial card layout */
+.contact{text-align:start;padding:76px 8% 82px;background:var(--bg)}
+.contact-heading{margin-bottom:28px}
+.contact-heading .eyebrow{color:var(--rose);font-size:11px;font-weight:800;letter-spacing:.24em}
+.contact-heading h2{font:700 clamp(34px,4vw,58px) Cairo,sans-serif;margin:14px 0 8px}
+.contact-heading p{margin:0;color:var(--muted)}
+.contact-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.contact-card{min-height:96px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:10px;text-decoration:none;color:var(--text);background:transparent;transition:border-color .2s,background .2s}
+.contact-card:hover{border-color:var(--rose);background:var(--blush)}
+.contact-card span{font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--rose)}
+.contact-card strong{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.contact-card[hidden],.contact-cards[hidden]{display:none!important}
+@media(max-width:900px){.contact-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.contact{padding:54px 20px}.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.contact-card{min-height:88px;padding:14px}.contact-card strong{font-size:12px}}
