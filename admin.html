@@ -1263,8 +1263,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  function applyLanguage(){
   const ar=language==='ar';
   const navNames=ar
-   ?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',navigation:'قائمة التنقل',store:'عرض المتجر'}
-   :{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',navigation:'Navigation Menu',store:'View Store'};
+   ?{dashboard:'لوحة التحكم',products:'المنتجات',categories:'الأقسام',orders:'الطلبات',customers:'العملاء',status:'حالة المتجر',homepage:'الصفحة الرئيسية',contact:'تواصل معنا',promos:'إنستا باي والعروض',delivery:'التوصيل',navigation:'قائمة التنقل',visibility:'ظهور أقسام الصفحة الرئيسية',store:'عرض المتجر'}
+   :{dashboard:'Dashboard',products:'Products',categories:'Categories',orders:'Orders',customers:'Customers',status:'Store Status',homepage:'Homepage',contact:'Contact Us',promos:'InstaPay & Promos',delivery:'Delivery',navigation:'Navigation Menu',visibility:'Homepage section visibility',store:'View Store'};
   document.documentElement.lang=language;
   document.documentElement.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-view]').forEach(b=>{
