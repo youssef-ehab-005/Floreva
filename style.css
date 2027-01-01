@@ -336,3 +336,50 @@ body.store-dark .catalog-heading .search{background:#211d20;color:#fff;border-co
 .checkout-item img{width:54px;height:58px;object-fit:contain;background:var(--blush)}
 .checkout-item b{white-space:nowrap}
 @media(max-width:800px){.checkout-layout{grid-template-columns:1fr;gap:22px}.checkout-order{order:-1}.checkout-layout h2{font-size:28px}.promo-box{grid-template-columns:1fr}.promo-box button{min-height:48px}}
+
+/* Floreva editorial storefront refresh inspired by modern beauty storefronts */
+.floreva-promo-strip{margin:28px 6% 8px;padding:19px 26px;background:var(--blush);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ink)}
+.floreva-promo-strip span,.floreva-promo-strip a{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--rose);text-decoration:none}
+.floreva-promo-strip strong{font:600 18px Cairo, sans-serif}
+.curated-section{padding-top:48px;padding-bottom:34px}
+.curated-section .catalog-heading{align-items:end}
+.curated-section .catalog-heading h2{font-size:clamp(30px,4vw,48px)}
+.section-more{color:var(--rose);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;padding-bottom:12px}
+.curated-grid{margin-top:25px}
+.product-image-wrap{position:relative}
+.product-card-open{display:block;color:inherit;text-decoration:none}
+.product-card .product-image{position:relative;overflow:hidden;background:#f6edef;aspect-ratio:4/5}
+.product-card .product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.product-card:hover .product-image img{transform:scale(1.035)}
+.product-card .wishlist-toggle{position:absolute;top:13px;inset-inline-end:13px;z-index:2;width:43px;height:43px;border:0;border-radius:50%;background:#fff;color:var(--rose);font-size:25px;box-shadow:0 3px 15px #00000012;cursor:pointer}
+.product-card .wishlist-toggle.is-saved{background:var(--rose);color:#fff}
+.product-card .quick-add{position:absolute;left:5%;right:5%;bottom:12px;width:90%;min-height:48px;border:0;background:#fff;color:var(--ink);font:800 12px Cairo,sans-serif;letter-spacing:1.3px;cursor:pointer;transition:.2s}
+.product-card .quick-add:hover,.product-card .quick-add.added-to-cart{background:var(--rose);color:#fff}
+.product-card .quick-add:disabled{opacity:.55;cursor:not-allowed}
+.product-stock-badge{position:absolute;top:14px;left:12px;background:var(--rose);color:white;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:1px}
+.product-stock-badge.sale-badge{top:55px;background:#633541}
+.product-card .product-info{padding:13px 2px 22px}
+.product-title-price{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.product-title-price h3{margin:0;font-size:15px;font-weight:800}
+.product-title-price h3 a{color:inherit;text-decoration:none}
+.product-title-price strong{white-space:nowrap;font-size:15px}
+.product-card .product-info p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.product-old-price{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.product-card{min-width:0}
+@media(max-width:700px){
+ .floreva-promo-strip{margin:16px 18px 4px;padding:14px 15px;display:grid;grid-template-columns:1fr auto;gap:5px 10px}
+ .floreva-promo-strip span{grid-column:1/-1}
+ .floreva-promo-strip strong{font-size:14px}
+ .floreva-promo-strip a{font-size:9px}
+ .curated-section{padding-top:30px;padding-bottom:18px}
+ .curated-section .catalog-heading{gap:12px}
+ .curated-section .catalog-heading h2{font-size:29px}
+ .curated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .product-card .product-image{aspect-ratio:3/4}
+ .product-card .quick-add{min-height:42px;font-size:10px;bottom:8px}
+ .product-card .wishlist-toggle{width:36px;height:36px;font-size:21px;top:8px;inset-inline-end:8px}
+ .product-title-price{display:block}
+ .product-title-price h3{font-size:13px}
+ .product-title-price strong{display:block;margin-top:5px;font-size:14px}
+ .section-more{font-size:10px}
+}
