@@ -19,15 +19,15 @@ function apply(){const d=dict[lang];root.lang=lang;root.dir=lang==='ar'?'rtl':'l
 const navLinks=document.querySelectorAll('nav a');[d.products,d['about-link'],d.contactLink].forEach((v,i)=>{if(navLinks[i])navLinks[i].textContent=v});
 /* Hero and benefits are optional on the compact Floreva storefront. */
 const heroEyebrow=document.querySelector('.hero-copy .eyebrow');
-const heroTagline=document.querySelector('.hero h1 i');
+const heroTitle=document.querySelector('.hero-copy h1');
 const heroIntro=document.querySelector('.hero-copy>p');
 const heroShop=document.querySelector('.hero-buttons .dark');
 const heroDiscover=document.querySelector('.hero-buttons .outline');
-if(heroEyebrow)heroEyebrow.textContent=d.eyebrow;
-if(heroTagline)heroTagline.textContent=d.tagline;
-if(heroIntro)heroIntro.textContent=d.intro;
-if(heroShop)heroShop.textContent=d.shop;
-if(heroDiscover)heroDiscover.textContent=d.discover;
+if(heroEyebrow)heroEyebrow.textContent=lang==='ar'?'THE BEAUTIFUL JOURNEY':'THE BEAUTIFUL JOURNEY';
+if(heroTitle)heroTitle.textContent=lang==='ar'?'جمالك يبدأ بالعناية.':'Your beauty begins with care.';
+if(heroIntro)heroIntro.textContent=lang==='ar'?'اكتشفي مجموعة Floreva للعناية بالبشرة والشعر، واختاري ما يناسب روتينك.':'Discover Floreva skincare and haircare, and find what suits your routine.';
+if(heroShop)heroShop.textContent=lang==='ar'?'تسوقي المنتجات':'Shop products';
+if(heroDiscover)heroDiscover.textContent=lang==='ar'?'اكتشفي عالمنا':'Discover our world';
 document.querySelectorAll('.benefits div').forEach((el,i)=>{const a=el.querySelector('b'),s=el.querySelector('small');if(a)a.textContent=d['benefit'+(i+1)];if(s)s.textContent=d['benefit'+(i+1)+'s']});
 const put=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value};put('#products .eyebrow',d.discoverProducts);put('#products h2',d.ourProducts);const search=document.getElementById('search');if(search)search.placeholder=d.search;put('#about .eyebrow',d.why);put('#about h2',d.aboutTitle);put('#about p',d.aboutText);put('#contact h2',d.contactTitle);put('#contact p',d.contactText);put('#contact .btn',d.whatsapp);put('footer span',d.rights);put('footer a',d.admin);const setId=(id,selector,value)=>{const el=document.getElementById(id);if(!el)return;const target=selector?el.querySelector(selector):el;if(target)target.textContent=value};setId('storeAdminLogin','span:last-child',d.adminLogin);setId('storeOrders','span:last-child',d.orders);setId('storeWishlist','span:last-child',d.wishlist);setId('storeBag','span:last-child',d.bag);setId('storeSignOut',null,d.signOut);const account=document.getElementById('storeAccount');if(account)account.title=d.account;
 put('.floreva-promo-strip span',lang==='ar'?'FLOREVA BEAUTY EDIT':'FLOREVA BEAUTY EDIT');put('.floreva-promo-strip strong',lang==='ar'?'عنايتك اليومية.. بتفاصيل تحبيها':'Daily care, with details you will love');put('.floreva-promo-strip a',lang==='ar'?'اكتشفي المنتجات ↗':'DISCOVER PRODUCTS ↗');
