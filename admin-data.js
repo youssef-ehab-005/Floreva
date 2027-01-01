@@ -89,6 +89,12 @@ function updateOrderSelection(){
  if(all){all.checked=total>0&&selected===total;all.indeterminate=selected>0&&selected<total}
  if(btn){btn.textContent='DELETE SELECTED ('+selected+')';btn.disabled=!selected}
 }
+
+// Product image lightbox for order history
+const orderLightbox=$('orderImageLightbox'),orderLightboxImg=$('orderLightboxImage');
+function closeOrderImagePreview(){if(!orderLightbox)return;orderLightbox.classList.remove('is-open');orderLightbox.setAttribute('aria-hidden','true');if(orderLightboxImg)orderLightboxImg.src='';document.body.style.overflow='';}
+document.addEventListener('click',e=>{const trigger=e.target.closest('[data-order-image]');if(trigger&&orderLightbox&&orderLightboxImg){orderLightboxImg.src=trigger.dataset.orderImage||'';orderLightboxImg.alt=trigger.getAttribute('aria-label')||'Product preview';orderLightbox.classList.add('is-open');orderLightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('closeOrderImageLightbox')?.focus();return;}if(e.target===orderLightbox||e.target.closest('#closeOrderImageLightbox'))closeOrderImagePreview();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&orderLightbox?.classList.contains('is-open'))closeOrderImagePreview();});
 function renderOrders(){
  const el=$('ordersListAdmin');if(!el)return;
  const q=($('orderSearch')?.value||'').toLowerCase(),st=$('orderStatus')?.value||'';
@@ -105,7 +111,7 @@ function renderOrders(){
    const image=i.image||i.imageUrl||i.productImage||'';
    const name=i.name||i.title||'Product';
    const qty=Number(i.quantity||i.qty||1),price=Number(i.price||i.unitPrice||0);
-   return '<div class="order-product">'+(image?'<img src="'+esc(image)+'" alt="">':'<span class="order-product-placeholder">F</span>')+'<div><b>'+esc(name)+'</b><small>Qty: '+qty+'</small><strong>'+money(price*qty)+'</strong></div></div>'
+   return '<div class="order-product">'+(image?'<button type="button" class="order-image-preview" data-order-image="'+esc(image)+'" aria-label="Preview '+esc(name)+'"><img src="'+esc(image)+'" alt="'+esc(name)+'"></button>':'<span class="order-product-placeholder">F</span>')+'<div><b>'+esc(name)+'</b><small>Qty: '+qty+'</small><strong>'+money(price*qty)+'</strong></div></div>'
   }).join('');
   const address=c.address||o.address||o.shippingAddress||'';
   const payment=o.paymentMethod||o.payment||o.paymentType||'';
