@@ -5,6 +5,20 @@ let products=[],activeCategory='all',searchTerm='';
 let storefrontSections={featuredVisible:true,newArrivalsVisible:true};
 const $=id=>document.getElementById(id);
 let comingSoonOverlay=document.getElementById('florevaComingSoon');
+function renderContactDetails(contact={}) {
+ const phone=String(contact.phone||'').trim(), phone2=String(contact.phone2||contact.secondPhone||'').trim();
+ const whatsapp=String(contact.whatsapp||'201096173410').replace(/\\D/g,'');
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value||''};
+ const link=(id,url,show=true)=>{const el=document.getElementById(id);if(!el)return;el.href=url||'#';el.hidden=!show};
+ set('contactPhoneValue',phone);set('contactPhone2Value',phone2);
+ link('contactPhoneCard',phone?'tel:'+phone.replace(/[^+\\d]/g,'' ):'#',!!phone);
+ link('contactPhone2Card',phone2?'tel:'+phone2.replace(/[^+\\d]/g,''):'#',!!phone2);
+ link('contactWhatsappCard',whatsapp?'https://wa.me/'+whatsapp:'#',!!whatsapp);
+ link('contactInstagramCard',contact.instagram||'',!!contact.instagram);
+ link('contactFacebookCard',contact.facebook||'',!!contact.facebook);
+ link('contactTiktokCard',contact.tiktok||'',!!contact.tiktok);
+ const cards=document.getElementById('contactCards');if(cards)cards.hidden=!cards.querySelector('.contact-card:not([hidden])');
+}
 function renderStoreStatus(value){
  const enabled=value==='coming-soon';
  document.body.classList.remove('store-status-pending');
