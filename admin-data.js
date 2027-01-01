@@ -171,7 +171,7 @@ function refreshDashboard(){
 const featuredToggle=$('showFeaturedSection'), arrivalsToggle=$('showNewArrivalsSection');
 function applySectionVisibility(){const cfg=settings.storefrontSections?.value||{};if(featuredToggle)featuredToggle.checked=cfg.featuredVisible!==false;if(arrivalsToggle)arrivalsToggle.checked=cfg.newArrivalsVisible!==false;}
 async function saveSectionVisibility(){if(!featuredToggle||!arrivalsToggle)return;const feedback=$('sectionVisibilityFeedback');if(feedback)feedback.textContent='Saving…';try{await setDoc(doc(db,'settings','storefrontSections'),{value:{featuredVisible:featuredToggle.checked,newArrivalsVisible:arrivalsToggle.checked},updatedAt:serverTimestamp()},{merge:true});if(feedback)feedback.textContent='Saved successfully.';}catch(e){if(feedback)feedback.textContent='Save failed: '+e.message;}}
-featuredToggle?.addEventListener('change',saveSectionVisibility);arrivalsToggle?.addEventListener('change',saveSectionVisibility);
+$('saveSectionVisibility')?.addEventListener('click',saveSectionVisibility);
 \nonAuthStateChanged(auth,async user=>{if(!user){location.replace('login.html?denied=1');return}try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()||snap.data().role!=='admin'){location.replace('login.html?denied=1');return}if($('accountEmail'))$('accountEmail').textContent=user.email||'Admin';mountCategories();mountProducts();mountOrders();mountCustomers();mountSettings();
  onSnapshot(collection(db,'products'),s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));refreshDashboard()});
  onSnapshot(collection(db,'categories'),s=>{categories=s.docs.map(d=>({id:d.id,...d.data()}));syncProductCategoryOptions();refreshDashboard()});
