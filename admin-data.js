@@ -149,8 +149,11 @@ function renderCustomers(){
   const total=money(o.total??o.grandTotal??o.totalAmount??0);
   const payment=o.paymentMethod||o.payment||o.paymentType||'Not specified';
   const message='Hello '+c.name+', Florava team is with you regarding your request.\nOrder number: '+orderNo+'\nPhone: '+c.phone+'\nAddress: '+(c.address||'Not provided')+'\nItems:\n'+(itemLines||'Not provided')+'\nSubtotal: '+subtotal+'\nTotal: '+total+'\nPayment: '+payment;
-  const waPhone=String(c.phone||'').replace(/\D/g,'');
-  const waHref=waPhone?'https://wa.me/'+waPhone+'?text='+encodeURIComponent(message):'';
+  let waPhone=String(c.phone||'').replace(/\D/g,'');
+  // Convert Egyptian local mobile numbers (01xxxxxxxxx) to WhatsApp international format (20xxxxxxxxxx).
+  if(/^01\d{9}$/.test(waPhone))waPhone='20'+waPhone.slice(1);
+  else if(/^0020/.test(waPhone))waPhone=waPhone.slice(2);
+  const waHref=/^\d{8,15}$/.test(waPhone)?'https://api.whatsapp.com/send?phone='+waPhone+'&text='+encodeURIComponent(message):'';
   return '<div class="customer-row"><div class="customer-main"><b>'+esc(c.name)+'</b><small>'+esc(c.address||'Address not provided')+'</small></div><a class="customer-phone" '+(waHref?'href="'+esc(waHref)+'" target="_blank" rel="noopener noreferrer"':'')+'>'+esc(c.phone||'—')+(c.phone?' ↗':'')+'</a><a class="customer-email" '+(c.email?'href="mailto:'+esc(c.email)+'"':'')+'>'+esc(c.email||'—')+(c.email?' ↗':'')+'</a><strong class="customer-orders-count">'+c.count+'</strong><strong class="customer-spent">'+money(c.total)+'</strong></div>';
  }).join('')||'<p class="customers-empty">No matching customers.</p>';
 }
