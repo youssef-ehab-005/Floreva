@@ -1183,6 +1183,34 @@ body.light #productView .product-form .form-actions #resetButton{color:#633541!i
 #statusView #statusFeedback{min-height:20px;margin-top:14px;color:#d58a9a}
 @media(max-width:680px){#statusView .store-status-control{align-items:stretch;flex-direction:column}#statusView .store-status-actions{width:100%}#statusView .store-status-actions button{flex:1;min-width:0}}
 </style>
+<style>
+/* Promo settings: strong readable contrast in both admin themes */
+#promosView .payment-settings-panel{color:#292326!important;background:#fff!important;border-color:#eadde1!important}
+#promosView .payment-settings-heading h2{color:#292326!important;opacity:1!important;text-shadow:none!important}
+#promosView .payment-settings-heading p{color:#665b60!important;opacity:1!important}
+#promosView .payment-settings-heading .dash-eyebrow{color:#914b5d!important}
+#promosView .payment-form-grid>label{color:#292326!important;opacity:1!important}
+#promosView .payment-form-grid input,#promosView .payment-form-grid select{color:#292326!important;background:#fff!important}
+#promosView .payment-form-grid>p{color:#914b5d!important}
+#promosView .payment-promo-list{border-color:#eadde1!important}
+#promosView .payment-promo-list .promo-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 4px;border-bottom:1px solid #eadde1!important;background:#fff!important;color:#292326!important}
+#promosView .promo-item-main{display:grid;gap:6px;min-width:0}
+#promosView .promo-item-main>b{font-size:14px;color:#292326!important;letter-spacing:.3px}
+#promosView .promo-discount{font-size:16px;color:#633541!important}
+#promosView .promo-expiry{font-size:11px;color:#756a6e!important}
+#promosView .promo-expiry.is-expired{color:#b42335!important;font-weight:800}
+#promosView .promo-expiry.is-active{color:#28744a!important;font-weight:700}
+#promosView .promo-item-actions{display:flex;gap:8px;flex:0 0 auto}
+#promosView .promo-item-actions button{min-height:38px;padding:8px 14px;background:#f8edef!important;color:#633541!important;border:1px solid #ead4d9!important;font:800 10px Arial!important;cursor:pointer}
+#promosView .promo-item-actions button.delete{background:#633541!important;color:#fff!important;border-color:#633541!important}
+#promosView .promo-empty{padding:18px 4px;color:#665b60!important}
+body.dark-mode #promosView .payment-settings-panel{background:#211d20!important;border-color:#51434a!important;color:#f8f3f4!important}
+body.dark-mode #promosView .payment-settings-heading h2,body.dark-mode #promosView .payment-form-grid>label,body.dark-mode #promosView .promo-item-main>b{color:#fff!important}
+body.dark-mode #promosView .payment-settings-heading p,body.dark-mode #promosView .promo-expiry,body.dark-mode #promosView .promo-empty{color:#c9bec2!important}
+body.dark-mode #promosView .payment-promo-list .promo-item{background:#211d20!important;border-color:#51434a!important;color:#fff!important}
+body.dark-mode #promosView .promo-discount{color:#f0c7d0!important}
+@media(max-width:720px){#promosView .payment-promo-list .promo-item{align-items:flex-start;flex-direction:column}#promosView .promo-item-actions{width:100%}#promosView .promo-item-actions button{flex:1}}
+</style>
 </head>
 <body>
 <div class="announcement">FLOREVA® / STORE MANAGEMENT</div>
